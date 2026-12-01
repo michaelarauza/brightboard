@@ -37,6 +37,8 @@ img.pi{width:1em;height:1em;display:inline-block;vertical-align:-.1em;pointer-ev
 .tbtn{flex:none;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel);font-weight:700}
 .pri{background:var(--accent);color:var(--onacc);border:0}
 .hold{position:relative;overflow:hidden}.hold i{position:absolute;left:0;bottom:0;height:4px;width:0;background:var(--accent)}
+.demo{position:sticky;top:0;z-index:7;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--accent);color:var(--onacc);padding:max(8px,env(safe-area-inset-top)) 14px 8px;font-size:15px}
+.demo[hidden]{display:none}.demo a{color:var(--onacc);font-weight:700;background:rgba(255,255,255,.18);padding:8px 12px;border-radius:10px;text-decoration:none;white-space:nowrap}
 .lock{position:fixed;inset:0;z-index:50;background:var(--bg);overflow:auto;display:flex;align-items:center;justify-content:center;padding:max(20px,env(safe-area-inset-top)) 18px max(20px,env(safe-area-inset-bottom))}
 .lock[hidden]{display:none}
 .lockc{max-width:440px;width:100%;text-align:center}
@@ -189,6 +191,7 @@ input[type=range]{padding:0}input[type=checkbox]{width:22px;min-height:22px;heig
   </div>
 </section>
 
+<div class="demo" id="demobar" hidden><span><b>Demo</b> · Nothing is saved</span><a href="../#price">Get Brightboard · <span id="demoprice"></span></a></div>
 <section class="lock" id="lock" hidden aria-label="Unlock Brightboard">
   <div class="lockc">
     <img src="img/icon-192.png" alt="" width="84" height="84" style="border-radius:20px">
@@ -216,7 +219,9 @@ input[type=range]{padding:0}input[type=checkbox]{width:22px;min-height:22px;heig
 /* ---------- shared ---------- */
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const store={get(k,d){try{const v=localStorage.getItem("dt_"+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("dt_"+k,JSON.stringify(v))}catch(e){}}};
+const DEMO=new URLSearchParams(location.search).has("demo");
+const MEM={};
+const store=DEMO?{get(k,d){return k in MEM?MEM[k]:d},set(k,v){MEM[k]=v}}:{get(k,d){try{const v=localStorage.getItem("dt_"+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("dt_"+k,JSON.stringify(v))}catch(e){}}};
 // Twemoji file name for an emoji (same rule Twemoji uses)
 function code(e){const s=e.indexOf("‍")<0?e.replace(/️/g,""):e;return[...s].map(c=>c.codePointAt(0).toString(16)).join("-")}
 function pic(e){e=String(e||"⭐");return `<img class="pi" src="icons/${code(e)}.svg" alt="" data-e="${esc(e)}">`}
@@ -234,7 +239,8 @@ let editing=false;
 /* ---------- Brightboard Full ---------- */
 const CFG=Object.assign({paywall:false,freeVersion:true,price:"$9.99",buyUrl:"",unlockHash:"",freeTiles:3},window.BB_CONFIG||{});
 if(!CFG.paywall)store.set("early",true);
-const isFull=()=>!CFG.paywall||store.get("full",false)===true||(CFG.earlyAccessKeepsFull!==false&&store.get("early",false)===true);
+if(DEMO){CFG.paywall=true;CFG.freeVersion=true;CFG.earlyAccessKeepsFull=false}
+const isFull=()=>DEMO?false:!CFG.paywall||store.get("full",false)===true||(CFG.earlyAccessKeepsFull!==false&&store.get("early",false)===true);
 let toastT;function toast(msg){let t=$("toast");if(!t){t=document.createElement("div");t.id="toast";t.setAttribute("role","status");document.body.appendChild(t)}t.textContent=msg;t.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("on"),2600)}
 /* License keys: each buyer gets their own key from Polar by email. The app activates it once per device. */
 const POLAR="https://api.polar.sh/v1/customer-portal/license-keys/";
@@ -276,7 +282,7 @@ document.querySelectorAll("[data-parent]").forEach(pb=>{let t;const bar=pb.query
  pb.addEventListener("contextmenu",e=>e.preventDefault());
  pb.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openSettings()}})});
 document.querySelectorAll("[data-done-edit]").forEach(b=>b.addEventListener("click",()=>{editing=false;Day.cleanup();renderAll()}));
-function openSettings(){card.innerHTML=`<h2>Parent settings</h2>
+function openSettings(){if(DEMO){toast("Parent settings are in the full app");return}card.innerHTML=`<h2>Parent settings</h2>
  ${fullBlock()}
  <h3>Voice</h3>
  <div class="row"><label for="s-rate">Speed</label><input type="range" id="s-rate" min="0.5" max="1.4" step="0.1" value="${set.rate}"></div>
@@ -357,10 +363,11 @@ let custom=store.get("tiles",[]),tab=store.get("ttab","Feelings"),sentence=[];
 const tile=(w,e,c,i,cu)=>`<button class="tile ${c}${cu?" custom":""}" data-w="${esc(w)}" data-e="${esc(e)}" data-c="${c}"${cu?` data-i="${i}"`:""}><span class="e" aria-hidden="true">${pic(e)}</span><span class="w">${esc(w)}</span>${cu?'<span class="x" aria-label="Remove">✕</span>':""}</button>`;
 function size(){document.documentElement.style.setProperty("--t",set.size+"px")}
 function renderSent(){const el=$("sent");el.innerHTML=sentence.length?sentence.map(s=>`<div class="chip ${s.c}"><b>${pic(s.e)}</b>${esc(s.w)}</div>`).join(""):'<span class="ph">Tap pictures to make a sentence</span>';el.scrollLeft=el.scrollWidth}
+const DEMO_CATS=["Feelings","Food"];
 function tabs(){const t=Object.keys(CATS);if(custom.length||editing)t.push("Mine");if(!t.includes(tab))tab=t[0];return t}
 function render(){size();renderSent();
  $("core").innerHTML=CORE.map(([w,e,c])=>tile(w,e,c)).join("");
- $("ttabs").innerHTML=tabs().map(n=>`<button class="tab" role="tab" aria-selected="${n===tab}" data-t="${esc(n)}"><span aria-hidden="true">${pic(n==="Mine"?"⭐":CATS[n][0])}</span>${esc(n)}</button>`).join("");
+ $("ttabs").innerHTML=tabs().map(n=>{const lk=DEMO&&!DEMO_CATS.includes(n);return `<button class="tab${lk?" locked":""}" role="tab" aria-selected="${n===tab}" data-t="${esc(n)}"><span aria-hidden="true">${pic(lk?"🔒":n==="Mine"?"⭐":CATS[n][0])}</span>${esc(n)}</button>`}).join("");
  let h;if(tab==="Mine")h=custom.map((t,i)=>tile(t.w,t.e,t.c,i,true)).join("")||'<p class="note">No custom tiles yet. Tap “+ Add tile”.</p>';
  else{const[,items,c]=CATS[tab];h=items.map(([w,e])=>tile(w,e,c)).join("")+custom.map((t,i)=>t.cat===tab?tile(t.w,t.e,t.c,i,true):"").join("")}
  $("cat").innerHTML=h}
@@ -368,7 +375,7 @@ function onTile(ev){const b=ev.target.closest(".tile");if(!b)return;
  if(ev.target.closest(".x")&&editing){custom.splice(+b.dataset.i,1);store.set("tiles",custom);render();return}
  sentence.push({w:b.dataset.w,e:b.dataset.e,c:b.dataset.c});renderSent();if(set.speakTap)speak(b.dataset.w);flash(b,"flash")}
 $("core").addEventListener("click",onTile);$("cat").addEventListener("click",onTile);
-$("ttabs").addEventListener("click",e=>{const t=e.target.closest(".tab");if(!t)return;tab=t.dataset.t;store.set("ttab",tab);render()});
+$("ttabs").addEventListener("click",e=>{const t=e.target.closest(".tab");if(!t)return;if(DEMO&&!DEMO_CATS.includes(t.dataset.t)){toast("All categories are in the full app");return}tab=t.dataset.t;store.set("ttab",tab);render()});
 $("say").addEventListener("click",()=>{if(sentence.length)speak(sentence.map(s=>s.w).join(" "))});
 $("undo").addEventListener("click",()=>{sentence.pop();renderSent()});
 $("clear").addEventListener("click",()=>{sentence=[];renderSent()});
@@ -410,7 +417,7 @@ function render(){
  $("steps").innerHTML=st.length?st.map((s,i)=>{const d=D().includes(i);return `<div class="step${d?" is-done":""}${i===n?" is-now":""}" role="button" tabindex="0" data-i="${i}"><span class="e" aria-hidden="true">${pic(s.e)}</span><span class="w">${esc(s.w)}</span>${s.t?`<span class="t">${esc(s.t)}</span>`:""}<span class="c" aria-label="${d?"done":"not done"}">${d?"✓":""}</span><span class="ed"><button data-a="up" aria-label="Move up">↑</button><button data-a="down" aria-label="Move down">↓</button><button data-a="edit" aria-label="Edit">✎</button><button class="del" data-a="del" aria-label="Remove">✕</button></span></div>`}).join(""):'<p class="note">No steps yet. Hold ⚙︎, then “Edit”, to add some.</p>'}
 function toggle(i){const d=D(),k=d.indexOf(i);if(k>-1)d.splice(k,1);else{d.push(i);if(d.length===S().length){say("All done! Great job!");confetti()}else{const n=nowI();if(n>-1)say("Now, "+S()[n].w)}}save();render();flash($("now"),"pop")}
 $("now").addEventListener("click",()=>{const n=nowI();if(n>-1)toggle(n)});
-$("dtabs").addEventListener("click",e=>{const t=e.target.closest(".tab");if(!t)return;if(!okR(t.dataset.k)){if(editing)openUpgrade("More routines come with Brightboard Full");else toast("Parents: unlock more routines in ⚙︎ settings");return}cur=t.dataset.k;save();render();const n=nowI();if(n>-1)say(cur+". Now, "+S()[n].w)});
+$("dtabs").addEventListener("click",e=>{const t=e.target.closest(".tab");if(!t)return;if(!okR(t.dataset.k)){if(editing)openUpgrade("More routines come with Brightboard Full");else toast(DEMO?"All routines are in the full app":"Parents: unlock more routines in ⚙︎ settings");return}cur=t.dataset.k;save();render();const n=nowI();if(n>-1)say(cur+". Now, "+S()[n].w)});
 $("steps").addEventListener("click",e=>{const row=e.target.closest(".step");if(!row)return;const i=+row.dataset.i,a=e.target.closest("[data-a]")?.dataset.a;
  if(editing){if(!a)return;const st=S();
   if(a==="up"&&i>0)[st[i-1],st[i]]=[st[i],st[i-1]];
@@ -440,8 +447,8 @@ return{render,reset(){done={};save();render()},cleanup(){for(const k of Object.k
 
 /* ---------- TIMER ---------- */
 const Timer=(()=>{
-const PRE=[1,2,3,5,10,15];
-let total=store.get("tmin",5)*60,left=total,running=false,endAt=0,tick=null,lock=null;
+const PRE=DEMO?[1]:[1,2,3,5,10,15];
+let total=(DEMO?1:store.get("tmin",5))*60,left=total,running=false,endAt=0,tick=null,lock=null;
 const fmt=s=>{s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
 function draw(){const f=total?left/total:0,a=f*2*Math.PI,cx=100,cy=100,r=88;
  const x=cx+r*Math.sin(a),y=cy-r*Math.cos(a),big=a>Math.PI?1:0;
@@ -470,7 +477,7 @@ function route(){if(location.hash==="#unlock"){history.replaceState(null,"","#ta
  document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+view));
  document.querySelectorAll(".nav a").forEach(a=>{if(a.dataset.v===view)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
  window.scrollTo(0,0)}
-function renderLock(){const locked=CFG.paywall&&CFG.freeVersion===false&&!isFull();const L=$("lock");L.hidden=!locked;document.querySelector(".nav").style.display=locked?"none":"";
+function renderLock(){if(DEMO){$("demobar").hidden=false;$("demoprice").textContent=(window.BB_CONFIG||{}).price||"$9.99"}const locked=!DEMO&&CFG.paywall&&CFG.freeVersion===false&&!isFull();const L=$("lock");L.hidden=!locked;document.querySelector(".nav").style.display=locked?"none":"";
  if(!locked)return;$("lprice").textContent=CFG.price;
  $("lbuy").innerHTML=CFG.buyUrl?`<a class="buy" href="${esc(CFG.buyUrl)}" target="_blank" rel="noopener">Buy Brightboard · ${esc(CFG.price)}</a>`:'<div class="soon">Purchasing opens very soon.</div>'}
 $("l-go").addEventListener("click",async()=>{const g=$("l-go");g.disabled=true;g.textContent="Checking…";const r=await tryUnlock($("l-code").value);g.disabled=false;g.textContent="Unlock";if(r.ok){renderAll();toast("Brightboard unlocked");confetti()}else $("l-msg").innerHTML=`<p class="note" style="color:#c62828">${esc(r.msg)}</p>`});

@@ -43,6 +43,11 @@ header.top img{width:36px;height:36px;border-radius:9px}
 .phone img{display:block;width:100%;border-radius:17px;aspect-ratio:390/844;object-fit:cover;object-position:top}
 .phone:nth-child(1){transform:rotate(-3deg)}.phone:nth-child(2){transform:translateY(-18px)}.phone:nth-child(3){transform:rotate(3deg)}
 .mag{position:absolute;width:26px;height:26px;border-radius:50%;top:-10px;box-shadow:0 3px 5px rgba(0,0,0,.25)}
+.demo-wrap{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.dphone{border-radius:34px;padding:10px;background:#1d2129;box-shadow:0 24px 50px -18px rgba(0,0,0,.45);max-width:340px;margin:0 auto;width:100%}
+.dphone video{display:block;width:100%;aspect-ratio:430/932;border-radius:26px;background:#f6f3ec;object-fit:cover}
+.lead2{font-size:clamp(17px,1.8vw,20px);color:var(--soft);margin:0 0 14px}
+.dlist{padding-left:20px;margin:0 0 22px}.dlist li{margin:6px 0}
 .tools{display:grid;gap:18px}
 .tool{display:grid;grid-template-columns:72px minmax(0,1fr);gap:18px;align-items:start;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:22px}
 .tool .ic{width:72px;height:72px;border-radius:18px;display:flex;align-items:center;justify-content:center}
@@ -73,7 +78,7 @@ details p{margin:0 0 16px;color:var(--soft)}
 footer{border-top:1px solid var(--line);padding:28px 0 40px;font-size:14px;color:var(--soft)}
 footer .in{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
 :focus-visible{outline:3px solid var(--teal);outline-offset:3px}
-@media(max-width:860px){.hero{grid-template-columns:1fr}.private .in,.price{grid-template-columns:1fr}.steps{grid-template-columns:1fr}}
+@media(max-width:860px){.demo-wrap{grid-template-columns:1fr}.dphone{max-width:300px}.hero{grid-template-columns:1fr}.private .in,.price{grid-template-columns:1fr}.steps{grid-template-columns:1fr}}
 @media(max-width:600px){header.top .btn{display:none}.fridge{padding:14px}.tool{grid-template-columns:1fr}.phone{border-radius:14px;padding:4px}.phone img{border-radius:11px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
 </style>
@@ -85,7 +90,7 @@ footer .in{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
     <div>
       <h1>Help your kid say it, see the day, and know when time is up.</h1>
       <p class="lead">Brightboard puts a picture talk board, a visual schedule and a visual timer in one simple app. It's built by a parent, for kids who do better when they can see it.</p>
-      <div class="cta"><a class="btn" href="#price">Get Brightboard · $9.99</a><a class="btn ghost" href="#how">How it works</a></div>
+      <div class="cta"><a class="btn" href="#price">Get Brightboard · $9.99</a><a class="btn ghost" href="#demo">Watch the demo</a></div>
       <p class="small">One-time purchase, no subscription. Works on iPhone, iPad, Android and computers.</p>
     </div>
     <div class="fridge" aria-label="Screens from the app">
@@ -95,6 +100,19 @@ footer .in{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
     </div>
   </section>
 </div>
+
+<section class="band" id="demo" style="padding-top:0">
+  <div class="in demo-wrap">
+    <div class="dphone"><video src="img/demo.mp4" poster="img/demo-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Demo video: building the sentence I want cookie, checking off a morning routine, and the visual timer counting down"></video></div>
+    <div>
+      <h2>See it in action</h2>
+      <p class="lead2">Thirty seconds of a real morning: your child asks for a snack with pictures, works through the routine one step at a time, and watches the timer run down.</p>
+      <ul class="dlist"><li><b>Talk:</b> tap “I”, “want”, “cookie”, then “Say it” to hear it out loud</li><li><b>My Day:</b> big Now and Next cards, then confetti at the end</li><li><b>Timer:</b> the red wedge shrinks so they can see time passing</li></ul>
+      <div class="cta"><a class="btn" href="app/?demo=1#talk">Try the demo</a><a class="btn ghost" href="#price">Get Brightboard · $9.99</a></div>
+      <p class="small">The demo is a sample. It has a few categories, one routine, and a 1-minute timer, and nothing is saved.</p>
+    </div>
+  </div>
+</section>
 
 <section class="band" id="tools" style="padding-top:0">
   <div class="in">

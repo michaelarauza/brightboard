@@ -49,7 +49,7 @@ Sales are controlled by `app/config.js`. After any change there, bump `VERSION` 
 5. Copy the **checkout link** into `buyUrl`, and your **Organization ID** (Settings → General) into `polarOrgId`.
 6. Set `paywall: true`, then test the purchase yourself with Polar's sandbox or a 100% discount code.
 
-Free version: all built-in words, 3 custom words, the first routine, and the timer.
-Full: unlimited words, all routines, new routines, and backup.
-People who used the app during early access keep Full (`earlyAccessKeepsFull`).
+Brightboard is paid-only (`paywall: true`, `freeVersion: false`). Until a key is entered, the app shows a lock screen with the price and the buy button.
+People who used the app before the paywall was switched on keep it (`earlyAccessKeepsFull`).
+For testers and reviewers, create a 100%-off discount code in Polar so they get a real license key.
 Refunded keys stop working within about a week (the app re-checks weekly, and offline use is never blocked).

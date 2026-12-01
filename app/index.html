@@ -37,6 +37,15 @@ img.pi{width:1em;height:1em;display:inline-block;vertical-align:-.1em;pointer-ev
 .tbtn{flex:none;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel);font-weight:700}
 .pri{background:var(--accent);color:var(--onacc);border:0}
 .hold{position:relative;overflow:hidden}.hold i{position:absolute;left:0;bottom:0;height:4px;width:0;background:var(--accent)}
+.lock{position:fixed;inset:0;z-index:50;background:var(--bg);overflow:auto;display:flex;align-items:center;justify-content:center;padding:max(20px,env(safe-area-inset-top)) 18px max(20px,env(safe-area-inset-bottom))}
+.lock[hidden]{display:none}
+.lockc{max-width:440px;width:100%;text-align:center}
+.lockc h1{font:600 36px/1.1 Fredoka,sans-serif;margin:12px 0 6px}
+.lockc .lead{color:var(--soft);margin:0 0 14px}
+.lprice{font:600 44px Fredoka,sans-serif;margin:4px 0 10px}
+.lockc .buy{display:flex;align-items:center;justify-content:center;min-height:58px;border-radius:16px;background:var(--accent);color:var(--onacc);font:600 21px Fredoka,sans-serif;text-decoration:none}
+.lockc .soon{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;font-weight:700}
+.lockc a{color:var(--accent)}
 .nav{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--panel);border-top:1px solid var(--line);display:flex;justify-content:center;padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
 .nav a{flex:1;max-width:180px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;border-radius:14px;color:var(--soft);text-decoration:none;font:600 14px Fredoka,sans-serif}
 .nav a .ni{font-size:28px;line-height:1}
@@ -180,6 +189,19 @@ input[type=range]{padding:0}input[type=checkbox]{width:22px;min-height:22px;heig
   </div>
 </section>
 
+<section class="lock" id="lock" hidden aria-label="Unlock Brightboard">
+  <div class="lockc">
+    <img src="img/icon-192.png" alt="" width="84" height="84" style="border-radius:20px">
+    <h1>Brightboard</h1>
+    <p class="lead">Talk board, picture schedule and visual timer in one app. One-time purchase, no subscription.</p>
+    <div class="lprice" id="lprice"></div>
+    <div id="lbuy"></div>
+    <div class="row" style="margin:18px 0 6px;text-align:left"><label for="l-code">Already bought it? Paste the license key from your email</label><input id="l-code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="License key"></div>
+    <button class="tbtn" id="l-go" style="width:100%">Unlock</button>
+    <div id="l-msg"></div>
+    <p class="note">Everything you set up stays on your device. Nothing is collected. <a href="../">About Brightboard</a> · <a href="../privacy.html">Privacy</a></p>
+  </div>
+</section>
 <nav class="nav" aria-label="Tools">
   <a href="#talk" data-v="talk"><span class="ni" data-pic="💬"></span>Talk</a>
   <a href="#day" data-v="day"><span class="ni" data-pic="📋"></span>My Day</a>
@@ -210,7 +232,7 @@ function flash(el,cls){el.classList.remove(cls);void el.offsetWidth;el.classList
 document.querySelectorAll("[data-pic]").forEach(el=>el.innerHTML=pic(el.dataset.pic));
 let editing=false;
 /* ---------- Brightboard Full ---------- */
-const CFG=Object.assign({paywall:false,price:"$9.99",buyUrl:"",unlockHash:"",freeTiles:3},window.BB_CONFIG||{});
+const CFG=Object.assign({paywall:false,freeVersion:true,price:"$9.99",buyUrl:"",unlockHash:"",freeTiles:3},window.BB_CONFIG||{});
 if(!CFG.paywall)store.set("early",true);
 const isFull=()=>!CFG.paywall||store.get("full",false)===true||(CFG.earlyAccessKeepsFull!==false&&store.get("early",false)===true);
 let toastT;function toast(msg){let t=$("toast");if(!t){t=document.createElement("div");t.id="toast";t.setAttribute("role","status");document.body.appendChild(t)}t.textContent=msg;t.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("on"),2600)}
@@ -232,7 +254,7 @@ async function recheck(){const L=store.get("license",null);if(!L||!CFG.polarOrgI
  try{const r=await polar("validate",{key:L.key,organization_id:CFG.polarOrgId,activation_id:L.act});
   if(r.ok){L.checked=Date.now();store.set("license",L)}
   else if(r.status===404||(r.j&&/revoked|disabled/.test(String(r.j.status||r.j.detail||"").toLowerCase()))){store.set("full",false);store.set("license",null)}}catch(e){}}
-function fullBlock(){if(!CFG.paywall)return"";if(isFull())return`<h3>Brightboard Full</h3><p class="note" style="margin:0">✓ Unlocked on this device. Thank you!</p>`;
+function fullBlock(){if(!CFG.paywall)return"";if(isFull())return`<h3>Brightboard</h3><p class="note" style="margin:0">✓ Unlocked on this device. Thank you!</p>`;
  return`<h3>Brightboard Full · ${esc(CFG.price)} one time</h3><p class="note" style="margin:0 0 10px">Unlimited custom words, every routine, your own routines, and backup to a new phone. No subscription.</p>
  ${CFG.buyUrl?`<div class="btns"><a class="tbtn pri" style="display:flex;align-items:center;justify-content:center;text-decoration:none" href="${esc(CFG.buyUrl)}" target="_blank" rel="noopener">Unlock Full · ${esc(CFG.price)}</a></div>`:""}
  <div class="row" style="margin:10px 0 0"><label for="u-code">Already bought it? Enter the license key from your email</label><input id="u-code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="License key"></div>
@@ -444,11 +466,15 @@ return{render(){presets();draw()}};
 /* ---------- routing ---------- */
 let view="talk";
 function go(v){location.hash=v}
-function route(){if(location.hash==="#unlock"){history.replaceState(null,"","#talk");setTimeout(()=>{if(CFG.paywall&&!isFull())openUpgrade("Unlock Brightboard Full");else openSettings()},50)}const h=location.hash.slice(1);view=["talk","day","timer"].includes(h)?h:store.get("view","talk");store.set("view",view);
+function route(){if(location.hash==="#unlock"){history.replaceState(null,"","#talk");setTimeout(()=>{if(CFG.paywall&&!isFull()){if(CFG.freeVersion===false){const c=$("l-code");if(c)c.focus()}else openUpgrade("Unlock Brightboard Full")}else openSettings()},50)}const h=location.hash.slice(1);view=["talk","day","timer"].includes(h)?h:store.get("view","talk");store.set("view",view);
  document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+view));
  document.querySelectorAll(".nav a").forEach(a=>{if(a.dataset.v===view)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
  window.scrollTo(0,0)}
-function renderAll(){document.body.classList.toggle("editing",editing);Talk.render();Day.render();Timer.render()}
+function renderLock(){const locked=CFG.paywall&&CFG.freeVersion===false&&!isFull();const L=$("lock");L.hidden=!locked;document.querySelector(".nav").style.display=locked?"none":"";
+ if(!locked)return;$("lprice").textContent=CFG.price;
+ $("lbuy").innerHTML=CFG.buyUrl?`<a class="buy" href="${esc(CFG.buyUrl)}" target="_blank" rel="noopener">Buy Brightboard · ${esc(CFG.price)}</a>`:'<div class="soon">Purchasing opens very soon.</div>'}
+$("l-go").addEventListener("click",async()=>{const g=$("l-go");g.disabled=true;g.textContent="Checking…";const r=await tryUnlock($("l-code").value);g.disabled=false;g.textContent="Unlock";if(r.ok){renderAll();toast("Brightboard unlocked");confetti()}else $("l-msg").innerHTML=`<p class="note" style="color:#c62828">${esc(r.msg)}</p>`});
+function renderAll(){renderLock();document.body.classList.toggle("editing",editing);Talk.render();Day.render();Timer.render()}
 addEventListener("hashchange",route);
 route();renderAll();recheck();
 /* offline support when installed from a real web address */

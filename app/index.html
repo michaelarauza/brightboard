@@ -214,14 +214,30 @@ const CFG=Object.assign({paywall:false,price:"$9.99",buyUrl:"",unlockHash:"",fre
 if(!CFG.paywall)store.set("early",true);
 const isFull=()=>!CFG.paywall||store.get("full",false)===true||(CFG.earlyAccessKeepsFull!==false&&store.get("early",false)===true);
 let toastT;function toast(msg){let t=$("toast");if(!t){t=document.createElement("div");t.id="toast";t.setAttribute("role","status");document.body.appendChild(t)}t.textContent=msg;t.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("on"),2600)}
-async function sha256(txt){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(txt));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
-async function tryUnlock(raw){const c=String(raw||"").trim().toUpperCase().replace(/\s+/g,"");if(!c||!CFG.unlockHash)return false;try{if(await sha256(c)===CFG.unlockHash){store.set("full",true);return true}}catch(e){}return false}
+/* License keys: each buyer gets their own key from Polar by email. The app activates it once per device. */
+const POLAR="https://api.polar.sh/v1/customer-portal/license-keys/";
+async function polar(path,body){const r=await fetch(POLAR+path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});let j=null;try{j=await r.json()}catch(e){}return{ok:r.ok,status:r.status,j}}
+async function tryUnlock(raw){const key=String(raw||"").trim();if(!key)return{ok:false,msg:"Enter the license key from your email."};
+ if(!CFG.polarOrgId)return{ok:false,msg:"Unlocking isn't set up yet."};
+ try{const label=(navigator.userAgent.match(/iPhone|iPad|Android|Mac|Windows|CrOS|Linux/)||["Device"])[0];
+  const r=await polar("activate",{key,organization_id:CFG.polarOrgId,label:"Brightboard on "+label});
+  if(r.ok&&r.j&&r.j.id){store.set("full",true);store.set("license",{key,act:r.j.id,checked:Date.now()});return{ok:true}}
+  const d=String((r.j&&(r.j.detail||r.j.error))||"").toLowerCase();
+  if(r.status===403||/limit/.test(d))return{ok:false,msg:"This key is already used on the maximum number of devices. Reply to your receipt email and we'll help."};
+  if(r.status===404||r.status===422)return{ok:false,msg:"That key wasn't found. Copy it exactly from your email and try again."};
+  return{ok:false,msg:"Something went wrong. Please try again in a minute."}}
+ catch(e){return{ok:false,msg:"Couldn't reach the server. Check your internet connection and try again."}}}
+/* Re-check a stored key about once a week (catches refunds). Offline or server trouble never locks anyone out. */
+async function recheck(){const L=store.get("license",null);if(!L||!CFG.polarOrgId||Date.now()-(L.checked||0)<6048e5)return;
+ try{const r=await polar("validate",{key:L.key,organization_id:CFG.polarOrgId,activation_id:L.act});
+  if(r.ok){L.checked=Date.now();store.set("license",L)}
+  else if(r.status===404||(r.j&&/revoked|disabled/.test(String(r.j.status||r.j.detail||"").toLowerCase()))){store.set("full",false);store.set("license",null)}}catch(e){}}
 function fullBlock(){if(!CFG.paywall)return"";if(isFull())return`<h3>Brightboard Full</h3><p class="note" style="margin:0">✓ Unlocked on this device. Thank you!</p>`;
  return`<h3>Brightboard Full · ${esc(CFG.price)} one time</h3><p class="note" style="margin:0 0 10px">Unlimited custom words, every routine, your own routines, and backup to a new phone. No subscription.</p>
  ${CFG.buyUrl?`<div class="btns"><a class="tbtn pri" style="display:flex;align-items:center;justify-content:center;text-decoration:none" href="${esc(CFG.buyUrl)}" target="_blank" rel="noopener">Unlock Full · ${esc(CFG.price)}</a></div>`:""}
- <div class="row" style="margin:10px 0 0"><label for="u-code">Already bought it? Enter your unlock code</label><input id="u-code" autocomplete="off" autocapitalize="characters" placeholder="BRIGHT-XXXX-XXXX"></div>
+ <div class="row" style="margin:10px 0 0"><label for="u-code">Already bought it? Enter the license key from your email</label><input id="u-code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="License key"></div>
  <div class="btns"><button class="tbtn" id="u-go">Unlock</button></div><div id="u-msg"></div>`}
-function bindFull(){const g=$("u-go");if(!g)return;g.onclick=async()=>{const ok=await tryUnlock($("u-code").value);if(ok){renderAll();openSettings();toast("Brightboard Full unlocked")}else $("u-msg").innerHTML='<p class="note" style="color:#c62828">That code didn\'t work. Check it and try again.</p>'}}
+function bindFull(){const g=$("u-go");if(!g)return;g.onclick=async()=>{g.disabled=true;g.textContent="Checking…";const r=await tryUnlock($("u-code").value);g.disabled=false;g.textContent="Unlock";if(r.ok){renderAll();openSettings();toast("Brightboard Full unlocked");confetti()}else $("u-msg").innerHTML=`<p class="note" style="color:#c62828">${esc(r.msg)}</p>`}}
 function openUpgrade(why){card.innerHTML=`<h2>${esc(why)}</h2>${fullBlock()}<div class="btns" style="margin-top:14px"><button class="tbtn" id="up-x">Not now</button></div>`;sheet.classList.add("on");bindFull();$("up-x").onclick=close}
 /* sheet */
 const sheet=$("sheet"),card=$("card");const close=()=>sheet.classList.remove("on");
@@ -428,13 +444,13 @@ return{render(){presets();draw()}};
 /* ---------- routing ---------- */
 let view="talk";
 function go(v){location.hash=v}
-function route(){const h=location.hash.slice(1);view=["talk","day","timer"].includes(h)?h:store.get("view","talk");store.set("view",view);
+function route(){if(location.hash==="#unlock"){history.replaceState(null,"","#talk");setTimeout(()=>{if(CFG.paywall&&!isFull())openUpgrade("Unlock Brightboard Full");else openSettings()},50)}const h=location.hash.slice(1);view=["talk","day","timer"].includes(h)?h:store.get("view","talk");store.set("view",view);
  document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+view));
  document.querySelectorAll(".nav a").forEach(a=>{if(a.dataset.v===view)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
  window.scrollTo(0,0)}
 function renderAll(){document.body.classList.toggle("editing",editing);Talk.render();Day.render();Timer.render()}
 addEventListener("hashchange",route);
-route();renderAll();
+route();renderAll();recheck();
 /* offline support when installed from a real web address */
 if("serviceWorker" in navigator&&location.protocol==="https:"){try{navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}}
 }

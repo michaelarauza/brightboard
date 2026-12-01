@@ -24,23 +24,18 @@ p{color:var(--soft);margin:8px 0}
 </style>
 </head>
 <body>
-<main class="card" id="main">
+<main class="card">
   <div class="big" aria-hidden="true">🎉</div>
   <h1>Thank you!</h1>
-  <p>Brightboard Full is unlocked on this device.</p>
-  <p><strong>Save this unlock code</strong> for your other phones or tablets, or if you ever reinstall:</p>
-  <div class="code" id="code">BRIGHT-GPVX-4ZWM</div>
-  <button class="btn ghost" id="copy" type="button">Copy code</button>
-  <a class="btn" href="./#talk">Open Brightboard</a>
-  <p style="font-size:14px;margin-top:16px">On another device, open Brightboard, press and hold ⚙︎, and enter the code under Brightboard Full. Stripe also emailed you a receipt.</p>
+  <p>Your purchase of <strong>Brightboard Full</strong> went through.</p>
+  <p>We just emailed you a <strong>license key</strong>. It can take a minute or two to arrive. Check your spam folder too.</p>
+  <ol style="text-align:left;color:var(--soft);padding-left:22px;margin:16px 0 0">
+    <li>Copy the license key from the email.</li>
+    <li>Tap the button below.</li>
+    <li>Paste the key and tap <strong>Unlock</strong>.</li>
+  </ol>
+  <a class="btn" href="./#unlock">Open Brightboard and unlock</a>
+  <p style="font-size:14px;margin-top:16px">Your key works on your other phones and tablets too. Lost it? Reply to your receipt email and we'll send it again.</p>
 </main>
-<script>
-{
-const ok=/^cs_/.test(new URLSearchParams(location.search).get("session_id")||"");
-if(ok){try{localStorage.setItem("dt_full","true")}catch(e){}}
-else{document.getElementById("main").innerHTML='<div class="big" aria-hidden="true">🔒</div><h1>Brightboard Full</h1><p>This page opens after checkout. If you bought Brightboard Full and lost your code, reply to your Stripe receipt email and we\'ll send it again.</p><a class="btn" href="./#talk">Open Brightboard</a>'}
-const c=document.getElementById("copy");if(c)c.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(document.getElementById("code").textContent);c.textContent="Copied ✓"}catch(e){c.textContent="Press and hold the code to copy"}});
-}
-</script>
 </body>
 </html>

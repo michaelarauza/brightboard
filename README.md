@@ -39,15 +39,17 @@ The app only works offline once it's on a real https address, like the one Cloud
 - Pictures: Twemoji by X Corp and contributors, CC-BY 4.0
 - Fonts: Fredoka and Atkinson Hyperlegible, SIL Open Font License
 
-## Selling Brightboard Full
+## Selling Brightboard Full (Polar, one license key per buyer)
 Sales are controlled by `app/config.js`. After any change there, bump `VERSION` in `app/sw.js`.
 
-1. In Stripe, go to **Payment Links → New**. Create the product **Brightboard Full**, priced at **$9.99, one time**.
-2. If you're eligible, turn on **Managed Payments**, so Stripe handles sales tax as merchant of record. Otherwise, turn on Stripe Tax.
-3. Under **After payment**, choose **Don't show confirmation page → Redirect**, and enter:
-   `https://getbrightboard.com/app/thanks.html?session_id={CHECKOUT_SESSION_ID}`
-4. Copy the link (`https://buy.stripe.com/...`) into `buyUrl`, and set `paywall: true`.
+1. Create a free account at **polar.sh**. Polar is the merchant of record, so it handles sales tax.
+2. Under **Products → New**, create **Brightboard Full**: one-time, **$9.99**.
+3. On that product, add a **License Keys** benefit. Set the activation limit to **5 devices** and leave expiry off.
+4. Set the checkout **Success URL** to `https://getbrightboard.com/app/thanks.html`.
+5. Copy the **checkout link** into `buyUrl`, and your **Organization ID** (Settings → General) into `polarOrgId`.
+6. Set `paywall: true`, then test the purchase yourself with Polar's sandbox or a 100% discount code.
 
 Free version: all built-in words, 3 custom words, the first routine, and the timer.
 Full: unlimited words, all routines, new routines, and backup.
 People who used the app during early access keep Full (`earlyAccessKeepsFull`).
+Refunded keys stop working within about a week (the app re-checks weekly, and offline use is never blocked).

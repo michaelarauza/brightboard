@@ -38,3 +38,16 @@ The app only works offline once it's on a real https address, like the one Cloud
 ## Credits (keep these in the footer)
 - Pictures: Twemoji by X Corp and contributors, CC-BY 4.0
 - Fonts: Fredoka and Atkinson Hyperlegible, SIL Open Font License
+
+## Selling Brightboard Full
+Sales are controlled by `app/config.js`. After any change there, bump `VERSION` in `app/sw.js`.
+
+1. In Stripe, go to **Payment Links → New**. Create the product **Brightboard Full**, priced at **$9.99, one time**.
+2. If you're eligible, turn on **Managed Payments**, so Stripe handles sales tax as merchant of record. Otherwise, turn on Stripe Tax.
+3. Under **After payment**, choose **Don't show confirmation page → Redirect**, and enter:
+   `https://getbrightboard.com/app/thanks.html?session_id={CHECKOUT_SESSION_ID}`
+4. Copy the link (`https://buy.stripe.com/...`) into `buyUrl`, and set `paywall: true`.
+
+Free version: all built-in words, 3 custom words, the first routine, and the timer.
+Full: unlimited words, all routines, new routines, and backup.
+People who used the app during early access keep Full (`earlyAccessKeepsFull`).

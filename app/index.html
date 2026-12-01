@@ -67,6 +67,9 @@ img.pi{width:1em;height:1em;display:inline-block;vertical-align:-.1em;pointer-ev
 .tabs{display:flex;gap:6px;overflow-x:auto;margin:14px 0 8px;padding-bottom:4px}
 .tab{flex:none;min-height:48px;padding:0 16px;border-radius:24px;border:2px solid var(--line);background:var(--panel);font:600 17px Fredoka,sans-serif;display:flex;align-items:center;gap:6px}
 .tab[aria-selected=true]{border-color:var(--accent);background:var(--accent);color:var(--onacc)}
+.tab.locked{opacity:.55}
+#toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:40;max-width:90vw;text-align:center}
+#toast.on{opacity:1;transform:translate(-50%,0)}
 .flash{animation:fl .35s}@keyframes fl{50%{filter:brightness(1.12);transform:scale(1.04)}}
 /* day */
 .hero{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:12px;margin:4px 0 16px}
@@ -185,6 +188,7 @@ input[type=range]{padding:0}input[type=checkbox]{width:22px;min-height:22px;heig
 <div class="conf" id="conf"></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true"><div class="card" id="card"></div></div>
 
+<script src="config.js"></script>
 <script>
 {
 /* ---------- shared ---------- */
@@ -205,6 +209,20 @@ function confetti(){if(reduced())return;const c=$("conf"),cols=["#8fd8cf","#ffe0
 function flash(el,cls){el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls)}
 document.querySelectorAll("[data-pic]").forEach(el=>el.innerHTML=pic(el.dataset.pic));
 let editing=false;
+/* ---------- Brightboard Full ---------- */
+const CFG=Object.assign({paywall:false,price:"$9.99",buyUrl:"",unlockHash:"",freeTiles:3},window.BB_CONFIG||{});
+if(!CFG.paywall)store.set("early",true);
+const isFull=()=>!CFG.paywall||store.get("full",false)===true||(CFG.earlyAccessKeepsFull!==false&&store.get("early",false)===true);
+let toastT;function toast(msg){let t=$("toast");if(!t){t=document.createElement("div");t.id="toast";t.setAttribute("role","status");document.body.appendChild(t)}t.textContent=msg;t.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("on"),2600)}
+async function sha256(txt){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(txt));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+async function tryUnlock(raw){const c=String(raw||"").trim().toUpperCase().replace(/\s+/g,"");if(!c||!CFG.unlockHash)return false;try{if(await sha256(c)===CFG.unlockHash){store.set("full",true);return true}}catch(e){}return false}
+function fullBlock(){if(!CFG.paywall)return"";if(isFull())return`<h3>Brightboard Full</h3><p class="note" style="margin:0">✓ Unlocked on this device. Thank you!</p>`;
+ return`<h3>Brightboard Full · ${esc(CFG.price)} one time</h3><p class="note" style="margin:0 0 10px">Unlimited custom words, every routine, your own routines, and backup to a new phone. No subscription.</p>
+ ${CFG.buyUrl?`<div class="btns"><a class="tbtn pri" style="display:flex;align-items:center;justify-content:center;text-decoration:none" href="${esc(CFG.buyUrl)}" target="_blank" rel="noopener">Unlock Full · ${esc(CFG.price)}</a></div>`:""}
+ <div class="row" style="margin:10px 0 0"><label for="u-code">Already bought it? Enter your unlock code</label><input id="u-code" autocomplete="off" autocapitalize="characters" placeholder="BRIGHT-XXXX-XXXX"></div>
+ <div class="btns"><button class="tbtn" id="u-go">Unlock</button></div><div id="u-msg"></div>`}
+function bindFull(){const g=$("u-go");if(!g)return;g.onclick=async()=>{const ok=await tryUnlock($("u-code").value);if(ok){renderAll();openSettings();toast("Brightboard Full unlocked")}else $("u-msg").innerHTML='<p class="note" style="color:#c62828">That code didn\'t work. Check it and try again.</p>'}}
+function openUpgrade(why){card.innerHTML=`<h2>${esc(why)}</h2>${fullBlock()}<div class="btns" style="margin-top:14px"><button class="tbtn" id="up-x">Not now</button></div>`;sheet.classList.add("on");bindFull();$("up-x").onclick=close}
 /* sheet */
 const sheet=$("sheet"),card=$("card");const close=()=>sheet.classList.remove("on");
 sheet.addEventListener("click",e=>{if(e.target===sheet)close()});
@@ -221,6 +239,7 @@ document.querySelectorAll("[data-parent]").forEach(pb=>{let t;const bar=pb.query
  pb.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openSettings()}})});
 document.querySelectorAll("[data-done-edit]").forEach(b=>b.addEventListener("click",()=>{editing=false;Day.cleanup();renderAll()}));
 function openSettings(){card.innerHTML=`<h2>Parent settings</h2>
+ ${fullBlock()}
  <h3>Voice</h3>
  <div class="row"><label for="s-rate">Speed</label><input type="range" id="s-rate" min="0.5" max="1.4" step="0.1" value="${set.rate}"></div>
  <div class="row"><label for="s-voice">Voice</label><select id="s-voice"><option value="">Default</option>${voices.map(v=>`<option ${v.name===set.voice?"selected":""}>${esc(v.name)}</option>`).join("")}</select></div>
@@ -235,7 +254,7 @@ function openSettings(){card.innerHTML=`<h2>Parent settings</h2>
  <div class="row"><label><input type="checkbox" id="s-chime" ${set.chime?"checked":""}>Chime and voice when time is up</label></div>
  <h3>Backup &amp; new phone</h3>
  <p class="note" style="margin:0 0 10px">Save your words, routines and settings, then restore them on another phone or tablet.</p>
- <div class="btns"><button class="tbtn" id="b-file">Save backup file</button><button class="tbtn" id="b-copy">Copy backup code</button></div>
+ <div class="btns"><button class="tbtn" id="b-file">${isFull()?"":"🔒 "}Save backup file</button><button class="tbtn" id="b-copy">${isFull()?"":"🔒 "}Copy backup code</button></div>
  <div class="btns" style="margin-top:8px"><button class="tbtn" id="r-file">Restore from file</button><button class="tbtn" id="r-code">Restore from code</button></div>
  <input type="file" id="r-input" accept=".json,application/json,text/plain" hidden>
  <div id="b-out"></div>
@@ -250,12 +269,12 @@ function openSettings(){card.innerHTML=`<h2>Parent settings</h2>
  $("s-sday").onchange=e=>{set.speakDay=e.target.checked;saveSet()};
  $("s-chime").onchange=e=>{set.chime=e.target.checked;saveSet()};
  $("s-rs").onclick=e=>{Day.reset();e.target.textContent="Done ✓"};
- bindBackup();
+ bindBackup();bindFull();
  $("s-edit").onclick=()=>{editing=true;close();if(view==="timer")go("talk");renderAll()};
  $("s-close").onclick=close}
 
 /* ---------- BACKUP / RESTORE ---------- */
-const BKEYS=["settings","tiles","routines","cur","ttab","tmin"];
+const BKEYS=["settings","tiles","routines","cur","ttab","tmin","full","early"];
 function backupObj(){const data={};for(const k of BKEYS){try{const v=localStorage.getItem("dt_"+k);if(v!=null)data[k]=JSON.parse(v)}catch(e){}}return{app:"brightboard",v:1,saved:new Date().toISOString(),data}}
 const toB64=s=>{const b=new TextEncoder().encode(s);let o="";for(const c of b)o+=String.fromCharCode(c);return btoa(o)};
 const fromB64=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s+/g,"")),c=>c.charCodeAt(0)));
@@ -270,10 +289,10 @@ function confirmRestore(o){const n=(o.data.tiles||[]).length,r=Object.keys(o.dat
  sheet.classList.add("on");$("rc-no").onclick=openSettings;
  $("rc-yes").onclick=()=>{if(applyBackup(o)){card.innerHTML=`<h2>Restored ✓</h2><p>Reloading…</p>`;setTimeout(()=>location.reload(),700)}else{card.innerHTML=`<h2>Couldn't restore</h2><p>This device isn't letting the app save data. If you're in private browsing, open the app in a normal window.</p><div class="btns"><button class="tbtn" id="rc-x">Close</button></div>`;$("rc-x").onclick=close}}}
 function bindBackup(){
- $("b-file").onclick=async()=>{const txt=JSON.stringify(backupObj(),null,1),name="brightboard-backup-"+new Date().toISOString().slice(0,10)+".json";
+ $("b-file").onclick=async()=>{if(!isFull()){openUpgrade("Backup is part of Brightboard Full");return}const txt=JSON.stringify(backupObj(),null,1),name="brightboard-backup-"+new Date().toISOString().slice(0,10)+".json";
   try{const f=new File([txt],name,{type:"application/json"});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:"Brightboard backup"});bOut("Backup shared. Save it to Files, email it to yourself, or AirDrop it to the new device.");return}}catch(e){if(e&&e.name==="AbortError")return}
   try{const u=URL.createObjectURL(new Blob([txt],{type:"application/json"})),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);bOut("Backup file saved to your downloads. If nothing downloaded, use “Copy backup code” instead.")}catch(e){bOut("This browser can't save files. Use “Copy backup code” instead.")}};
- $("b-copy").onclick=async()=>{const code="BB1:"+toB64(JSON.stringify(backupObj()));
+ $("b-copy").onclick=async()=>{if(!isFull()){openUpgrade("Backup is part of Brightboard Full");return}const code="BB1:"+toB64(JSON.stringify(backupObj()));
   let ok=false;try{await navigator.clipboard.writeText(code);ok=true}catch(e){}
   bOut((ok?"<b>Copied.</b> Paste it into a note, text or email to yourself, then use “Restore from code” on the new device.":"Select all the text below and copy it, then use “Restore from code” on the new device.")+`<input id="b-code" readonly value="${esc(code)}" style="margin-top:8px" aria-label="Backup code">`);
   const i=$("b-code");i.addEventListener("focus",()=>i.select())};
@@ -315,7 +334,7 @@ $("ttabs").addEventListener("click",e=>{const t=e.target.closest(".tab");if(!t)r
 $("say").addEventListener("click",()=>{if(sentence.length)speak(sentence.map(s=>s.w).join(" "))});
 $("undo").addEventListener("click",()=>{sentence.pop();renderSent()});
 $("clear").addEventListener("click",()=>{sentence=[];renderSent()});
-$("addTile").addEventListener("click",()=>{card.innerHTML=`<h2>Add a tile</h2>
+$("addTile").addEventListener("click",()=>{if(!isFull()&&custom.length>=CFG.freeTiles){openUpgrade(`The free version includes ${CFG.freeTiles} custom words`);return}card.innerHTML=`<h2>Add a tile</h2>
  <div class="row"><label for="nw">Word or phrase (what it says)</label><input id="nw" maxlength="40" placeholder="e.g. goldfish crackers"></div>
  <div class="row"><label for="ne">Picture (tap one or type an emoji)</label><input id="ne" maxlength="8">${picker()}</div>
  <div class="row"><label for="nc">Colour / word type</label><select id="nc">${Object.entries(COLORS).map(([k,v])=>`<option value="${k}">${v}</option>`).join("")}</select></div>
@@ -338,10 +357,12 @@ let R=store.get("routines",null)||fresh(),cur=store.get("cur","Morning"),done=st
 if(!R[cur])cur=Object.keys(R)[0];
 const today=new Date().toDateString();if(store.get("day","")!==today){done={};store.set("day",today)}
 const save=()=>{store.set("routines",R);store.set("cur",cur);store.set("done",done)};
+const firstR=()=>Object.keys(R)[0],okR=k=>isFull()||k===firstR();
 const D=()=>done[cur]||(done[cur]=[]),S=()=>R[cur].steps,nowI=()=>S().findIndex((s,i)=>!D().includes(i));
 const say=t=>{if(set.speakDay)speak(t)};
 function render(){
- $("dtabs").innerHTML=Object.entries(R).map(([k,v])=>`<button class="tab" role="tab" aria-selected="${k===cur}" data-k="${esc(k)}"><span aria-hidden="true">${pic(v.icon)}</span>${esc(k)}</button>`).join("");
+ if(!okR(cur))cur=firstR();
+ $("dtabs").innerHTML=Object.entries(R).map(([k,v])=>`<button class="tab${okR(k)?"":" locked"}" role="tab" aria-selected="${k===cur}" data-k="${esc(k)}"${okR(k)?"":' aria-label="'+esc(k)+', locked"'}><span aria-hidden="true">${pic(okR(k)?v.icon:"🔒")}</span>${esc(k)}</button>`).join("");
  const st=S(),n=nowI(),all=st.length>0&&n===-1;
  $("hero").style.display=all||!st.length?"none":"";$("yay").classList.toggle("on",all&&!editing);
  if(n>-1){const s=st[n];$("now").innerHTML=`<span class="tag">Now</span><span class="e" aria-hidden="true">${pic(s.e)}</span><span class="w">${esc(s.w)}</span><span class="hint">Tap when done ✓</span>`;
@@ -351,7 +372,7 @@ function render(){
  $("steps").innerHTML=st.length?st.map((s,i)=>{const d=D().includes(i);return `<div class="step${d?" is-done":""}${i===n?" is-now":""}" role="button" tabindex="0" data-i="${i}"><span class="e" aria-hidden="true">${pic(s.e)}</span><span class="w">${esc(s.w)}</span>${s.t?`<span class="t">${esc(s.t)}</span>`:""}<span class="c" aria-label="${d?"done":"not done"}">${d?"✓":""}</span><span class="ed"><button data-a="up" aria-label="Move up">↑</button><button data-a="down" aria-label="Move down">↓</button><button data-a="edit" aria-label="Edit">✎</button><button class="del" data-a="del" aria-label="Remove">✕</button></span></div>`}).join(""):'<p class="note">No steps yet. Hold ⚙︎, then “Edit”, to add some.</p>'}
 function toggle(i){const d=D(),k=d.indexOf(i);if(k>-1)d.splice(k,1);else{d.push(i);if(d.length===S().length){say("All done! Great job!");confetti()}else{const n=nowI();if(n>-1)say("Now, "+S()[n].w)}}save();render();flash($("now"),"pop")}
 $("now").addEventListener("click",()=>{const n=nowI();if(n>-1)toggle(n)});
-$("dtabs").addEventListener("click",e=>{const t=e.target.closest(".tab");if(!t)return;cur=t.dataset.k;save();render();const n=nowI();if(n>-1)say(cur+". Now, "+S()[n].w)});
+$("dtabs").addEventListener("click",e=>{const t=e.target.closest(".tab");if(!t)return;if(!okR(t.dataset.k)){if(editing)openUpgrade("More routines come with Brightboard Full");else toast("Parents: unlock more routines in ⚙︎ settings");return}cur=t.dataset.k;save();render();const n=nowI();if(n>-1)say(cur+". Now, "+S()[n].w)});
 $("steps").addEventListener("click",e=>{const row=e.target.closest(".step");if(!row)return;const i=+row.dataset.i,a=e.target.closest("[data-a]")?.dataset.a;
  if(editing){if(!a)return;const st=S();
   if(a==="up"&&i>0)[st[i-1],st[i]]=[st[i],st[i-1]];
@@ -370,7 +391,7 @@ function openStep(i){const s=i!=null?S()[i]:{w:"",e:"",t:""};card.innerHTML=`<h2
  <div class="btns"><button class="tbtn" id="cx">Cancel</button><button class="tbtn pri" id="sv">Save</button></div>`;sheet.classList.add("on");bindPicks("se");
  $("cx").onclick=close;$("sv").onclick=()=>{const w=$("sw").value.trim();if(!w){$("sw").focus();return}const n={w,e:$("se").value.trim()||"⭐",t:$("stt").value.trim()};if(i!=null)S()[i]=n;else S().push(n);done[cur]=[];save();close();render()}}
 $("addStep").addEventListener("click",()=>openStep(null));
-$("addRoutine").addEventListener("click",()=>{card.innerHTML=`<h2>New routine</h2>
+$("addRoutine").addEventListener("click",()=>{if(!isFull()){openUpgrade("Your own routines come with Brightboard Full");return}card.innerHTML=`<h2>New routine</h2>
  <div class="row"><label for="rn">Name</label><input id="rn" maxlength="24" placeholder="e.g. Doctor visit"></div>
  <div class="row"><label for="ri">Icon</label><input id="ri" maxlength="8">${picker()}</div>
  <div class="btns"><button class="tbtn" id="cx">Cancel</button><button class="tbtn pri" id="sv">Create</button></div>

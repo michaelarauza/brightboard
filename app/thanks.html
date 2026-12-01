@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Thank you · Brightboard</title>
+<link rel="icon" href="img/icon-192.png">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+/* VOICE: warm thank-you note. IDEA: a gift tag. PICTURE: the unlock code, large. COLOUR and TYPE: app teal and paper; Fredoka. LAYOUT: one centred card. */
+:root{color-scheme:light dark;--bg:light-dark(#f6f3ec,#15181d);--panel:light-dark(#fff,#22262d);--ink:light-dark(#1d2129,#eef0f4);--soft:light-dark(#5b6270,#a6adbb);--line:light-dark(#e2ddd1,#353a44);--accent:light-dark(#0f766e,#5eead4);--onacc:light-dark(#fff,#0b2b28)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;padding:24px 16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:28px 22px;max-width:480px;width:100%;text-align:center}
+h1{font:600 34px/1.1 Fredoka,sans-serif;margin:8px 0 10px}
+.big{font-size:72px;line-height:1}
+.code{font:600 clamp(24px,7vw,32px) Fredoka,sans-serif;letter-spacing:.04em;background:var(--bg);border:2px dashed var(--accent);border-radius:16px;padding:14px;margin:16px 0 8px;user-select:all;-webkit-user-select:all;white-space:nowrap}
+.btn{display:flex;align-items:center;justify-content:center;min-height:54px;border-radius:16px;background:var(--accent);color:var(--onacc);font:600 20px Fredoka,sans-serif;text-decoration:none;margin-top:16px;border:0;width:100%;cursor:pointer}
+.ghost{background:transparent;color:var(--ink);border:2px solid var(--line);min-height:46px;font-size:17px;margin-top:8px}
+p{color:var(--soft);margin:8px 0}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+</style>
+</head>
+<body>
+<main class="card" id="main">
+  <div class="big" aria-hidden="true">🎉</div>
+  <h1>Thank you!</h1>
+  <p>Brightboard Full is unlocked on this device.</p>
+  <p><strong>Save this unlock code</strong> for your other phones or tablets, or if you ever reinstall:</p>
+  <div class="code" id="code">BRIGHT-GPVX-4ZWM</div>
+  <button class="btn ghost" id="copy" type="button">Copy code</button>
+  <a class="btn" href="./#talk">Open Brightboard</a>
+  <p style="font-size:14px;margin-top:16px">On another device, open Brightboard, press and hold ⚙︎, and enter the code under Brightboard Full. Stripe also emailed you a receipt.</p>
+</main>
+<script>
+{
+const ok=/^cs_/.test(new URLSearchParams(location.search).get("session_id")||"");
+if(ok){try{localStorage.setItem("dt_full","true")}catch(e){}}
+else{document.getElementById("main").innerHTML='<div class="big" aria-hidden="true">🔒</div><h1>Brightboard Full</h1><p>This page opens after checkout. If you bought Brightboard Full and lost your code, reply to your Stripe receipt email and we\'ll send it again.</p><a class="btn" href="./#talk">Open Brightboard</a>'}
+const c=document.getElementById("copy");if(c)c.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(document.getElementById("code").textContent);c.textContent="Copied ✓"}catch(e){c.textContent="Press and hold the code to copy"}});
+}
+</script>
+</body>
+</html>

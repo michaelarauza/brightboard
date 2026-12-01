@@ -44,6 +44,9 @@ header.top img{width:36px;height:36px;border-radius:9px}
 .phone:nth-child(1){transform:rotate(-3deg)}.phone:nth-child(2){transform:translateY(-18px)}.phone:nth-child(3){transform:rotate(3deg)}
 .mag{position:absolute;width:26px;height:26px;border-radius:50%;top:-10px;box-shadow:0 3px 5px rgba(0,0,0,.25)}
 .demo-wrap{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.vtabs{display:flex;gap:6px;justify-content:center;margin:0 auto 14px;max-width:340px}
+.vtabs button{flex:1;min-height:44px;border-radius:22px;border:2px solid var(--line);background:var(--panel);color:var(--ink);font:600 16px Fredoka,sans-serif;cursor:pointer}
+.vtabs button[aria-selected=true]{background:var(--teal);border-color:var(--teal);color:var(--onteal)}
 .dphone{border-radius:34px;padding:10px;background:#1d2129;box-shadow:0 24px 50px -18px rgba(0,0,0,.45);max-width:340px;margin:0 auto;width:100%}
 .dphone video{display:block;width:100%;aspect-ratio:430/932;border-radius:26px;background:#f6f3ec;object-fit:cover}
 .lead2{font-size:clamp(17px,1.8vw,20px);color:var(--soft);margin:0 0 14px}
@@ -103,12 +106,18 @@ footer .in{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
 
 <section class="band" id="demo" style="padding-top:0">
   <div class="in demo-wrap">
-    <div class="dphone"><video src="img/demo.mp4" poster="img/demo-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Demo video: building the sentence I want cookie, checking off a morning routine, and the visual timer counting down"></video></div>
+    <div>
+      <div class="vtabs" role="tablist" aria-label="Demo videos">
+        <button role="tab" aria-selected="true" data-v="tour">Full tour</button>
+        <button role="tab" aria-selected="false" data-v="schedule">Schedules</button>
+      </div>
+      <div class="dphone"><video id="dvid" src="img/demo.mp4" poster="img/demo-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Demo video: building the sentence I want cookie, checking off a morning routine, and the visual timer counting down"></video></div>
+    </div>
     <div>
       <h2>See it in action</h2>
       <p class="lead2">Thirty seconds of a real morning: your child asks for a snack with pictures, works through the routine one step at a time, and watches the timer run down.</p>
-      <ul class="dlist"><li><b>Talk:</b> tap “I”, “want”, “cookie”, then “Say it” to hear it out loud</li><li><b>My Day:</b> big Now and Next cards, then confetti at the end</li><li><b>Timer:</b> the red wedge shrinks so they can see time passing</li></ul>
-      <div class="cta"><a class="btn" href="app/?demo=1#talk">Try the demo</a><a class="btn ghost" href="#price">Get Brightboard · $9.99</a></div>
+      <ul class="dlist"><li><b>Schedules:</b> build a routine for the doctor, a haircut or a new school in a minute, with pictures for each step</li><li><b>Talk:</b> tap “I”, “want”, “cookie”, then “Say it” to hear it out loud</li><li><b>My Day:</b> big Now and Next cards, then confetti at the end</li><li><b>Timer:</b> the red wedge shrinks so they can see time passing</li></ul>
+      <div class="cta"><a class="btn" id="dtry" href="app/?demo=1#talk">Try the demo</a><a class="btn ghost" href="#price">Get Brightboard · $9.99</a></div>
       <p class="small">The demo is a sample. It has a few categories, one routine, and a 1-minute timer, and nothing is saved.</p>
     </div>
   </div>
@@ -175,5 +184,15 @@ footer .in{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
   <span>© 2026 Brightboard · <a href="privacy.html">Privacy</a></span>
   <span>Pictures: <a href="https://github.com/jdecked/twemoji">Twemoji</a>, CC-BY 4.0. Fonts: Fredoka and Atkinson Hyperlegible, SIL OFL.</span>
 </div></footer>
+<script>
+{
+const V={tour:{src:"img/demo.mp4",poster:"img/demo-poster.jpg",label:"Demo video: building the sentence I want cookie, checking off a morning routine, and the visual timer counting down",try:"app/?demo=1#talk",t:"Try the demo"},
+ schedule:{src:"img/demo-schedule.mp4",poster:"img/demo-schedule-poster.jpg",label:"Demo video: a parent builds a Doctor visit routine with pictures, then the child checks off each step",try:"app/?demo=1#day",t:"Try the schedule"}};
+const vid=document.getElementById("dvid"),tr=document.getElementById("dtry");
+document.querySelector(".vtabs").addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(!b)return;const c=V[b.dataset.v];
+ document.querySelectorAll(".vtabs button").forEach(x=>x.setAttribute("aria-selected",String(x===b)));
+ vid.poster=c.poster;vid.src=c.src;vid.setAttribute("aria-label",c.label);tr.href=c.try;tr.textContent=c.t;const pr=vid.play();if(pr&&pr.catch)pr.catch(()=>{})});
+}
+</script>
 </body>
 </html>

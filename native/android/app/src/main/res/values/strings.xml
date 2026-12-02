@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Brightboard</string>
+    <string name="title_activity_main">Brightboard</string>
+    <string name="package_name">com.getbrightboard.app</string>
+    <string name="custom_url_scheme">com.getbrightboard.app</string>
+</resources>

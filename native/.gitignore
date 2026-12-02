@@ -3,3 +3,8 @@ www/
 ios/App/Pods/
 ios/DerivedData/
 ios/App/App/public/
+*.jks
+*.keystore
+android/app/src/main/assets/public/
+android/app/src/main/assets/capacitor.config.json
+android/app/src/main/assets/capacitor.plugins.json

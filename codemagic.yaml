@@ -43,3 +43,29 @@ workflows:
       app_store_connect:
         auth: integration
         submit_to_testflight: false   # internal testers get every build automatically
+
+  android-release:
+    name: Brightboard Android (Google Play)
+    instance_type: linux_x2
+    max_build_duration: 40
+    environment:
+      node: 24
+      java: 21
+      android_signing:
+        - brightboard_upload
+    triggering:
+      events: []   # build only when started by hand
+    scripts:
+      - name: Install
+        script: cd native && npm ci
+      - name: Copy the web app into the Android project
+        script: cd native && node scripts/build-www.mjs && npx cap sync android
+      - name: Build the app bundle
+        script: |
+          cd native/android
+          chmod +x gradlew
+          export BB_VERSION_CODE=$(( ${BUILD_NUMBER:-1} + 100 ))
+          echo "Using versionCode $BB_VERSION_CODE"
+          ./gradlew bundleRelease
+    artifacts:
+      - native/android/app/build/outputs/**/*.aab

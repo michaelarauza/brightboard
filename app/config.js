@@ -7,8 +7,8 @@ window.BB_CONFIG = {
   paywall: true,
   freeVersion: false,
   price: "$9.99",
-  buyUrl: "",
-  polarOrgId: "",
+  buyUrl: "https://buy.polar.sh/polar_cl_mbQ7FHy1J4ktVJdEUg6U0c67xVt3jjMt4ODoL1QLlAH",
+  polarOrgId: "bacc2739-cc7e-41b0-8d67-1b00b80ed019",
   freeTiles: 3,
   // true = anyone who used Brightboard before the paywall was switched on keeps it, on that device.
   earlyAccessKeepsFull: true

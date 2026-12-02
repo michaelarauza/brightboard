@@ -1,0 +1,11 @@
+{
+  "appId": "com.getbrightboard.app",
+  "appName": "Brightboard",
+  "webDir": "www",
+  "backgroundColor": "#f6f3ec",
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#f6f3ec",
+    "limitsNavigationsToAppBoundDomains": false
+  }
+}

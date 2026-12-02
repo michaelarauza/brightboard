@@ -29,8 +29,12 @@ workflows:
       - name: Build number
         script: |
           cd native/ios/App
-          LATEST=$(app-store-connect get-latest-app-store-build-number "$APP_STORE_APPLE_ID" 2>/dev/null || echo 0)
-          agvtool new-version -all $((LATEST + 1))
+          # Next number = higher of (latest TestFlight upload + 1) and Codemagic's own build counter
+          LATEST=$(app-store-connect get-latest-testflight-build-number "$APP_STORE_APPLE_ID" 2>/dev/null | tail -1 | tr -dc '0-9')
+          NEXT=$(( ${LATEST:-0} + 1 ))
+          if [ "$NEXT" -lt "${BUILD_NUMBER:-0}" ]; then NEXT=$BUILD_NUMBER; fi
+          echo "Using build number $NEXT"
+          agvtool new-version -all "$NEXT"
       - name: Build the app
         script: xcode-project build-ipa --project "native/ios/App/App.xcodeproj" --scheme "App"
     artifacts:

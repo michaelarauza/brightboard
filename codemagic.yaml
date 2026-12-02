@@ -1,7 +1,7 @@
 # Free cloud build for the iPhone version of Brightboard (Codemagic personal plan: 500 free Mac minutes/month).
 # Before the first build, in Codemagic:
 #   1. Teams > Integrations > App Store Connect: add an API key and name it exactly "Brightboard ASC".
-#   2. Set APP_STORE_APPLE_ID below to the app's Apple ID (App Store Connect > the app > App Information).
+#   2. APP_STORE_APPLE_ID is set below (Brightboard: Talk & Routines = 6841773366).
 workflows:
   ios-release:
     name: Brightboard iOS (App Store)
@@ -16,7 +16,7 @@ workflows:
         distribution_type: app_store
         bundle_identifier: com.getbrightboard.app
       vars:
-        APP_STORE_APPLE_ID: 0
+        APP_STORE_APPLE_ID: 6841773366
     triggering:
       events: []   # build only when started by hand
     scripts:

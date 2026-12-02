@@ -32,6 +32,8 @@ input{-webkit-user-select:text;user-select:text}
 button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 img.pi{width:1em;height:1em;display:inline-block;vertical-align:-.1em;pointer-events:none;-webkit-user-drag:none}
+img.pi.photo{object-fit:cover;border-radius:.14em;width:1.25em;height:1.25em}
+.tile .e img.pi.photo{width:1.6em;height:1.6em}
 .view{display:none;padding:max(10px,env(safe-area-inset-top)) max(3vw,10px) calc(96px + env(safe-area-inset-bottom));max-width:1100px;margin:0 auto}
 .view.on{display:block}
 .tbtn{flex:none;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel);font-weight:700}
@@ -131,7 +133,9 @@ img.pi{width:1em;height:1em;display:inline-block;vertical-align:-.1em;pointer-ev
 input,select{font:inherit;font-size:16px;min-height:46px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
 input[type=range]{padding:0}input[type=checkbox]{width:22px;min-height:22px;height:22px;margin:0 8px 0 0;vertical-align:middle}
 .btns{display:flex;gap:8px;flex-wrap:wrap}.btns .tbtn{flex:1}
-.picks{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.picks button{width:46px;height:46px;font-size:26px;border-radius:10px;border:1px solid var(--line);background:var(--bg);display:flex;align-items:center;justify-content:center}
+.pk{display:grid;gap:8px}.pkcur{display:flex;align-items:center;gap:10px;min-height:64px;font-size:52px}.pkcur .note{font-size:15px}
+.pkbtns{display:flex;gap:8px;flex-wrap:wrap}.pkbtns .tbtn{flex:1;display:flex;align-items:center;justify-content:center;gap:6px}
+.picks{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px;max-height:240px;overflow-y:auto;-webkit-overflow-scrolling:touch}.picks button[aria-pressed=true]{outline:3px solid var(--accent)}.picks button{width:46px;height:46px;font-size:26px;border-radius:10px;border:1px solid var(--line);background:var(--bg);display:flex;align-items:center;justify-content:center}
 .note{font-size:13px;color:var(--soft);margin:10px 0 0}
 @media(prefers-reduced-motion:reduce){.flash,.pop{animation:none}.tile{transition:none}.conf{display:none}.prog i{transition:none}}
 @media(max-width:600px){.say{width:76px;font-size:17px}.chip{width:56px;height:62px}.chip b{font-size:24px}
@@ -215,6 +219,7 @@ input[type=range]{padding:0}input[type=checkbox]{width:22px;min-height:22px;heig
 <div class="sheet" id="sheet" role="dialog" aria-modal="true"><div class="card" id="card"></div></div>
 
 <script src="config.js"></script>
+<script src="emoji.js"></script>
 <script>
 {
 /* ---------- shared ---------- */
@@ -222,10 +227,11 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const DEMO=new URLSearchParams(location.search).has("demo");
 const MEM={};
-const store=DEMO?{get(k,d){return k in MEM?MEM[k]:d},set(k,v){MEM[k]=v}}:{get(k,d){try{const v=localStorage.getItem("dt_"+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("dt_"+k,JSON.stringify(v))}catch(e){}}};
+const store=DEMO?{get(k,d){return k in MEM?MEM[k]:d},set(k,v){MEM[k]=v;return true}}:{get(k,d){try{const v=localStorage.getItem("dt_"+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("dt_"+k,JSON.stringify(v));return true}catch(e){return false}}};
 // Twemoji file name for an emoji (same rule Twemoji uses)
 function code(e){const s=e.indexOf("‍")<0?e.replace(/️/g,""):e;return[...s].map(c=>c.codePointAt(0).toString(16)).join("-")}
-function pic(e){e=String(e||"⭐");return `<img class="pi" src="icons/${code(e)}.svg" alt="" data-e="${esc(e)}">`}
+const isPhoto=e=>/^data:image\//.test(e||"");
+function pic(e,lazy){e=String(e||"⭐");if(isPhoto(e))return `<img class="pi photo" src="${e}" alt="">`;return `<img class="pi" src="icons/${code(e)}.svg" alt="" data-e="${esc(e)}"${lazy?' loading="lazy"':""}>`}
 document.addEventListener("error",ev=>{const t=ev.target;if(t&&t.classList&&t.classList.contains("pi"))t.replaceWith(document.createTextNode(t.dataset.e||""))},true);
 let set=Object.assign({rate:.9,voice:"",speakTap:true,size:104,speakDay:true,chime:true},store.get("settings",{}));
 const saveSet=()=>store.set("settings",set);
@@ -273,9 +279,33 @@ function openUpgrade(why){card.innerHTML=`<h2>${esc(why)}</h2>${fullBlock()}<div
 const sheet=$("sheet"),card=$("card");const close=()=>sheet.classList.remove("on");
 sheet.addEventListener("click",e=>{if(e.target===sheet)close()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});
-const PICKS="⏰🚽👕🥣🪥👟🎒🏫🏠🧼🍎✏️🧸🍽️🛁📖🌙😴🥞🏞️🥪📚🚗🛒🩺💊🦷✂️🏊⚽🎵📺📱🧩🖍️🎨🤗🚌🍕💧🧃🤫🐶🌳👋🎂🍪🍌🥛🐟⭐❤️🙂😢😠🎮🛝🫧🧱📋".match(/\p{Extended_Pictographic}(‍\p{Extended_Pictographic})*️?/gu);
-function picker(){return `<div class="picks">${PICKS.map(e=>`<button type="button" data-p="${esc(e)}" aria-label="${esc(e)}">${pic(e)}</button>`).join("")}</div>`}
-function bindPicks(inp){card.querySelector(".picks").addEventListener("click",e=>{const b=e.target.closest("[data-p]");if(b)$(inp).value=b.dataset.p})}
+const PICKS="⏰🚽👕🥣🪥👟🎒🏫🏠🧼🍎✏️🧸🍽️🛁📖🌙😴🥞🏞️🥪📚🚗🛒🩺💊✂️🏊⚽🎵📺📱📞💻🧩🖍️🎨🤗🚌🍕💧🧃🤫🐶🐱🌳👋🎂🍪🍌🥛🐟⭐❤️🙂😢😠🎮🛝🫧🧱📋🚲🛴🎧🧦🧥🧢🦖🦄🚂✈️🌈☔🍦🍓🥕🌮🍩👶👵👴👩👨👧👦".match(/\p{Extended_Pictographic}(\u200d\p{Extended_Pictographic})*\ufe0f?/gu);
+const ALL=(window.BB_EMOJI||[]).filter(r=>r[0]);
+const choice={};
+const grid=(list,sel)=>list.map(e=>`<button type="button" data-p="${esc(e)}" aria-label="${esc((ALL.find(r=>r[0]===e)||[,e])[1].split(" ").slice(0,3).join(" "))}" aria-pressed="${e===sel}">${pic(e,true)}</button>`).join("");
+function picker(id,cur){choice[id]=cur||"";return `<div class="pk" data-pk="${id}">
+ <div class="pkcur" id="${id}-cur">${cur?pic(cur):'<span class="note">Pick a picture, search, or use a photo</span>'}</div>
+ <div class="pkbtns"><button type="button" class="tbtn" data-ph="cam">${pic("📷")} Take photo</button><button type="button" class="tbtn" data-ph="lib">${pic("🖼️")} Choose photo</button></div>
+ <input type="file" accept="image/*" capture="environment" hidden data-in="cam"><input type="file" accept="image/*" hidden data-in="lib">
+ <input id="${id}-q" type="search" placeholder="Search pictures, e.g. phone, dog, swing" aria-label="Search pictures" autocomplete="off">
+ <div class="picks" id="${id}-g">${grid(PICKS,cur)}</div></div>`}
+function findPics(q){q=q.trim().toLowerCase();if(!q)return PICKS;
+ const em=q.match(/\p{Extended_Pictographic}(\u200d\p{Extended_Pictographic})*\ufe0f?/gu);if(em)return em;
+ const t=q.split(/\s+/);const hit=ALL.filter(([,w])=>{const ws=w.split(" ");return t.every(x=>ws.some(y=>y.startsWith(x)))});
+ hit.sort((a,b)=>(a[1].startsWith(t[0])?0:1)-(b[1].startsWith(t[0])?0:1));return hit.slice(0,160).map(r=>r[0])}
+function readPhoto(f){return new Promise((ok,no)=>{const u=URL.createObjectURL(f),im=new Image();
+ im.onload=()=>{try{const S=320,m=Math.min(im.naturalWidth,im.naturalHeight),c=document.createElement("canvas");c.width=c.height=S;
+  const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,S,S);x.drawImage(im,(im.naturalWidth-m)/2,(im.naturalHeight-m)/2,m,m,0,0,S,S);URL.revokeObjectURL(u);ok(c.toDataURL("image/jpeg",.8))}catch(e){no(e)}};
+ im.onerror=()=>{URL.revokeObjectURL(u);no(new Error("bad image"))};im.src=u})}
+function bindPicks(id){const box=card.querySelector(`[data-pk="${id}"]`),g=$(id+"-g"),q=$(id+"-q");
+ const setPick=e=>{choice[id]=e;$(id+"-cur").innerHTML=pic(e);g.querySelectorAll("[aria-pressed=true]").forEach(b=>b.setAttribute("aria-pressed","false"));const b=g.querySelector(`[data-p="${CSS.escape(e)}"]`);if(b)b.setAttribute("aria-pressed","true")};
+ g.addEventListener("click",e=>{const b=e.target.closest("[data-p]");if(b)setPick(b.dataset.p)});
+ let qt;q.addEventListener("input",()=>{clearTimeout(qt);qt=setTimeout(()=>{const r=findPics(q.value);g.innerHTML=r.length?grid(r,choice[id]):'<p class="note">No pictures for that word. Try another word, or use a photo.</p>';if(r.length===1&&/\p{Extended_Pictographic}/u.test(q.value))setPick(r[0])},120)});
+ box.querySelectorAll("[data-ph]").forEach(b=>b.onclick=()=>box.querySelector(`[data-in="${b.dataset.ph}"]`).click());
+ box.querySelectorAll("[data-in]").forEach(inp=>inp.onchange=async()=>{const f=inp.files&&inp.files[0];inp.value="";if(!f)return;
+  try{setPick(await readPhoto(f))}catch(e){toast("That photo couldn't be opened. Try another one.")}})}
+const getPick=id=>choice[id]||"";
+const saved=ok=>{if(!ok)toast("Storage is full. Remove some photo tiles, then try again.");return ok};
 /* parent lock: press and hold 1.5s (keyboard: Enter) */
 document.querySelectorAll("[data-parent]").forEach(pb=>{let t;const bar=pb.querySelector("i");
  const off=()=>{clearTimeout(t);bar.style.transition="none";bar.style.width="0"};
@@ -351,15 +381,19 @@ function bindBackup(){
 const Talk=(()=>{
 const CORE=[["I","🙋","who"],["you","👉","who"],["want","🤲","do"],["more","➕","do"],["help","🆘","do"],["stop","✋","no"],["yes","👍","social"],["no","👎","no"],["all done","🏁","social"],["go","🟢","do"],["like","❤️","desc"],["don't","🚫","no"]];
 const CATS={
- "Feelings":["😊",[["happy","😊"],["sad","😢"],["mad","😠"],["scared","😨"],["tired","😴"],["sick","🤒"],["excited","🤩"],["calm","😌"],["frustrated","😤"],["silly","🤪"],["bored","🥱"],["hurt","🤕"]],"desc"],
- "Needs":["🧩",[["bathroom","🚽"],["break","⏸️"],["quiet","🤫"],["hug","🤗"],["water","💧"],["hungry","🍽️"],["too loud","🔊"],["hurts","🩹"],["sleep","🛏️"],["wait","⏳"],["my turn","🙋"],["leave me alone","🚪"]],"thing"],
- "Food":["🍎",[["apple","🍎"],["banana","🍌"],["pizza","🍕"],["chicken","🍗"],["rice","🍚"],["noodles","🍜"],["sandwich","🥪"],["cereal","🥣"],["cookie","🍪"],["fries","🍟"],["grapes","🍇"],["snack","🥨"]],"thing"],
- "Drinks":["🥤",[["water","💧"],["milk","🥛"],["juice","🧃"],["chocolate milk","🍫"],["smoothie","🥤"],["cup","🥤"]],"thing"],
- "Play":["🧸",[["tablet","📱"],["TV","📺"],["blocks","🧱"],["ball","⚽"],["outside","🌳"],["slide","🛝"],["music","🎵"],["draw","🖍️"],["book","📖"],["cars","🚗"],["bubbles","🫧"],["game","🎮"]],"thing"],
- "Places":["🏠",[["home","🏠"],["school","🏫"],["park","🏞️"],["car","🚗"],["store","🛒"],["outside","🌳"],["bedroom","🛏️"],["grandma's","👵"],["pool","🏊"],["doctor","🩺"]],"thing"],
- "People":["👪",[["mom","👩"],["dad","👨"],["sister","👧"],["brother","👦"],["teacher","🧑‍🏫"],["friend","🧒"],["grandma","👵"],["grandpa","👴"],["me","🙋"]],"who"],
- "Actions":["🏃",[["eat","🍴"],["drink","🥤"],["play","🧸"],["look","👀"],["open","📂"],["get","✊"],["give","🤲"],["come","👋"],["sit","🪑"],["walk","🚶"],["read","📖"],["watch","📺"]],"do"],
- "Talk":["💬",[["hi","👋"],["bye","👋"],["please","🙏"],["thank you","💐"],["sorry","😔"],["I love you","❤️"],["my name is","🏷️"],["what?","❓"],["where?","📍"],["how are you?","🙂"]],"social"]};
+ "Feelings":["😊",[["happy","😊"],["sad","😢"],["mad","😠"],["scared","😨"],["tired","😴"],["sick","🤒"],["excited","🤩"],["calm","😌"],["frustrated","😤"],["silly","🤪"],["bored","🥱"],["hurt","🤕"],["worried","😟"],["shy","🙈"],["proud","😎"],["confused","😕"],["surprised","😮"],["love","🥰"],["nervous","😬"],["okay","🙂"]],"desc"],
+ "Needs":["🧩",[["bathroom","🚽"],["break","⏸️"],["quiet","🤫"],["hug","🤗"],["water","💧"],["hungry","🍽️"],["too loud","🔊"],["hurts","🩹"],["sleep","🛏️"],["wait","⏳"],["my turn","🙋"],["leave me alone","🚪"],["headphones","🎧"],["blanket","🛌"],["medicine","💊"],["too hot","🥵"],["too cold","🥶"],["help me","🆘"],["new diaper","🧷"],["wash hands","🧼"]],"thing"],
+ "Food":["🍎",[["apple","🍎"],["banana","🍌"],["pizza","🍕"],["chicken","🍗"],["rice","🍚"],["noodles","🍜"],["sandwich","🥪"],["cereal","🥣"],["cookie","🍪"],["fries","🍟"],["grapes","🍇"],["snack","🥨"],["strawberry","🍓"],["orange","🍊"],["watermelon","🍉"],["carrot","🥕"],["broccoli","🥦"],["corn","🌽"],["egg","🥚"],["pancakes","🥞"],["bread","🍞"],["cheese","🧀"],["hot dog","🌭"],["burger","🍔"],["taco","🌮"],["soup","🍲"],["yogurt","🍨"],["ice cream","🍦"],["candy","🍬"],["popcorn","🍿"]],"thing"],
+ "Drinks":["🥤",[["water","💧"],["milk","🥛"],["juice","🧃"],["chocolate milk","🍫"],["smoothie","🥤"],["cup","🥤"],["ice","🧊"],["hot chocolate","☕"],["straw","🥤"],["more please","🙏"]],"thing"],
+ "Play":["🧸",[["tablet","📱"],["phone","📱"],["TV","📺"],["blocks","🧱"],["ball","⚽"],["outside","🌳"],["slide","🛝"],["swing","🎠"],["music","🎵"],["draw","🖍️"],["paint","🎨"],["book","📖"],["cars","🚗"],["train","🚂"],["bubbles","🫧"],["game","🎮"],["puzzle","🧩"],["dolls","🪆"],["dinosaurs","🦖"],["bike","🚲"],["scooter","🛴"],["trampoline","🤸"],["sand","🏖️"],["swim","🏊"],["computer","💻"],["dance","💃"]],"thing"],
+ "Places":["🏠",[["home","🏠"],["school","🏫"],["park","🏞️"],["car","🚗"],["store","🛒"],["outside","🌳"],["bedroom","🛏️"],["bathroom","🛁"],["kitchen","🍳"],["grandma's","👵"],["pool","🏊"],["beach","🏖️"],["doctor","🩺"],["dentist","🦷"],["restaurant","🍽️"],["library","📚"],["church","⛪"],["playground","🛝"],["bus","🚌"],["airplane","✈️"]],"thing"],
+ "People":["👪",[["mom","👩"],["dad","👨"],["sister","👧"],["brother","👦"],["baby","👶"],["teacher","🧑‍🏫"],["friend","🧒"],["grandma","👵"],["grandpa","👴"],["aunt","👩‍🦱"],["uncle","👨‍🦱"],["cousin","🧑"],["doctor","🧑‍⚕️"],["bus driver","🧑‍✈️"],["police","👮"],["me","🙋"]],"who"],
+ "Actions":["🏃",[["eat","🍴"],["drink","🥤"],["play","🧸"],["look","👀"],["open","📂"],["close","🔒"],["get","✊"],["give","🤲"],["come","👋"],["sit","🪑"],["stand","🧍"],["walk","🚶"],["run","🏃"],["jump","🦘"],["read","📖"],["watch","📺"],["listen","👂"],["sing","🎤"],["call","📞"],["wash","🧼"],["clean up","🧹"],["finish","🏁"],["turn on","💡"],["turn off","🌑"]],"do"],
+ "Clothes":["👕",[["shirt","👕"],["pants","👖"],["shoes","👟"],["socks","🧦"],["jacket","🧥"],["hat","🧢"],["dress","👗"],["pajamas","🛌"],["gloves","🧤"],["scarf","🧣"],["boots","🥾"],["glasses","👓"],["backpack","🎒"],["too tight","😣"]],"thing"],
+ "Body":["🖐️",[["head","🙆"],["eyes","👀"],["ears","👂"],["nose","👃"],["mouth","👄"],["teeth","🦷"],["hand","✋"],["arm","💪"],["leg","🦵"],["foot","🦶"],["tummy","🤰"],["back","🔙"],["it hurts here","🤕"],["itchy","🐜"]],"thing"],
+ "Animals":["🐶",[["dog","🐶"],["cat","🐱"],["fish","🐟"],["bird","🐦"],["horse","🐴"],["cow","🐮"],["pig","🐷"],["chicken","🐔"],["duck","🦆"],["bunny","🐰"],["bear","🐻"],["lion","🦁"],["monkey","🐵"],["elephant","🐘"],["giraffe","🦒"],["frog","🐸"],["turtle","🐢"],["shark","🦈"],["bug","🐛"],["butterfly","🦋"]],"thing"],
+ "Weather":["🌤️",[["sunny","☀️"],["cloudy","☁️"],["rain","🌧️"],["storm","⛈️"],["snow","❄️"],["windy","🌬️"],["rainbow","🌈"],["hot","🔥"],["cold","🥶"],["day","🌞"],["night","🌙"],["umbrella","☂️"]],"thing"],
+ "Talk":["💬",[["hi","👋"],["bye","👋"],["please","🙏"],["thank you","💐"],["sorry","😔"],["I love you","❤️"],["my name is","🏷️"],["what?","❓"],["where?","📍"],["who?","🧐"],["when?","🕐"],["why?","🤔"],["how are you?","🙂"],["good job","🌟"],["again","🔁"],["I don't know","🤷"],["look at me","👀"],["excuse me","✋"],["good morning","🌅"],["good night","🌙"]],"social"]};
 const COLORS={who:"People (yellow)",do:"Action (green)",desc:"Describe (blue)",thing:"Thing (orange)",social:"Social (pink)",no:"No / stop (red)",misc:"Other (purple)"};
 let custom=store.get("tiles",[]),tab=store.get("ttab","Feelings"),sentence=[];
 const tile=(w,e,c,i,cu)=>`<button class="tile ${c}${cu?" custom":""}" data-w="${esc(w)}" data-e="${esc(e)}" data-c="${c}"${cu?` data-i="${i}"`:""}><span class="e" aria-hidden="true">${pic(e)}</span><span class="w">${esc(w)}</span>${cu?'<span class="x" aria-label="Remove">✕</span>':""}</button>`;
@@ -383,12 +417,12 @@ $("undo").addEventListener("click",()=>{sentence.pop();renderSent()});
 $("clear").addEventListener("click",()=>{sentence=[];renderSent()});
 $("addTile").addEventListener("click",()=>{if(!isFull()&&custom.length>=CFG.freeTiles){openUpgrade(`The free version includes ${CFG.freeTiles} custom words`);return}card.innerHTML=`<h2>Add a tile</h2>
  <div class="row"><label for="nw">Word or phrase (what it says)</label><input id="nw" maxlength="40" placeholder="e.g. goldfish crackers"></div>
- <div class="row"><label for="ne">Picture (tap one or type an emoji)</label><input id="ne" maxlength="8">${picker()}</div>
+ <div class="row"><label for="ne-q">Picture</label>${picker("ne")}</div>
  <div class="row"><label for="nc">Colour / word type</label><select id="nc">${Object.entries(COLORS).map(([k,v])=>`<option value="${k}">${v}</option>`).join("")}</select></div>
  <div class="row"><label for="nt">Put it in</label><select id="nt">${[...Object.keys(CATS),"Mine"].map(c=>`<option ${c===tab?"selected":""}>${c}</option>`).join("")}</select></div>
  <div class="btns"><button class="tbtn" id="cx">Cancel</button><button class="tbtn pri" id="sv">Save tile</button></div>`;
  sheet.classList.add("on");bindPicks("ne");$("cx").onclick=close;
- $("sv").onclick=()=>{const w=$("nw").value.trim();if(!w){$("nw").focus();return}custom.push({w,e:$("ne").value.trim()||"⭐",c:$("nc").value,cat:$("nt").value});store.set("tiles",custom);tab=$("nt").value;close();render()}});
+ $("sv").onclick=()=>{const w=$("nw").value.trim();if(!w){$("nw").focus();return}custom.push({w,e:getPick("ne")||"⭐",c:$("nc").value,cat:$("nt").value});if(!saved(store.set("tiles",custom))){custom.pop();return}tab=$("nt").value;close();render()}});
 return{render,size};
 })();
 
@@ -433,17 +467,17 @@ $("again").addEventListener("click",()=>{done[cur]=[];save();render();if(S()[0])
 $("yayE").innerHTML=pic("🌟");
 function openStep(i){const s=i!=null?S()[i]:{w:"",e:"",t:""};card.innerHTML=`<h2>${i!=null?"Edit step":"Add a step"}</h2>
  <div class="row"><label for="sw">Step name</label><input id="sw" maxlength="40" value="${esc(s.w)}" placeholder="e.g. Take medicine"></div>
- <div class="row"><label for="se">Picture (tap one or type an emoji)</label><input id="se" maxlength="8" value="${esc(s.e)}">${picker()}</div>
+ <div class="row"><label for="se-q">Picture</label>${picker("se",s.e)}</div>
  <div class="row"><label for="stt">Time (optional)</label><input id="stt" maxlength="10" value="${esc(s.t)}" placeholder="e.g. 7:30"></div>
  <div class="btns"><button class="tbtn" id="cx">Cancel</button><button class="tbtn pri" id="sv">Save</button></div>`;sheet.classList.add("on");bindPicks("se");
- $("cx").onclick=close;$("sv").onclick=()=>{const w=$("sw").value.trim();if(!w){$("sw").focus();return}const n={w,e:$("se").value.trim()||"⭐",t:$("stt").value.trim()};if(i!=null)S()[i]=n;else S().push(n);done[cur]=[];save();close();render()}}
+ $("cx").onclick=close;$("sv").onclick=()=>{const w=$("sw").value.trim();if(!w){$("sw").focus();return}const n={w,e:getPick("se")||"⭐",t:$("stt").value.trim()};const old=i!=null?S()[i]:null;if(i!=null)S()[i]=n;else S().push(n);done[cur]=[];if(!saved(store.set("routines",R))){if(i!=null)S()[i]=old;else S().pop();return}save();close();render()}}
 $("addStep").addEventListener("click",()=>openStep(null));
 $("addRoutine").addEventListener("click",()=>{if(!isFull()){openUpgrade("Your own routines come with Brightboard Full");return}card.innerHTML=`<h2>New routine</h2>
  <div class="row"><label for="rn">Name</label><input id="rn" maxlength="24" placeholder="e.g. Doctor visit"></div>
- <div class="row"><label for="ri">Icon</label><input id="ri" maxlength="8">${picker()}</div>
+ <div class="row"><label for="ri-q">Icon</label>${picker("ri")}</div>
  <div class="btns"><button class="tbtn" id="cx">Cancel</button><button class="tbtn pri" id="sv">Create</button></div>
  <p class="note">To delete a routine, remove all its steps. Empty routines disappear when you tap Done.</p>`;sheet.classList.add("on");bindPicks("ri");
- $("cx").onclick=close;$("sv").onclick=()=>{const n=$("rn").value.trim();if(!n){$("rn").focus();return}if(!R[n])R[n]={icon:$("ri").value.trim()||"📋",steps:[]};cur=n;save();close();render()}});
+ $("cx").onclick=close;$("sv").onclick=()=>{const n=$("rn").value.trim();if(!n){$("rn").focus();return}if(!R[n])R[n]={icon:getPick("ri")||"📋",steps:[]};cur=n;save();close();render()}});
 return{render,reset(){done={};save();render()},cleanup(){for(const k of Object.keys(R))if(!R[k].steps.length&&Object.keys(R).length>1)delete R[k];if(!R[cur])cur=Object.keys(R)[0];save()}};
 })();
 

@@ -20,6 +20,10 @@
 	<string>$(MARKETING_VERSION)</string>
 	<key>CFBundleVersion</key>
 	<string>$(CURRENT_PROJECT_VERSION)</string>
+	<key>NSCameraUsageDescription</key>
+	<string>Brightboard uses the camera so you can take a photo of a real thing, place or person to use as a picture on a talk tile or schedule step.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Brightboard lets you choose a photo to use as a picture on a talk tile or schedule step. Photos stay on this device.</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 	<key>UIStatusBarStyle</key>

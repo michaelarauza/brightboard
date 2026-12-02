@@ -199,8 +199,9 @@ input[type=range]{padding:0}input[type=checkbox]{width:22px;min-height:22px;heig
     <p class="lead">Talk board, picture schedule and visual timer in one app. One-time purchase, no subscription.</p>
     <div class="lprice" id="lprice"></div>
     <div id="lbuy"></div>
-    <div class="row" style="margin:18px 0 6px;text-align:left"><label for="l-code">Already bought it? Paste the license key from your email</label><input id="l-code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="License key"></div>
+    <div class="row" style="margin:18px 0 6px;text-align:left"><label for="l-code">Already bought it? Paste your license key (starts with BRIGHT-)</label><input id="l-code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="License key"></div>
     <button class="tbtn" id="l-go" style="width:100%">Unlock</button>
+    <p class="note" style="margin-top:10px">Can't find your key? <a href="https://polar.sh/brightboard/portal" target="_blank" rel="noopener">Get it from your Polar account</a> using the email you bought with.</p>
     <div id="l-msg"></div>
     <p class="note">Everything you set up stays on your device. Nothing is collected. <a href="../">About Brightboard</a> · <a href="../privacy.html">Privacy</a></p>
   </div>
@@ -246,6 +247,7 @@ let toastT;function toast(msg){let t=$("toast");if(!t){t=document.createElement(
 const POLAR="https://api.polar.sh/v1/customer-portal/license-keys/";
 async function polar(path,body){const r=await fetch(POLAR+path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});let j=null;try{j=await r.json()}catch(e){}return{ok:r.ok,status:r.status,j}}
 async function tryUnlock(raw){const key=String(raw||"").trim();if(!key)return{ok:false,msg:"Enter the license key from your email."};
+ if(!/^BRIGHT/i.test(key))return{ok:false,msg:"That looks like a different code. Your license key starts with BRIGHT- and is in your Polar account."};
  if(!CFG.polarOrgId)return{ok:false,msg:"Unlocking isn't set up yet."};
  try{const label=(navigator.userAgent.match(/iPhone|iPad|Android|Mac|Windows|CrOS|Linux/)||["Device"])[0];
   const r=await polar("activate",{key,organization_id:CFG.polarOrgId,label:"Brightboard on "+label});
@@ -263,7 +265,7 @@ async function recheck(){const L=store.get("license",null);if(!L||!CFG.polarOrgI
 function fullBlock(){if(!CFG.paywall)return"";if(isFull())return`<h3>Brightboard</h3><p class="note" style="margin:0">✓ Unlocked on this device. Thank you!</p>`;
  return`<h3>Brightboard Full · ${esc(CFG.price)} one time</h3><p class="note" style="margin:0 0 10px">Unlimited custom words, every routine, your own routines, and backup to a new phone. No subscription.</p>
  ${CFG.buyUrl?`<div class="btns"><a class="tbtn pri" style="display:flex;align-items:center;justify-content:center;text-decoration:none" href="${esc(CFG.buyUrl)}" target="_blank" rel="noopener">Unlock Full · ${esc(CFG.price)}</a></div>`:""}
- <div class="row" style="margin:10px 0 0"><label for="u-code">Already bought it? Enter the license key from your email</label><input id="u-code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="License key"></div>
+ <div class="row" style="margin:10px 0 0"><label for="u-code">Already bought it? Enter your license key (<a href="https://polar.sh/brightboard/portal" target="_blank" rel="noopener" style="color:var(--accent)">find it here</a>)</label><input id="u-code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="License key"></div>
  <div class="btns"><button class="tbtn" id="u-go">Unlock</button></div><div id="u-msg"></div>`}
 function bindFull(){const g=$("u-go");if(!g)return;g.onclick=async()=>{g.disabled=true;g.textContent="Checking…";const r=await tryUnlock($("u-code").value);g.disabled=false;g.textContent="Unlock";if(r.ok){renderAll();openSettings();toast("Brightboard Full unlocked");confetti()}else $("u-msg").innerHTML=`<p class="note" style="color:#c62828">${esc(r.msg)}</p>`}}
 function openUpgrade(why){card.innerHTML=`<h2>${esc(why)}</h2>${fullBlock()}<div class="btns" style="margin-top:14px"><button class="tbtn" id="up-x">Not now</button></div>`;sheet.classList.add("on");bindFull();$("up-x").onclick=close}

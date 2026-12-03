@@ -248,6 +248,18 @@ const CFG=Object.assign({paywall:false,freeVersion:true,price:"$9.99",buyUrl:"",
 if(!CFG.paywall)store.set("early",true);
 if(DEMO){CFG.paywall=true;CFG.freeVersion=true;CFG.earlyAccessKeepsFull=false}
 const isFull=()=>DEMO?false:!CFG.paywall||store.get("full",false)===true||(CFG.earlyAccessKeepsFull!==false&&store.get("early",false)===true);
+/* Keep-in-app lock: Android app pinning via the KidLock plugin; iPhone/iPad use Guided Access (Apple lets only the parent start it) */
+const PLAT=(window.Capacitor&&Capacitor.getPlatform)?Capacitor.getPlatform():"web";
+const KidLock=PLAT==="android"&&Capacitor.registerPlugin?Capacitor.registerPlugin("KidLock"):null;
+async function kidLocked(){if(!KidLock)return false;try{return !!(await KidLock.status()).locked}catch(e){return false}}
+function lockBlock(){
+ if(PLAT==="android")return `<h3>Keep my child in Brightboard</h3><p class="note" style="margin:0 0 10px">Locks the screen to Brightboard so YouTube and other apps can't be opened. The first time, Android asks "Pin app?" and you tap <b>Got it</b> or <b>Pin</b>.</p><div class="btns"><button class="tbtn pri" id="k-lock">🔒 Lock to Brightboard</button><button class="tbtn" id="k-unlock">Unlock</button></div><p class="note">To leave without these settings: hold <b>Back</b> and <b>Recents</b> together, or swipe up and hold. For extra safety, turn on <b>Settings → Security → App pinning → Ask for PIN before unpinning</b>.</p>`;
+ if(PLAT==="ios")return `<h3>Keep my child in Brightboard</h3><p class="note" style="margin:0 0 10px">Apple only lets a parent lock an app, using <b>Guided Access</b>. Set it up once:</p><ol class="note" style="margin:0 0 10px;padding-left:20px;text-align:left"><li>Open <b>Settings → Accessibility → Guided Access</b> and turn it <b>On</b>.</li><li>Tap <b>Passcode Settings</b> and set a passcode your child doesn't know.</li><li>Come back to Brightboard and <b>triple-click the side button</b> (or Home button), then tap <b>Start</b>.</li></ol><p class="note">To leave: triple-click again and enter your passcode.</p>`;
+ return `<h3>Keep my child in Brightboard</h3><p class="note">On iPhone or iPad use Guided Access, and on Android use App pinning, to keep your child in Brightboard.</p>`}
+function bindLock(){const l=$("k-lock"),u=$("k-unlock");if(!l||!KidLock)return;
+ const show=async()=>{const on=await kidLocked();u.hidden=!on;l.textContent=on?"✓ Locked to Brightboard":"🔒 Lock to Brightboard";l.disabled=on};show();
+ l.onclick=async()=>{try{await KidLock.lock();close();toast("Locked. Hold ⚙︎ to unlock.")}catch(e){toast("Couldn't lock. Turn on App pinning in Android Settings → Security.")}setTimeout(show,800)};
+ u.onclick=async()=>{try{await KidLock.unlock();toast("Unlocked")}catch(e){}setTimeout(show,500)}}
 let toastT;function toast(msg){let t=$("toast");if(!t){t=document.createElement("div");t.id="toast";t.setAttribute("role","status");document.body.appendChild(t)}t.textContent=msg;t.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("on"),2600)}
 /* License keys: each buyer gets their own key from Polar by email. The app activates it once per device. */
 const POLAR="https://api.polar.sh/v1/customer-portal/license-keys/";
@@ -316,6 +328,7 @@ document.querySelectorAll("[data-parent]").forEach(pb=>{let t;const bar=pb.query
 document.querySelectorAll("[data-done-edit]").forEach(b=>b.addEventListener("click",()=>{editing=false;Day.cleanup();renderAll()}));
 function openSettings(){if(DEMO){toast("Parent settings are in the full app");return}card.innerHTML=`<h2>Parent settings</h2>
  ${fullBlock()}
+ ${lockBlock()}
  <h3>Voice</h3>
  <div class="row"><label for="s-rate">Speed</label><input type="range" id="s-rate" min="0.5" max="1.4" step="0.1" value="${set.rate}"></div>
  <div class="row"><label for="s-voice">Voice</label><select id="s-voice"><option value="">Default</option>${voices.map(v=>`<option ${v.name===set.voice?"selected":""}>${esc(v.name)}</option>`).join("")}</select></div>
@@ -335,7 +348,7 @@ function openSettings(){if(DEMO){toast("Parent settings are in the full app");re
  <input type="file" id="r-input" accept=".json,application/json,text/plain" hidden>
  <div id="b-out"></div>
  <div class="btns" style="margin-top:18px"><button class="tbtn pri" id="s-edit">Edit tiles &amp; routines</button><button class="tbtn" id="s-close">Close</button></div>
- <p class="note">Everything stays on this device. Nothing is sent anywhere. Tip: on iPhone, use Guided Access to keep your child in the app.</p>
+ <p class="note">Everything stays on this device. Nothing is sent anywhere.</p>
  <p class="note">Pictures: Twemoji by Twitter, Inc. and contributors, licensed CC-BY 4.0. Picture search words: Emojibase (MIT). Fonts: Fredoka and Atkinson Hyperlegible (SIL Open Font License).</p>`;
  sheet.classList.add("on");
  $("s-rate").oninput=e=>{set.rate=+e.target.value;saveSet()};
@@ -348,7 +361,7 @@ function openSettings(){if(DEMO){toast("Parent settings are in the full app");re
  $("s-rs").onclick=e=>{Day.reset();e.target.textContent="Done ✓"};
  bindBackup();bindFull();
  $("s-edit").onclick=()=>{editing=true;close();if(view==="timer")go("talk");renderAll()};
- $("s-close").onclick=close}
+ $("s-close").onclick=close;bindLock()}
 
 /* ---------- BACKUP / RESTORE ---------- */
 const BKEYS=["settings","tiles","routines","cur","ttab","tmin","full","early"];

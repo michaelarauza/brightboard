@@ -1,0 +1,19 @@
+{
+  "name": "brightboard",
+  "productName": "Brightboard",
+  "version": "1.0.2",
+  "description": "Picture talk board, visual schedule and visual timer for kids who need visual supports.",
+  "author": "Arauza Tech Security LLC",
+  "license": "UNLICENSED",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "www": "node scripts/copy-www.mjs",
+    "start": "npm run www && electron .",
+    "store": "npm run www && electron-builder --config electron-builder.config.js --win appx --publish never"
+  },
+  "devDependencies": {
+    "electron": "45.6.1",
+    "electron-builder": "26.18.0"
+  }
+}

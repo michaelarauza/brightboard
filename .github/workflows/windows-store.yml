@@ -1,0 +1,37 @@
+name: Windows (Microsoft Store)
+on:
+  workflow_dispatch:
+    inputs:
+      identity_name:
+        description: "Package/Identity/Name from Partner Center"
+        required: false
+      publisher:
+        description: "Package/Identity/Publisher (CN=...) from Partner Center"
+        required: false
+      publisher_display_name:
+        description: "Package/Properties/PublisherDisplayName from Partner Center"
+        required: false
+  push:
+    paths: ["windows/**", "app/**", "native/scripts/**", ".github/workflows/windows-store.yml"]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install
+        working-directory: windows
+        run: npm install --no-audit --no-fund
+      - name: Build the Store package
+        working-directory: windows
+        env:
+          MS_IDENTITY_NAME: ${{ inputs.identity_name || vars.MS_IDENTITY_NAME }}
+          MS_PUBLISHER: ${{ inputs.publisher || vars.MS_PUBLISHER }}
+          MS_PUBLISHER_DISPLAY_NAME: ${{ inputs.publisher_display_name || vars.MS_PUBLISHER_DISPLAY_NAME }}
+        run: npm run store
+      - uses: actions/upload-artifact@v4
+        with:
+          name: brightboard-windows-store
+          path: windows/dist/*.appx

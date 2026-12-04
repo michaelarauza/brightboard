@@ -24,6 +24,8 @@ workflows:
         script: cd native && npm ci
       - name: Copy the web app into the iPhone project
         script: cd native && node scripts/build-www.mjs && npx cap sync ios
+      - name: Add the Apple Watch app
+        script: ruby native/ios/scripts/add-watch-target.rb
       - name: Signing profiles
         script: xcode-project use-profiles
       - name: Build number

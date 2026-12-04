@@ -7,9 +7,9 @@ module.exports = {
   files: ["main.js", "www/**/*", "build/icon.png", "package.json"],
   win: { target: [{ target: "appx", arch: ["x64", "arm64"] }], icon: "build/icon.png" },
   appx: {
-    identityName: process.env.MS_IDENTITY_NAME || "ArauzaTechSecurity.Brightboard",
-    publisher: process.env.MS_PUBLISHER || "CN=00000000-0000-0000-0000-000000000000",
-    publisherDisplayName: process.env.MS_PUBLISHER_DISPLAY_NAME || "Arauza Tech Security LLC",
+    identityName: process.env.MS_IDENTITY_NAME || "ArauzaTechSecurity.BrightboardTalkRoutines",
+    publisher: process.env.MS_PUBLISHER || "CN=F77166C6-90CC-4128-BE44-E2AAC90BEDCF",
+    publisherDisplayName: process.env.MS_PUBLISHER_DISPLAY_NAME || "Arauza Tech Security",
     applicationId: "Brightboard",
     displayName: "Brightboard: Talk & Routines",
     backgroundColor: "#0F766E",

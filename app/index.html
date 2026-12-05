@@ -233,11 +233,31 @@ function code(e){const s=e.indexOf("‍")<0?e.replace(/️/g,""):e;return[...s].
 const isPhoto=e=>/^data:image\//.test(e||"");
 function pic(e,lazy){e=String(e||"⭐");if(isPhoto(e))return `<img class="pi photo" src="${e}" alt="">`;return `<img class="pi" src="icons/${code(e)}.svg" alt="" data-e="${esc(e)}"${lazy?' loading="lazy"':""}>`}
 document.addEventListener("error",ev=>{const t=ev.target;if(t&&t.classList&&t.classList.contains("pi"))t.replaceWith(document.createTextNode(t.dataset.e||""))},true);
-let set=Object.assign({rate:.9,voice:"",speakTap:true,size:104,speakDay:true,chime:true},store.get("settings",{}));
-const saveSet=()=>store.set("settings",set);
-let voices=[];function loadVoices(){try{voices=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang))}catch(e){voices=[]}}
+let set=Object.assign({rate:.9,voice:"",lang:"en",speakTap:true,size:104,speakDay:true,chime:true},store.get("settings",{}));
+const saveSet=()=>store.set("settings",set);try{document.documentElement.lang=set.lang}catch(e){}
+const ES={
+"I":"yo","you":"tú","want":"quiero","more":"más","help":"ayuda","stop":"para","yes":"sí","no":"no","all done":"terminé","go":"vamos","like":"me gusta","don't":"no",
+"Feelings":"Sentimientos","Needs":"Necesito","Food":"Comida","Drinks":"Bebidas","Play":"Jugar","Places":"Lugares","People":"Personas","Actions":"Acciones","Clothes":"Ropa","Body":"Cuerpo","Animals":"Animales","Weather":"Clima","Talk":"Hablar","Mine":"Míos",
+"happy":"feliz","sad":"triste","mad":"enojado","scared":"asustado","tired":"cansado","sick":"enfermo","excited":"emocionado","calm":"tranquilo","frustrated":"frustrado","silly":"payaso","bored":"aburrido","hurt":"lastimado","worried":"preocupado","shy":"tímido","proud":"orgulloso","confused":"confundido","surprised":"sorprendido","love":"amor","nervous":"nervioso","okay":"bien",
+"bathroom":"baño","break":"descanso","quiet":"silencio","hug":"abrazo","water":"agua","hungry":"tengo hambre","too loud":"mucho ruido","hurts":"me duele","sleep":"dormir","wait":"esperar","my turn":"mi turno","leave me alone":"déjame solo","headphones":"audífonos","blanket":"cobija","medicine":"medicina","too hot":"mucho calor","too cold":"mucho frío","help me":"ayúdame","new diaper":"cambiar pañal","wash hands":"lavar manos",
+"apple":"manzana","banana":"plátano","pizza":"pizza","chicken":"pollo","rice":"arroz","noodles":"fideos","sandwich":"sándwich","cereal":"cereal","cookie":"galleta","fries":"papas fritas","grapes":"uvas","snack":"botana","strawberry":"fresa","orange":"naranja","watermelon":"sandía","carrot":"zanahoria","broccoli":"brócoli","corn":"elote","egg":"huevo","pancakes":"panqueques","bread":"pan","cheese":"queso","hot dog":"hot dog","burger":"hamburguesa","taco":"taco","soup":"sopa","yogurt":"yogur","ice cream":"helado","candy":"dulce","popcorn":"palomitas",
+"milk":"leche","juice":"jugo","chocolate milk":"leche con chocolate","smoothie":"licuado","cup":"vaso","ice":"hielo","hot chocolate":"chocolate caliente","straw":"popote","more please":"más, por favor",
+"tablet":"tableta","phone":"teléfono","TV":"tele","blocks":"bloques","ball":"pelota","outside":"afuera","slide":"resbaladilla","swing":"columpio","music":"música","draw":"dibujar","paint":"pintar","book":"libro","cars":"carros","train":"tren","bubbles":"burbujas","game":"juego","puzzle":"rompecabezas","dolls":"muñecas","dinosaurs":"dinosaurios","bike":"bici","scooter":"patineta","trampoline":"trampolín","sand":"arena","swim":"nadar","computer":"computadora","dance":"bailar",
+"home":"casa","school":"escuela","park":"parque","car":"carro","store":"tienda","bedroom":"recámara","kitchen":"cocina","grandma's":"casa de abuela","pool":"alberca","beach":"playa","doctor":"doctor","dentist":"dentista","restaurant":"restaurante","library":"biblioteca","church":"iglesia","playground":"juegos","bus":"autobús","airplane":"avión",
+"mom":"mamá","dad":"papá","sister":"hermana","brother":"hermano","baby":"bebé","teacher":"maestra","friend":"amigo","grandma":"abuela","grandpa":"abuelo","aunt":"tía","uncle":"tío","cousin":"primo","bus driver":"chofer","police":"policía","me":"yo",
+"eat":"comer","drink":"tomar","play":"jugar","look":"mirar","open":"abrir","close":"cerrar","get":"agarrar","give":"dar","come":"ven","sit":"sentarse","stand":"pararse","walk":"caminar","run":"correr","jump":"saltar","read":"leer","watch":"ver","listen":"escuchar","sing":"cantar","call":"llamar","wash":"lavar","clean up":"recoger","finish":"terminar","turn on":"prender","turn off":"apagar",
+"shirt":"camisa","pants":"pantalones","shoes":"zapatos","socks":"calcetines","jacket":"chamarra","hat":"gorra","dress":"vestido","pajamas":"pijama","gloves":"guantes","scarf":"bufanda","boots":"botas","glasses":"lentes","backpack":"mochila","too tight":"muy apretado",
+"head":"cabeza","eyes":"ojos","ears":"orejas","nose":"nariz","mouth":"boca","teeth":"dientes","hand":"mano","arm":"brazo","leg":"pierna","foot":"pie","tummy":"panza","back":"espalda","it hurts here":"me duele aquí","itchy":"comezón",
+"dog":"perro","cat":"gato","fish":"pez","bird":"pájaro","horse":"caballo","cow":"vaca","pig":"cerdo","duck":"pato","bunny":"conejo","bear":"oso","lion":"león","panda":"panda","elephant":"elefante","giraffe":"jirafa","frog":"rana","turtle":"tortuga","shark":"tiburón","bug":"bicho","butterfly":"mariposa",
+"sunny":"soleado","cloudy":"nublado","rain":"lluvia","storm":"tormenta","snow":"nieve","windy":"viento","rainbow":"arcoíris","hot":"calor","cold":"frío","day":"día","night":"noche","umbrella":"paraguas",
+"hi":"hola","bye":"adiós","please":"por favor","thank you":"gracias","sorry":"perdón","I love you":"te quiero","my name is":"me llamo","what?":"¿qué?","where?":"¿dónde?","who?":"¿quién?","when?":"¿cuándo?","why?":"¿por qué?","how are you?":"¿cómo estás?","good job":"buen trabajo","again":"otra vez","I don't know":"no sé","look at me":"mírame","excuse me":"con permiso","good morning":"buenos días","good night":"buenas noches",
+"Morning":"Mañana","After school":"Después de la escuela","Bedtime":"Hora de dormir","Weekend":"Fin de semana",
+"Wake up":"Despertar","Bathroom":"Baño","Get dressed":"Vestirse","Eat breakfast":"Desayunar","Brush teeth":"Lavarse los dientes","Shoes on":"Ponerse los zapatos","Backpack":"Mochila","Go to school":"Ir a la escuela","Come home":"Llegar a casa","Wash hands":"Lavarse las manos","Snack":"Botana","Homework":"Tarea","Play time":"Hora de jugar","Dinner":"Cenar","Bath":"Bañarse","Pajamas":"Pijama","Story":"Cuento","Lights off":"Apagar la luz","Sleep":"Dormir","Breakfast":"Desayuno","Park":"Parque","Lunch":"Comida","Quiet time":"Tiempo tranquilo","Family time":"Tiempo en familia",
+"Now, ":"Ahora, ","All done! Great job!":"¡Terminaste! ¡Buen trabajo!","I want more please":"Quiero más, por favor","Time's up! All done.":"¡Se acabó el tiempo! Terminamos.","All done!":"¡Terminaste!"};
+const L=w=>set.lang==="es"?(ES[w]||ES[String(w).toLowerCase()]||w):w;
+let voices=[];function loadVoices(){try{const re=set.lang==="es"?/^es/i:/^en/i;voices=speechSynthesis.getVoices().filter(v=>re.test(v.lang));if(set.lang==="es")voices.sort((a,b)=>(/US|MX|419/i.test(b.lang))-(/US|MX|419/i.test(a.lang)))}catch(e){voices=[]}}
 try{loadVoices();speechSynthesis.onvoiceschanged=loadVoices}catch(e){}
-function speak(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.rate=set.rate;const v=voices.find(v=>v.name===set.voice);if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
+function speak(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.rate=set.rate;u.lang=set.lang==="es"?"es-US":"en-US";const v=voices.find(v=>v.name===set.voice)||(set.lang==="es"?voices[0]:null);if(v){u.voice=v;u.lang=v.lang}speechSynthesis.speak(u)}catch(e){}}
 const reduced=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
 function confetti(){if(reduced())return;const c=$("conf"),cols=["#8fd8cf","#ffe08a","#f7a8c4","#a8c8ff","#b8e6a8"];c.innerHTML=Array.from({length:60},()=>`<i style="left:${Math.random()*100}%;background:${cols[Math.random()*5|0]};animation-delay:${Math.random()*.6}s"></i>`).join("");setTimeout(()=>c.innerHTML="",3000)}
 function flash(el,cls){el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls)}
@@ -331,6 +351,7 @@ function openSettings(){if(DEMO){toast("Parent settings are in the full app");re
  ${fullBlock()}
  ${lockBlock()}
  <h3>Voice</h3>
+ <div class="row"><label for="s-lang">Language / Idioma</label><select id="s-lang"><option value="en" ${set.lang!=="es"?"selected":""}>English</option><option value="es" ${set.lang==="es"?"selected":""}>Español</option></select></div>
  <div class="row"><label for="s-rate">Speed</label><input type="range" id="s-rate" min="0.5" max="1.4" step="0.1" value="${set.rate}"></div>
  <div class="row"><label for="s-voice">Voice</label><select id="s-voice"><option value="">Default</option>${voices.map(v=>`<option ${v.name===set.voice?"selected":""}>${esc(v.name)}</option>`).join("")}</select></div>
  <div class="btns"><button class="tbtn" id="s-test">Test voice</button></div>
@@ -354,7 +375,8 @@ function openSettings(){if(DEMO){toast("Parent settings are in the full app");re
  sheet.classList.add("on");
  $("s-rate").oninput=e=>{set.rate=+e.target.value;saveSet()};
  $("s-voice").onchange=e=>{set.voice=e.target.value;saveSet()};
- $("s-test").onclick=()=>speak("I want more please");
+ $("s-test").onclick=()=>speak(L("I want more please"));
+ $("s-lang").onchange=e=>{set.lang=e.target.value;set.voice="";saveSet();loadVoices();document.documentElement.lang=set.lang;renderAll();openSettings()};
  $("s-size").oninput=e=>{set.size=+e.target.value;saveSet();Talk.size()};
  $("s-tap").onchange=e=>{set.speakTap=e.target.checked;saveSet()};
  $("s-sday").onchange=e=>{set.speakDay=e.target.checked;saveSet()};
@@ -411,14 +433,14 @@ const CATS={
  "Talk":["💬",[["hi","👋"],["bye","👋"],["please","🙏"],["thank you","💐"],["sorry","😔"],["I love you","❤️"],["my name is","🏷️"],["what?","❓"],["where?","📍"],["who?","🧐"],["when?","🕐"],["why?","🤔"],["how are you?","🙂"],["good job","🌟"],["again","🔁"],["I don't know","🤷"],["look at me","👀"],["excuse me","✋"],["good morning","🌅"],["good night","🌙"]],"social"]};
 const COLORS={who:"People (yellow)",do:"Action (green)",desc:"Describe (blue)",thing:"Thing (orange)",social:"Social (pink)",no:"No / stop (red)",misc:"Other (purple)"};
 let custom=store.get("tiles",[]),tab=store.get("ttab","Feelings"),sentence=[];
-const tile=(w,e,c,i,cu)=>`<button class="tile ${c}${cu?" custom":""}" data-w="${esc(w)}" data-e="${esc(e)}" data-c="${c}"${cu?` data-i="${i}"`:""}><span class="e" aria-hidden="true">${pic(e)}</span><span class="w">${esc(w)}</span>${cu?'<span class="x" aria-label="Remove">✕</span>':""}</button>`;
+const tile=(w,e,c,i,cu)=>{if(!cu)w=L(w);return `<button class="tile ${c}${cu?" custom":""}" data-w="${esc(w)}" data-e="${esc(e)}" data-c="${c}"${cu?` data-i="${i}"`:""}><span class="e" aria-hidden="true">${pic(e)}</span><span class="w">${esc(w)}</span>${cu?'<span class="x" aria-label="Remove">✕</span>':""}</button>`};
 function size(){document.documentElement.style.setProperty("--t",set.size+"px")}
 function renderSent(){const el=$("sent");el.innerHTML=sentence.length?sentence.map(s=>`<div class="chip ${s.c}"><b>${pic(s.e)}</b>${esc(s.w)}</div>`).join(""):'<span class="ph">Tap pictures to make a sentence</span>';el.scrollLeft=el.scrollWidth}
 const DEMO_CATS=["Feelings","Food"];
 function tabs(){const t=Object.keys(CATS);if(custom.length||editing)t.push("Mine");if(!t.includes(tab))tab=t[0];return t}
 function render(){size();renderSent();
  $("core").innerHTML=CORE.map(([w,e,c])=>tile(w,e,c)).join("");
- $("ttabs").innerHTML=tabs().map(n=>{const lk=DEMO&&!DEMO_CATS.includes(n);return `<button class="tab${lk?" locked":""}" role="tab" aria-selected="${n===tab}" data-t="${esc(n)}"><span aria-hidden="true">${pic(lk?"🔒":n==="Mine"?"⭐":CATS[n][0])}</span>${esc(n)}</button>`}).join("");
+ $("ttabs").innerHTML=tabs().map(n=>{const lk=DEMO&&!DEMO_CATS.includes(n);return `<button class="tab${lk?" locked":""}" role="tab" aria-selected="${n===tab}" data-t="${esc(n)}"><span aria-hidden="true">${pic(lk?"🔒":n==="Mine"?"⭐":CATS[n][0])}</span>${esc(L(n))}</button>`}).join("");
  let h;if(tab==="Mine")h=custom.map((t,i)=>tile(t.w,t.e,t.c,i,true)).join("")||'<p class="note">No custom tiles yet. Tap “+ Add tile”.</p>';
  else{const[,items,c]=CATS[tab];h=items.map(([w,e])=>tile(w,e,c)).join("")+custom.map((t,i)=>t.cat===tab?tile(t.w,t.e,t.c,i,true):"").join("")}
  $("cat").innerHTML=h}
@@ -458,15 +480,15 @@ const D=()=>done[cur]||(done[cur]=[]),S=()=>R[cur].steps,nowI=()=>S().findIndex(
 const say=t=>{if(set.speakDay)speak(t)};
 function render(){
  if(!okR(cur))cur=firstR();
- $("dtabs").innerHTML=Object.entries(R).map(([k,v])=>`<button class="tab${okR(k)?"":" locked"}" role="tab" aria-selected="${k===cur}" data-k="${esc(k)}"${okR(k)?"":' aria-label="'+esc(k)+', locked"'}><span aria-hidden="true">${pic(okR(k)?v.icon:"🔒")}</span>${esc(k)}</button>`).join("");
+ $("dtabs").innerHTML=Object.entries(R).map(([k,v])=>`<button class="tab${okR(k)?"":" locked"}" role="tab" aria-selected="${k===cur}" data-k="${esc(k)}"${okR(k)?"":' aria-label="'+esc(k)+', locked"'}><span aria-hidden="true">${pic(okR(k)?v.icon:"🔒")}</span>${esc(L(k))}</button>`).join("");
  const st=S(),n=nowI(),all=st.length>0&&n===-1;
  $("hero").style.display=all||!st.length?"none":"";$("yay").classList.toggle("on",all&&!editing);
- if(n>-1){const s=st[n];$("now").innerHTML=`<span class="tag">Now</span><span class="e" aria-hidden="true">${pic(s.e)}</span><span class="w">${esc(s.w)}</span><span class="hint">Tap when done ✓</span>`;
+ if(n>-1){const s=st[n];$("now").innerHTML=`<span class="tag">Now</span><span class="e" aria-hidden="true">${pic(s.e)}</span><span class="w">${esc(L(s.w))}</span><span class="hint">Tap when done ✓</span>`;
   const x=st.findIndex((q,i)=>i>n&&!D().includes(i));
-  $("next").innerHTML=`<span class="tag">Next</span><span class="e" aria-hidden="true">${pic(x>-1?st[x].e:"🌟")}</span><span class="w">${esc(x>-1?st[x].w:"All done!")}</span>`}
+  $("next").innerHTML=`<span class="tag">Next</span><span class="e" aria-hidden="true">${pic(x>-1?st[x].e:"🌟")}</span><span class="w">${esc(L(x>-1?st[x].w:"All done!"))}</span>`}
  $("progbar").style.width=(st.length?D().length/st.length*100:0)+"%";
- $("steps").innerHTML=st.length?st.map((s,i)=>{const d=D().includes(i);return `<div class="step${d?" is-done":""}${i===n?" is-now":""}" role="button" tabindex="0" data-i="${i}"><span class="e" aria-hidden="true">${pic(s.e)}</span><span class="w">${esc(s.w)}</span>${s.t?`<span class="t">${esc(s.t)}</span>`:""}<span class="c" aria-label="${d?"done":"not done"}">${d?"✓":""}</span><span class="ed"><button data-a="up" aria-label="Move up">↑</button><button data-a="down" aria-label="Move down">↓</button><button data-a="edit" aria-label="Edit">✎</button><button class="del" data-a="del" aria-label="Remove">✕</button></span></div>`}).join(""):'<p class="note">No steps yet. Hold ⚙︎, then “Edit”, to add some.</p>'}
-function toggle(i){const d=D(),k=d.indexOf(i);if(k>-1)d.splice(k,1);else{d.push(i);if(d.length===S().length){say("All done! Great job!");confetti()}else{const n=nowI();if(n>-1)say("Now, "+S()[n].w)}}save();render();flash($("now"),"pop")}
+ $("steps").innerHTML=st.length?st.map((s,i)=>{const d=D().includes(i);return `<div class="step${d?" is-done":""}${i===n?" is-now":""}" role="button" tabindex="0" data-i="${i}"><span class="e" aria-hidden="true">${pic(s.e)}</span><span class="w">${esc(L(s.w))}</span>${s.t?`<span class="t">${esc(s.t)}</span>`:""}<span class="c" aria-label="${d?"done":"not done"}">${d?"✓":""}</span><span class="ed"><button data-a="up" aria-label="Move up">↑</button><button data-a="down" aria-label="Move down">↓</button><button data-a="edit" aria-label="Edit">✎</button><button class="del" data-a="del" aria-label="Remove">✕</button></span></div>`}).join(""):'<p class="note">No steps yet. Hold ⚙︎, then “Edit”, to add some.</p>'}
+function toggle(i){const d=D(),k=d.indexOf(i);if(k>-1)d.splice(k,1);else{d.push(i);if(d.length===S().length){say(L("All done! Great job!"));confetti()}else{const n=nowI();if(n>-1)say(L("Now, ")+L(S()[n].w))}}save();render();flash($("now"),"pop")}
 $("now").addEventListener("click",()=>{const n=nowI();if(n>-1)toggle(n)});
 $("dtabs").addEventListener("click",e=>{const t=e.target.closest(".tab");if(!t)return;if(!okR(t.dataset.k)){if(editing)openUpgrade("More routines come with Brightboard Full");else toast(DEMO?"All routines are in the full app":"Parents: unlock more routines in ⚙︎ settings");return}cur=t.dataset.k;save();render();const n=nowI();if(n>-1)say(cur+". Now, "+S()[n].w)});
 $("steps").addEventListener("click",e=>{const row=e.target.closest(".step");if(!row)return;const i=+row.dataset.i,a=e.target.closest("[data-a]")?.dataset.a;
@@ -478,7 +500,7 @@ $("steps").addEventListener("click",e=>{const row=e.target.closest(".step");if(!
   done[cur]=[];save();render();return}
  toggle(i)});
 $("steps").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.classList.contains("step")){e.preventDefault();e.target.click()}});
-$("again").addEventListener("click",()=>{done[cur]=[];save();render();if(S()[0])say("Now, "+S()[0].w)});
+$("again").addEventListener("click",()=>{done[cur]=[];save();render();if(S()[0])say(L("Now, ")+L(S()[0].w))});
 $("yayE").innerHTML=pic("🌟");
 function openStep(i){const s=i!=null?S()[i]:{w:"",e:"",t:""};card.innerHTML=`<h2>${i!=null?"Edit step":"Add a step"}</h2>
  <div class="row"><label for="sw">Step name</label><input id="sw" maxlength="40" value="${esc(s.w)}" placeholder="e.g. Take medicine"></div>
@@ -508,7 +530,7 @@ function draw(){const f=total?left/total:0,a=f*2*Math.PI,cx=100,cy=100,r=88;
  $("dsvg").innerHTML=`<circle cx="100" cy="100" r="98" fill="var(--panel)" stroke="var(--line)" stroke-width="2"/>${wedge}${ticks}<circle cx="100" cy="100" r="5" fill="var(--ink)"/>`;
  $("tread").textContent=fmt(left);$("tgo").textContent=running?"Pause":left<total&&left>0?"Resume":"Start"}
 function presets(){$("presets").innerHTML=PRE.map(m=>`<button data-m="${m}" aria-pressed="${total===m*60}">${m} min</button>`).join("")}
-function chime(){if(!set.chime)return;try{const C=new(window.AudioContext||window.webkitAudioContext)();[0,.35,.7].forEach((d,i)=>{const o=C.createOscillator(),g=C.createGain();o.frequency.value=[784,988,1175][i];o.connect(g);g.connect(C.destination);g.gain.setValueAtTime(.0001,C.currentTime+d);g.gain.exponentialRampToValueAtTime(.3,C.currentTime+d+.02);g.gain.exponentialRampToValueAtTime(.0001,C.currentTime+d+.6);o.start(C.currentTime+d);o.stop(C.currentTime+d+.65)});setTimeout(()=>speak("Time's up! All done."),1200)}catch(e){}}
+function chime(){if(!set.chime)return;try{const C=new(window.AudioContext||window.webkitAudioContext)();[0,.35,.7].forEach((d,i)=>{const o=C.createOscillator(),g=C.createGain();o.frequency.value=[784,988,1175][i];o.connect(g);g.connect(C.destination);g.gain.setValueAtTime(.0001,C.currentTime+d);g.gain.exponentialRampToValueAtTime(.3,C.currentTime+d+.02);g.gain.exponentialRampToValueAtTime(.0001,C.currentTime+d+.6);o.start(C.currentTime+d);o.stop(C.currentTime+d+.65)});setTimeout(()=>speak(L("Time's up! All done.")),1200)}catch(e){}}
 async function wake(on){try{if(on&&navigator.wakeLock)lock=await navigator.wakeLock.request("screen");else if(lock){lock.release();lock=null}}catch(e){}}
 function stop(){running=false;clearInterval(tick);wake(false)}
 function start(){if(left<=0)left=total;running=true;endAt=Date.now()+left*1000;$("tdone").classList.remove("on");wake(true);

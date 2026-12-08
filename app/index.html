@@ -131,7 +131,7 @@ img.pi.photo{object-fit:cover;border-radius:.14em;width:1.25em;height:1.25em}
 .tdone.on{display:block}
 /* first-then */
 .ft{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:stretch;margin:4px 0 14px}
-.ftc{position:relative;border:0;border-radius:24px;padding:16px 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:min(62vh,420px);box-shadow:0 3px 0 rgba(0,0,0,.12)}
+.ftc{position:relative;border:0;border-radius:24px;padding:16px 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:min(44vh,380px);box-shadow:0 3px 0 rgba(0,0,0,.12)}
 .ftc .tag{font:600 clamp(22px,4vw,32px) Fredoka,sans-serif}
 .ftc .e{font-size:clamp(72px,16vw,160px);line-height:1.15}
 .ftc .w{font:600 clamp(22px,4.4vw,38px)/1.1 Fredoka,sans-serif;text-wrap:balance;overflow-wrap:anywhere}
@@ -143,8 +143,9 @@ img.pi.photo{object-fit:cover;border-radius:.14em;width:1.25em;height:1.25em}
 .pairs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:4px}.pairs button{min-height:44px;padding:0 10px;border-radius:12px;border:1px solid var(--line);background:var(--bg);display:flex;align-items:center;gap:4px;font-size:15px}
 /* calm */
 .breath{display:grid;justify-items:center;gap:12px;background:var(--panel);border:2px solid var(--line);border-radius:24px;padding:18px;margin-bottom:6px}
-.orb{width:min(52vw,240px);aspect-ratio:1/1;border-radius:50%;background:radial-gradient(circle at 40% 35%,color-mix(in srgb,var(--now) 60%,#fff),var(--now));display:flex;align-items:center;justify-content:center;transform:scale(.55);transition:transform 4s ease-in-out;text-align:center}
-.orb b{font:600 clamp(20px,4vw,28px)/1.1 Fredoka,sans-serif;padding:0 10px}
+.orbw{display:grid;place-items:center;width:min(60vw,260px);aspect-ratio:1/1}.orbw>*{grid-area:1/1}
+.orbw b{font:600 clamp(26px,6vw,34px)/1.1 Fredoka,sans-serif;text-align:center;padding:0 8px;position:relative}
+.orb{width:100%;aspect-ratio:1/1;border-radius:50%;background:radial-gradient(circle at 40% 35%,color-mix(in srgb,var(--now) 60%,#fff),var(--now));display:flex;align-items:center;justify-content:center;transform:scale(.55);transition:transform 4s ease-in-out;text-align:center}
 .orb.in{transform:scale(1)}
 .scale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
 .scale button{border:0;border-radius:14px;min-height:92px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;padding:6px 2px;font:600 clamp(12px,2.6vw,16px)/1.1 Fredoka,sans-serif;box-shadow:0 2px 0 rgba(0,0,0,.12)}
@@ -167,7 +168,8 @@ input[type=range]{padding:0}input[type=checkbox]{width:22px;min-height:22px;heig
 .note{font-size:13px;color:var(--soft);margin:10px 0 0}
 @media(prefers-reduced-motion:reduce){.flash,.pop{animation:none}.tile{transition:none}.conf{display:none}.prog i{transition:none}.orb,.orb.in{transform:none;transition:background 4s}.orb.in{background:var(--now)}.orb{background:var(--done)}}
 @media(max-width:440px){.nav{padding-left:2px;padding-right:2px}.nav a{font-size:12px}.nav a .ni{font-size:24px}}
-@media(max-width:600px){.say{width:76px;font-size:17px}.chip{width:56px;height:62px}.chip b{font-size:24px}
+@media(max-width:600px){#core.core24{--t:74px;gap:6px}#core.core24 .tile{border-radius:12px;padding:4px}#core.core24 .tile .w{font-size:14px}
+ .say{width:76px;font-size:17px}.chip{width:56px;height:62px}.chip b{font-size:24px}
  .hero{grid-template-columns:1fr}.big{min-height:220px}.nextc{min-height:0;flex-direction:row;gap:12px;padding:12px 16px}.nextc .e{font-size:48px}
  .tw{grid-template-columns:1fr}.dial{max-width:340px}}
 </style>
@@ -225,7 +227,7 @@ input[type=range]{padding:0}input[type=checkbox]{width:22px;min-height:22px;heig
 <section class="view" id="v-calm" aria-label="Calm">
   <div class="head"><h1>Calm</h1><button class="tbtn hold" data-parent aria-label="Parent settings, press and hold">⚙︎<i></i></button></div>
   <div class="breath">
-    <div class="orb" id="orb" aria-live="polite"><b id="orbT">Let's breathe</b></div>
+    <div class="orbw"><div class="orb" id="orb" aria-hidden="true"></div><b id="orbT" aria-live="polite">Let's breathe</b></div>
     <button class="tbtn pri go" id="bGo" style="width:min(320px,100%)">Start breathing</button>
   </div>
   <div class="lbl">How big is my feeling?</div>
@@ -526,7 +528,7 @@ function renderSent(){const el=$("sent");el.innerHTML=sentence.length?sentence.m
 const DEMO_CATS=["Feelings","Food"];
 function tabs(){const t=Object.keys(CATS);if(custom.length||editing)t.push("Mine");if(!t.includes(tab))tab=t[0];return t}
 function render(){size();renderSent();
- $("core").innerHTML=CORE.slice(0,set.core===24?24:12).map(([w,e,c])=>tile(w,e,c,{k:"core:"+w})).join("");
+ $("core").classList.toggle("core24",set.core===24);$("core").innerHTML=CORE.slice(0,set.core===24?24:12).map(([w,e,c])=>tile(w,e,c,{k:"core:"+w})).join("");
  $("ttabs").innerHTML=tabs().map(n=>{const lk=DEMO&&!DEMO_CATS.includes(n);return `<button class="tab${lk?" locked":""}" role="tab" aria-selected="${n===tab}" data-t="${esc(n)}"><span aria-hidden="true">${pic(lk?"🔒":n==="Mine"?"⭐":CATS[n][0])}</span>${esc(L(n))}</button>`}).join("");
  let h;if(tab==="Mine")h=custom.map((t,i)=>tile(t.w,t.e,t.c,{i,cu:true})).join("")||'<p class="note">No custom tiles yet. Tap “+ Add tile”.</p>';
  else{const[,items,c]=CATS[tab];h=items.map(([w,e])=>tile(w,e,c,{k:tab+":"+w})).join("")+custom.map((t,i)=>t.cat===tab?tile(t.w,t.e,t.c,{i,cu:true}):"").join("")}

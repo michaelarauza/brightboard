@@ -166,7 +166,55 @@ input[type=range]{padding:0}input[type=checkbox]{width:22px;min-height:22px;heig
 .pkbtns{display:flex;gap:8px;flex-wrap:wrap}.pkbtns .tbtn{flex:1;display:flex;align-items:center;justify-content:center;gap:6px}
 .picks{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px;max-height:240px;overflow-y:auto;-webkit-overflow-scrolling:touch}.picks button[aria-pressed=true]{outline:3px solid var(--accent)}.picks button{width:46px;height:46px;font-size:26px;border-radius:10px;border:1px solid var(--line);background:var(--bg);display:flex;align-items:center;justify-content:center}
 .note{font-size:13px;color:var(--soft);margin:10px 0 0}
-@media(prefers-reduced-motion:reduce){.flash,.pop{animation:none}.tile{transition:none}.conf{display:none}.prog i{transition:none}.orb,.orb.in{transform:none;transition:background 4s}.orb.in{background:var(--now)}.orb{background:var(--done)}}
+/* look, find, say */
+.gstars{display:flex;align-items:center;gap:4px;font:600 16px Fredoka,sans-serif;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px 12px 4px 6px;white-space:nowrap}
+.gstars svg{width:22px;height:22px}
+#g-modes{margin:0 0 10px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible}
+#g-modes .tab{flex:initial;justify-content:center;text-align:center;padding:4px 8px;font-size:clamp(14px,3.8vw,17px);line-height:1.15;min-height:52px}
+@media(max-width:440px){#g-modes .tab span{display:none}}
+.gboard{position:relative;background:var(--panel);border:2px solid var(--line);border-radius:24px;padding:12px 14px 16px;min-height:min(68vh,580px);display:flex;flex-direction:column}
+.gsteps{list-style:none;display:flex;align-items:center;justify-content:center;padding:0;margin:0 0 4px;pointer-events:none;min-height:32px}
+.gsteps li{display:flex;align-items:center;color:var(--soft);font:500 15px Fredoka,sans-serif}
+.gsteps li+li::before{content:"›";font-size:22px;margin:0 8px}
+.gsteps span{display:flex;align-items:center;gap:5px;padding:2px 8px;border-radius:6px}
+.gsteps b{font-weight:500}.gsteps li.on span{background:var(--next);color:var(--ink)}.gsteps li.on b{font-weight:600}
+.gsteps svg{width:18px;height:18px;flex:none}
+.gmsg{text-align:center;font:600 clamp(20px,4.6vw,26px)/1.3 Fredoka,sans-serif;margin:2px 0 12px;min-height:1.3em}
+.gstage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
+.pt{border:4px solid transparent;background:var(--bg);border-radius:20px;aspect-ratio:1/1;display:grid;place-items:center;padding:6px;box-shadow:0 2px 0 rgba(0,0,0,.12);transition:transform .08s}
+.pt svg{width:78%;height:78%;overflow:visible}
+.pt:active{transform:scale(.96)}
+.pt.sel{border-color:var(--next)}.pt.ok{border-color:var(--check)}.pt.hint{border-color:var(--next)}
+.gboard:not(.calm) .pt.hint{animation:gpulse 1.2s ease-in-out infinite}
+.gno{animation:gwig .35s}@keyframes gwig{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}@keyframes gpulse{50%{transform:scale(1.06)}}
+.ggrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:100%;max-width:520px}
+.ggone{width:70%;aspect-ratio:1/1;border:3px dashed var(--soft);border-radius:50%;opacity:.6}
+.gready{padding:0 32px}
+.gneed{font:600 20px/1.4 Fredoka,sans-serif;text-align:center;max-width:420px;margin:0}
+.grow{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:640px}
+.gpi{width:clamp(40px,10.5vw,68px);aspect-ratio:1/1;display:grid;place-items:center}
+.gpi svg{width:88%;height:88%;overflow:visible}
+.gslot{border:3px dashed var(--soft);border-radius:16px;font:600 30px Fredoka,sans-serif;color:var(--soft)}
+.gchoices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:100%;max-width:400px}
+.glb{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:26%;width:100%;max-width:460px}
+.gcol{display:flex;flex-direction:column;gap:10px;align-items:center}.gcol .pt{width:min(100%,86px)}
+.gln{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.gcur,.gtalk{position:absolute;inset:48px 0 0;border-radius:0 0 22px 22px;background:var(--panel);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;text-align:center}
+.gcur[hidden],.gtalk[hidden]{display:none}
+.gcur{font:600 clamp(24px,6vw,34px) Fredoka,sans-serif}.gcur svg{width:110px;height:110px}
+.gtk-spr svg{width:clamp(110px,30vw,160px);height:auto;overflow:visible}
+.gtk-lab{margin:0;color:var(--soft);font-weight:700}
+.gtk-say{margin:0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.gtk-say span{background:var(--next);border-radius:14px;padding:4px 14px;font:600 clamp(26px,7vw,40px)/1.2 Fredoka,sans-serif}
+.gtk-btn{justify-content:center}.gtk-btn .tbtn{flex:none;min-height:52px;padding:0 20px;font-size:18px}
+.gseg .tbtn{flex:none}.gseg .tbtn[aria-pressed=true]{background:var(--accent);color:var(--onacc);border-color:var(--accent)}
+.gkpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.gkpi div{background:var(--bg);border-radius:14px;padding:10px}.gkpi b{display:block;font:600 34px/1 Fredoka,sans-serif}.gkpi span{font-size:13px;color:var(--soft)}
+.gbars{display:grid;gap:5px;margin-bottom:12px}
+.gbar{display:grid;grid-template-columns:3.5em minmax(0,1fr) 2em;align-items:center;gap:8px;font-size:14px}
+.gbar i{display:block;height:14px;border-radius:7px;background:var(--accent);min-width:4px}.gbar em{font-style:normal;text-align:end;font-weight:700}
+.gwords{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.gwords span{background:var(--next);border-radius:10px;padding:3px 10px;font-weight:700}.gwords small{opacity:.7}
+@media(prefers-reduced-motion:reduce){.gno,.pt.hint{animation:none!important}.flash,.pop{animation:none}.tile{transition:none}.conf{display:none}.prog i{transition:none}.orb,.orb.in{transform:none;transition:background 4s}.orb.in{background:var(--now)}.orb{background:var(--done)}}
 @media(max-width:440px){.nav{padding-left:2px;padding-right:2px}.nav a{font-size:12px}.nav a .ni{font-size:24px}}
 @media(max-width:600px){#core.core24{--t:74px;gap:6px}#core.core24 .tile{border-radius:12px;padding:4px}#core.core24 .tile .w{font-size:14px}
  .say{width:76px;font-size:17px}.chip{width:56px;height:62px}.chip b{font-size:24px}
@@ -238,6 +286,23 @@ input[type=range]{padding:0}input[type=checkbox]{width:22px;min-height:22px;heig
   <div class="grid" id="need"></div>
 </section>
 
+<!-- LOOK, FIND, SAY -->
+<section class="view" id="v-play" aria-label="Look, find, say">
+  <div class="head"><h1>Look, find, say</h1><span class="gstars" id="g-stars" aria-live="polite"></span><button class="tbtn hold" data-hold="play" aria-label="Game settings, press and hold">⚙︎<i></i></button></div>
+  <div class="tabs" id="g-modes" role="tablist"></div>
+  <div class="gboard" id="g-board">
+    <ol class="gsteps" id="g-steps" aria-label="Where you are in this round">
+      <li><span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16s5-9 13-9 13 9 13 9-5 9-13 9S3 16 3 16z" fill="none" stroke="currentColor" stroke-width="2.6"/><circle cx="16" cy="16" r="4.5" fill="currentColor"/></svg><b>Look</b></span></li>
+      <li><span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 28V9a2.5 2.5 0 0 1 5 0v9l7 1.5c2 .5 3 2 2.6 4L25 28z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/></svg><b>Find</b></span></li>
+      <li><span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 7h22v14H14l-6 5v-5H5z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/></svg><b>Say</b></span></li>
+    </ol>
+    <p class="gmsg" id="g-msg" aria-live="polite"></p>
+    <div class="gstage" id="g-stage"></div>
+    <div class="gcur" id="g-cur" hidden></div>
+    <div class="gtalk" id="g-talk" hidden></div>
+  </div>
+</section>
+
 <!-- TIMER -->
 <section class="view" id="v-timer" aria-label="Timer">
   <div class="head"><h1>Timer</h1><button class="tbtn hold" data-parent aria-label="Parent settings, press and hold">⚙︎<i></i></button></div>
@@ -273,6 +338,7 @@ input[type=range]{padding:0}input[type=checkbox]{width:22px;min-height:22px;heig
   <a href="#ft" data-v="ft"><span class="ni" data-pic="➡️"></span>First-Then</a>
   <a href="#timer" data-v="timer"><span class="ni" data-pic="⏳"></span>Timer</a>
   <a href="#calm" data-v="calm"><span class="ni" data-pic="😌"></span>Calm</a>
+  <a href="#play" data-v="play"><span class="ni" data-pic="🔍"></span>Look &amp; Say</a>
 </nav>
 <div class="conf" id="conf"></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true"><div class="card" id="card"></div></div>
@@ -403,14 +469,14 @@ function bindPicks(id){const box=card.querySelector(`[data-pk="${id}"]`),g=$(id+
 const getPick=id=>choice[id]||"";
 const saved=ok=>{if(!ok)toast("Storage is full. Remove some photo tiles, then try again.");return ok};
 /* parent lock: press and hold 1.5s (keyboard: Enter) */
-document.querySelectorAll("[data-parent],[data-hold]").forEach(pb=>{let t;const bar=pb.querySelector("i");const act=()=>pb.dataset.hold==="ft"?FT.edit():openSettings();
+document.querySelectorAll("[data-parent],[data-hold]").forEach(pb=>{let t;const bar=pb.querySelector("i");const act=()=>pb.dataset.hold==="ft"?FT.edit():pb.dataset.hold==="play"?Play.settings():openSettings();
  const off=()=>{clearTimeout(t);bar.style.transition="none";bar.style.width="0"};
  pb.addEventListener("pointerdown",e=>{e.preventDefault();bar.style.transition="width 1.5s linear";bar.style.width="100%";t=setTimeout(()=>{off();act()},1500)});
  ["pointerup","pointerleave","pointercancel"].forEach(ev=>pb.addEventListener(ev,off));
  pb.addEventListener("contextmenu",e=>e.preventDefault());
  pb.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();act()}})});
 /* touch protection for kid buttons: hold-to-select and ignore repeated taps (parent settings) */
-const KIDB=".tile,.scale button,.ftc";let downT=0,downEl=null,lastSel=0;
+const KIDB=".tile,.scale button,.ftc,.pt";let downT=0,downEl=null,lastSel=0;
 document.addEventListener("pointerdown",e=>{const b=e.target.closest(KIDB);downEl=b;downT=Date.now();if(!b||!set.hold||editing)return;b.style.setProperty("--hold",set.hold+"ms");b.classList.remove("hg");void b.offsetWidth;b.classList.add("hg")});
 ["pointerup","pointercancel"].forEach(n=>document.addEventListener(n,()=>{document.querySelectorAll(".hg").forEach(b=>b.classList.remove("hg"))}));
 document.addEventListener("contextmenu",e=>{if(e.target.closest(KIDB))e.preventDefault()});
@@ -472,7 +538,7 @@ function openSettings(){if(DEMO){toast("Parent settings are in the full app");re
  $("s-close").onclick=close;bindLock()}
 
 /* ---------- BACKUP / RESTORE ---------- */
-const BKEYS=["settings","tiles","routines","cur","ttab","tmin","full","early","hidden","ft"];
+const BKEYS=["settings","tiles","routines","cur","ttab","tmin","full","early","hidden","ft","play","playlog"];
 function backupObj(){const data={};for(const k of BKEYS){try{const v=localStorage.getItem("dt_"+k);if(v!=null)data[k]=JSON.parse(v)}catch(e){}}return{app:"brightboard",v:1,saved:new Date().toISOString(),data}}
 const toB64=s=>{const b=new TextEncoder().encode(s);let o="";for(const c of b)o+=String.fromCharCode(c);return btoa(o)};
 const fromB64=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s+/g,"")),c=>c.charCodeAt(0)));
@@ -679,10 +745,252 @@ document.addEventListener("visibilitychange",()=>{if(running&&!document.hidden)w
 return{render(){presets();draw()}};
 })();
 
+/* ---------- LOOK, FIND, SAY (game) ---------- */
+const Play=(()=>{
+const es=()=>set.lang==="es";
+const P=Object.assign({mode:"spot",set:"things",lvl:0,talk:0,voice:true,calm:false,stars:0},store.get("play",{}));
+const saveP=()=>store.set("play",P);
+let log=store.get("playlog",[]);
+const R=n=>Math.floor(Math.random()*n),pick=a=>a[R(a.length)];
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=R(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const cap=s=>s?s[0].toUpperCase()+s.slice(1):s;
+const SH=["circle","square","triangle","star","heart","diamond"];
+const CO={red:"#e63946",blue:"#2f6fde",yellow:"#f4c20d",green:"#2a9d5c",purple:"#8a4fd8",orange:"#f77f00"};
+const CN=Object.keys(CO);
+const K="#1a2233";
+const TH={
+  apple:c=>`<path d="M50 30c-8-8-30-8-34 14-4 22 12 44 24 44 4 0 6-2 10-2s6 2 10 2c12 0 28-22 24-44-4-22-26-22-34-14z" fill="${c}"/><path d="M50 30q0-12 8-18" stroke="#6b4423" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M54 22q14-12 24-4-10 10-24 4z" fill="#2a9d5c"/>`,
+  ball:c=>`<circle cx="50" cy="50" r="38" fill="${c}"/><path d="M14 46q36 14 72 0M50 12q-16 38 0 76" stroke="#fff" stroke-width="5" fill="none" opacity=".85"/>`,
+  cup:c=>`<path d="M66 42h8a11 11 0 0 1 0 22h-10" stroke="${c}" stroke-width="7" fill="none"/><path d="M18 30h50l-6 52a6 6 0 0 1-6 5H30a6 6 0 0 1-6-5z" fill="${c}"/><path d="M34 22q-4-6 0-12M48 22q-4-6 0-12" stroke="#9aa8b8" stroke-width="4" fill="none" stroke-linecap="round"/>`,
+  fish:c=>`<path d="M72 50l18-17v34z" fill="${c}"/><path d="M10 50c14-24 48-28 66 0-18 28-52 24-66 0z" fill="${c}"/><circle cx="28" cy="46" r="4.5" fill="${K}"/>`,
+  car:c=>`<path d="M8 64V50l12-4 10-16h34l14 16 14 4v14z" fill="${c}" stroke="${c}" stroke-width="4" stroke-linejoin="round"/><path d="M34 35h11v11H27zM50 35h12l9 11H50z" fill="#dff1ff"/><circle cx="28" cy="66" r="10" fill="${K}"/><circle cx="72" cy="66" r="10" fill="${K}"/><circle cx="28" cy="66" r="4" fill="#ccc"/><circle cx="72" cy="66" r="4" fill="#ccc"/>`,
+  sun:c=>`<g stroke="${c}" stroke-width="7" stroke-linecap="round">${[0,45,90,135,180,225,270,315].map(d=>`<line x1="50" y1="12" x2="50" y2="22" transform="rotate(${d} 50 50)"/>`).join('')}</g><circle cx="50" cy="50" r="22" fill="${c}"/>`,
+  house:c=>`<rect x="20" y="44" width="60" height="44" fill="${c}" opacity=".7"/><polygon points="50,12 92,46 8,46" fill="${c}"/><rect x="43" y="62" width="14" height="26" rx="3" fill="#fff"/><rect x="26" y="54" width="12" height="12" fill="#dff1ff"/>`,
+  flower:c=>`<path d="M50 50v40" stroke="#2a9d5c" stroke-width="6"/><path d="M50 76q14-14 24-6-10 12-24 6z" fill="#2a9d5c"/>${[0,72,144,216,288].map(d=>`<circle cx="50" cy="22" r="13" fill="${c}" transform="rotate(${d} 50 38)"/>`).join('')}<circle cx="50" cy="38" r="10" fill="${c==='#f4c20d'?'#f77f00':'#ffd166'}"/>`
+};
+Object.assign(TH,{
+  dog:c=>`<ellipse cx="22" cy="46" rx="10" ry="21" fill="${c}" transform="rotate(18 22 46)"/><ellipse cx="78" cy="46" rx="10" ry="21" fill="${c}" transform="rotate(-18 78 46)"/><ellipse cx="22" cy="46" rx="10" ry="21" fill="#000" opacity=".22" transform="rotate(18 22 46)"/><ellipse cx="78" cy="46" rx="10" ry="21" fill="#000" opacity=".22" transform="rotate(-18 78 46)"/><ellipse cx="50" cy="52" rx="28" ry="30" fill="${c}"/><ellipse cx="50" cy="68" rx="15" ry="11" fill="#fff" opacity=".85"/><ellipse cx="50" cy="62" rx="6" ry="4.5" fill="${K}"/><circle cx="40" cy="46" r="4" fill="${K}"/><circle cx="60" cy="46" r="4" fill="${K}"/><path d="M44 72q6 5 12 0" stroke="${K}" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+  cat:c=>`<polygon points="22,44 26,10 48,30" fill="${c}" stroke="${c}" stroke-width="4" stroke-linejoin="round"/><polygon points="78,44 74,10 52,30" fill="${c}" stroke="${c}" stroke-width="4" stroke-linejoin="round"/><circle cx="50" cy="56" r="31" fill="${c}"/><circle cx="39" cy="50" r="4" fill="${K}"/><circle cx="61" cy="50" r="4" fill="${K}"/><polygon points="46,60 54,60 50,65" fill="#ff8fa3"/><path d="M50 65q-4 6-9 3M50 65q4 6 9 3M14 58l20 3M14 68l20-2M86 58l-20 3M86 68l-20-2" stroke="${K}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`,
+  shoe:c=>`<path d="M10 72V44q0-6 6-6h20l10 12h18q24 4 28 20v2z" fill="${c}" stroke="${c}" stroke-width="3" stroke-linejoin="round"/><rect x="8" y="72" width="86" height="11" rx="5" fill="#e4e8ee" stroke="#9aa8b8" stroke-width="2"/><path d="M38 46l8 4M42 41l8 4M46 52l8 3" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>`,
+  banana:c=>`<path d="M16 26q6 54 64 48q8-2 6-10-44 4-56-42-8-6-14 4z" fill="${c}" stroke="${c}" stroke-width="3" stroke-linejoin="round"/><path d="M14 22l6-6 4 6" fill="#6b4423"/><path d="M82 66l6 6" stroke="#6b4423" stroke-width="5" stroke-linecap="round"/>`,
+  bus:c=>`<rect x="10" y="20" width="80" height="56" rx="10" fill="${c}"/><rect x="16" y="28" width="20" height="18" rx="3" fill="#dff1ff"/><rect x="40" y="28" width="20" height="18" rx="3" fill="#dff1ff"/><rect x="64" y="28" width="20" height="18" rx="3" fill="#dff1ff"/><rect x="10" y="56" width="80" height="5" fill="#fff" opacity=".7"/><circle cx="28" cy="78" r="9" fill="${K}"/><circle cx="72" cy="78" r="9" fill="${K}"/><circle cx="28" cy="78" r="3.5" fill="#ccc"/><circle cx="72" cy="78" r="3.5" fill="#ccc"/>`,
+  bed:c=>`<rect x="8" y="30" width="12" height="54" rx="4" fill="${c}"/><rect x="80" y="48" width="12" height="36" rx="4" fill="${c}"/><rect x="8" y="58" width="84" height="16" rx="3" fill="${c}"/><ellipse cx="32" cy="52" rx="11" ry="7" fill="#fff"/><path d="M44 46h40q4 0 4 4v8H44z" fill="${c}"/><path d="M44 46h40q4 0 4 4v8H44z" fill="#fff" opacity=".45"/>`,
+  book:c=>`<path d="M50 28q-18-10-42-6v52q24-4 42 6z" fill="${c}"/><path d="M50 28q18-10 42-6v52q-24-4-42 6z" fill="${c}"/><path d="M50 28q18-10 42-6v52q-24-4-42 6z" fill="#fff" opacity=".25"/><path d="M18 36q14-2 24 3M18 46q14-2 24 3M18 56q14-2 24 3M58 39q10-5 24-3M58 49q10-5 24-3M58 59q10-5 24-3" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+  hat:c=>`<ellipse cx="50" cy="76" rx="42" ry="9" fill="${c}"/><rect x="28" y="24" width="44" height="54" rx="6" fill="${c}"/><rect x="28" y="60" width="44" height="9" fill="#000" opacity=".3"/>`
+});
+
+const TK=Object.keys(TH);
+const T={
+m1:["What changed?","¿Qué cambió?"],m2:["Finish the pattern","Completa el patrón"],m3:["Draw the line","Une con una línea"],
+s1:["Look","Mira"],s2:["Find","Busca"],s3:["Say","Di"],
+look:["Look at every picture. Then tap “I’m ready”.","Mira todas las imágenes. Luego toca “Estoy listo”."],ready:["I’m ready","Estoy listo"],
+eyes:["Close your eyes…","Cierra los ojos…"],eyesV:["Close your eyes","Cierra los ojos"],what:["What changed? Tap it.","¿Qué cambió? Tócalo."],whatV:["What changed?","¿Qué cambió?"],
+notThat:["Not that one. Look again.","Ese no. Mira otra vez."],next:["What comes next?","¿Qué sigue?"],yes:["Yes!","¡Sí!"],tryOther:["Try another one.","Prueba otro."],
+line:["Tap one. Then tap its match.","Toca uno. Luego toca su pareja."],lineH:["Tap one. Then find the same kind.","Toca uno. Luego busca uno del mismo tipo."],
+left:["Tap one on the left first.","Primero toca uno de la izquierda."],notSame:["Not the same. Try again.","No son iguales. Prueba otra vez."],all:["All matched!","¡Todos unidos!"],
+sayW:["Say it with me","Dilo conmigo"],hear:["Hear it","Escúchalo"],said:["I said it!","¡Lo dije!"],nxt:["Next","Siguiente"],plus:["+1 star","+1 estrella"],
+star:["star","estrella"],stars:["stars","estrellas"],
+needPh:["Add at least 3 photo tiles in Talk to play with your own pictures.","Agrega al menos 3 fotos en Hablar para jugar con tus propias imágenes."],
+found:[["You found it!","Good looking!","Sharp eyes!"],["¡Lo encontraste!","¡Bien visto!","¡Qué buena vista!"]],
+praise:[["Great talking!","Nice words!","I heard you!","Good job saying it!","Wonderful talking!"],["¡Muy bien dicho!","¡Qué buenas palabras!","¡Te escuché!","¡Excelente!","¡Bien hecho!"]],
+};
+const t=k=>T[k][es()?1:0];
+const ES={circle:["círculo","m"],square:["cuadrado","m"],triangle:["triángulo","m"],star:["estrella","f"],heart:["corazón","m"],diamond:["rombo","m"],apple:["manzana","f"],ball:["pelota","f"],cup:["taza","f"],fish:["pez","m"],car:["carro","m"],sun:["sol","m"],house:["casa","f"],flower:["flor","f"],dog:["perro","m"],cat:["gato","m"],shoe:["zapato","m"],banana:["plátano","m"],bus:["autobús","m"],bed:["cama","f"],book:["libro","m"],hat:["sombrero","m"]};
+const CE={red:["rojo","roja"],blue:["azul","azul"],yellow:["amarillo","amarilla"],green:["verde","verde"],purple:["morado","morada"],orange:["naranja","naranja"]};
+let PH=[];
+const photos=()=>store.get("tiles",[]).filter(x=>isPhoto(x.e)).map((x,i)=>({id:"t"+i,n:x.w,src:x.e}));
+const ph=it=>PH.find(x=>x.id===it.p);
+const N=it=>it.p?((ph(it)||{}).n||"?"):es()?ES[it.s][0]:it.s;
+const F=it=>!it.p&&es()&&ES[it.s][1]==="f";
+const C=it=>es()?CE[it.c][F(it)?1:0]:it.c;
+const both=it=>it.p?N(it):es()?`${N(it)} ${C(it)}`:`${it.c} ${it.s}`;
+const def=it=>es()?(F(it)?"la":"el"):"the";
+const ind=it=>es()?(F(it)?"una":"un"):(/^[aeiou]/.test(it.s)?"an":"a");
+function W(ty,it,old){
+ const n=N(it),Pp=!!it.p,Cn=cap(n);
+ if(!es()){
+  if(ty==="color")return [cap(it.c),both(it),`The ${it.s} changed to ${it.c}.`];
+  if(ty==="gone")return Pp?["Gone",`${Cn} gone`,`${Cn} is gone.`]:["Gone",`${Cn} gone`,`The ${n} is gone.`];
+  if(ty==="shape")return [Cn,both(it),`The ${old.s} turned into ${ind(it)} ${n}.`];
+  if(ty==="sad")return ["Sad",`Sad ${n}`,`The ${n} looks sad now.`];
+  if(ty==="sleep")return ["Sleepy",`Sleepy ${n}`,`The ${n} closed its eyes.`];
+  if(ty==="size")return Pp?["Small",`Small ${n}`,`${Cn} got smaller.`]:["Small",`Small ${n}`,`The ${n} got smaller.`];
+  return Pp?["Turned",`${Cn} turned`,`${Cn} turned around.`]:["Turned",`${Cn} turned`,`The ${n} turned around.`]}
+ const f=F(it),D=cap(def(it));
+ if(ty==="color")return [cap(C(it)),cap(both(it)),`${D} ${n} ahora es ${C(it)}.`];
+ if(ty==="gone")return Pp?["Desapareció",`${Cn} desapareció`,`${Cn} ya no está.`]:["Desapareció",`${Cn} desapareció`,`${D} ${n} ya no está.`];
+ if(ty==="shape")return [Cn,cap(both(it)),`${cap(def(old))} ${N(old)} se convirtió en ${ind(it)} ${n}.`];
+ if(ty==="sad")return ["Triste",`${Cn} triste`,`${D} ${n} está triste.`];
+ if(ty==="sleep"){const d=f?"dormida":"dormido";return [cap(d),`${Cn} ${d}`,`${D} ${n} cerró los ojos.`]}
+ if(ty==="size"){if(Pp)return ["Encogió",`${Cn} encogió`,`${Cn} se encogió.`];const p=f?"pequeña":"pequeño";return [cap(p),`${Cn} ${p}`,`${D} ${n} se hizo más ${p}.`]}
+ return Pp?["Giró",`${Cn} giró`,`${Cn} dio la vuelta.`]:["Giró",`${Cn} giró`,`${D} ${n} dio la vuelta.`]}
+
+/* pictures */
+const starPts=Array.from({length:10},(_,i)=>{const a=-Math.PI/2+i*Math.PI/5,r=i%2?19:43;return (50+r*Math.cos(a)).toFixed(1)+","+(54+r*Math.sin(a)).toFixed(1)}).join(" ");
+const SHP={circle:'<circle cx="50" cy="50" r="38"/>',square:'<rect x="14" y="14" width="72" height="72" rx="14"/>',triangle:'<polygon points="50,14 88,84 12,84"/>',star:'<polygon points="'+starPts+'"/>',heart:'<path d="M50 86C14 60 8 34 26 22c11-7 21-2 24 8 3-10 13-15 24-8 18 12 12 38-24 64z"/>',diamond:'<polygon points="50,8 90,50 50,92 10,50"/>'};
+const FY={circle:46,square:46,triangle:62,star:52,heart:42,diamond:48},FW={circle:10,square:11,triangle:8,star:6,heart:10,diamond:9};
+function face(it){const y=FY[it.s],w=FW[it.s];
+ const eyes=it.f==="sleep"?`<path d="M${50-w-4} ${y}q4 4 8 0M${50+w-4} ${y}q4 4 8 0" stroke="${K}" stroke-width="3" fill="none" stroke-linecap="round"/>`:`<circle cx="${50-w}" cy="${y}" r="3.8" fill="${K}"/><circle cx="${50+w}" cy="${y}" r="3.8" fill="${K}"/>`;
+ const m=it.f==="sad"?`M${50-w+1} ${y+14}q${w-1} -8 ${2*w-2} 0`:`M${50-w+1} ${y+8}q${w-1} 8 ${2*w-2} 0`;
+ return eyes+`<path d="${m}" stroke="${K}" stroke-width="3.2" fill="none" stroke-linecap="round"/>`}
+let uid=0;
+function spr(it){let inner;
+ if(it.p){const p=ph(it),id="gcp"+(++uid);inner=p?`<defs><clipPath id="${id}"><rect x="4" y="4" width="92" height="92" rx="18"/></clipPath></defs><image href="${esc(p.src)}" x="4" y="4" width="92" height="92" preserveAspectRatio="xMidYMid slice" clip-path="url(#${id})"/>`:""}
+ else{const c=CO[it.c];inner=TH[it.s]?TH[it.s](c):`<g fill="${c}" stroke="${c}" stroke-width="6" stroke-linejoin="round">${SHP[it.s]}</g>${face(it)}`}
+ return `<svg viewBox="0 0 100 100" role="img" aria-label="${esc(both(it))}" style="transform:rotate(${it.r||0}deg) scale(${it.sz||1})">${inner}</svg>`}
+const key=it=>it.p?"p"+it.p:it.s+"|"+it.c;
+const pool=()=>P.set==="shapes"?SH:P.set==="photos"?PH.map(p=>p.id):TK;
+const mk=(k,c)=>P.set==="photos"?{p:k,s:"photo",c}:{s:k,c};
+const locked=()=>!isFull();
+const calm=()=>P.calm||reduced();
+const sayG=x=>{if(P.voice)speak(x)};
+const today=(d=new Date())=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+
+const stage=$("g-stage"),msg=$("g-msg"),cur=$("g-cur"),talk=$("g-talk"),board=$("g-board");
+const setMsg=x=>{msg.textContent=x};
+const steps=n=>document.querySelectorAll("#g-steps li").forEach((li,i)=>li.classList.toggle("on",i===n));
+function head(){
+ const n=P.stars,s='<svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="'+starPts+'" fill="#ffd166" stroke="#e0a800" stroke-width="4" stroke-linejoin="round"/></svg>';
+ $("g-stars").innerHTML=s+`<span>${n} ${n===1?t("star"):t("stars")}</span>`;
+ $("g-modes").innerHTML=[["spot","m1","🔍"],["pat","m2","⭐"],["line","m3","➡️"]].map(([v,k,e])=>`<button class="tab" role="tab" aria-selected="${P.mode===v}" data-gm="${v}"><span aria-hidden="true">${pic(e)}</span>${esc(t(k))}</button>`).join("");
+ document.querySelectorAll("#g-steps b").forEach((b,i)=>b.textContent=t("s"+(i+1)));
+ board.classList.toggle("calm",calm())}
+
+/* What changed? */
+const spot={};
+function newSpot(){const Pl=pool(),n=Math.min([3,5,6][P.lvl],Pl.length),co=shuf(CN);
+ spot.items=shuf(Pl).slice(0,n).map((k,i)=>({...mk(k,co[i]),sz:1,r:0,f:"smile"}));spot.phase="look";spot.miss=0;spot.target=-1;renderSpot()}
+function changeSpot(){
+ const TY={shapes:[["color","gone"],["color","shape","face","gone"],["size","turn","face"]],things:[["color","gone"],["color","shape","gone"],["size","turn","gone"]],photos:[["gone"],["gone","size"],["size","turn","gone"]]};
+ let ty=pick(TY[P.set][P.lvl]);const its=spot.items;let ix=its.map((_,i)=>i);
+ if(ty==="turn")ix=ix.filter(i=>!["circle","sun"].includes(its[i].s));
+ const i=pick(ix),it=its[i],old={...it};spot.show=it;
+ if(ty==="color"){const used=its.map(x=>x.c);it.c=pick(CN.filter(c=>!used.includes(c)))}
+ else if(ty==="gone"){it.gone=true;spot.show=old}
+ else if(ty==="shape"){const used=its.map(x=>x.s);it.s=pick(pool().filter(s=>!used.includes(s)))}
+ else if(ty==="face"){ty=pick(["sad","sleep"]);it.f=ty}
+ else if(ty==="size")it.sz=.62;
+ else it.r=(it.s==="triangle"||it.s==="heart")?180:45;
+ spot.target=i;spot.words=W(ty,it,old)}
+function renderSpot(){const look=spot.phase==="look";
+ stage.innerHTML=`<div class="ggrid">${spot.items.map((it,i)=>`<button class="pt" data-ga="spot" data-i="${i}">${it.gone?'<span class="ggone"></span>':spr(it)}</button>`).join("")}</div>`+(look?`<button class="tbtn pri go gready" data-ga="ready">${esc(t("ready"))}</button>`:"");
+ setMsg(look?t("look"):t("what"));steps(look?0:1)}
+
+/* Finish the pattern */
+const pat={};
+function newPat(){const lv=P.lvl,Pl=pool(),photo=P.set==="photos";
+ const f=pick([["AB"],["AAB","ABB","AB"],["ABC","AABB","ABB"]][lv]),k=new Set(f).size;let u;
+ if(photo)u=shuf(Pl).slice(0,k).map(id=>mk(id,"red"));
+ else if(lv===0){const s=pick(Pl);u=shuf(CN).slice(0,k).map(c=>mk(s,c))}
+ else if(lv===1){const c=pick(CN);u=shuf(Pl).slice(0,k).map(s=>mk(s,c))}
+ else{const cs=shuf(CN);u=shuf(Pl).slice(0,k).map((s,i)=>mk(s,cs[i]))}
+ const len=[5,7,8][lv],seq=[];for(let i=0;i<=len;i++)seq.push(u["ABC".indexOf(f[i%f.length])]);
+ pat.shown=seq.slice(0,len);pat.ans=seq[len];pat.solved=false;
+ const ch=[pat.ans],has=x=>ch.some(y=>key(y)===key(x));shuf(u).forEach(x=>{if(ch.length<3&&!has(x))ch.push(x)});
+ let g=0;while(ch.length<3&&g++<200){const x=photo?mk(pick(Pl),"red"):lv===0?mk(pat.ans.s,pick(CN)):lv===1?mk(pick(Pl),pat.ans.c):mk(pick(Pl),pick(CN));if(!has(x))ch.push(x)}
+ pat.ch=shuf(ch);
+ const name=x=>photo||lv===1?N(x):lv===0?C(x):both(x),last=pat.shown[len-1];
+ pat.words=[cap(name(pat.ans)),`${cap(name(last))}, ${name(pat.ans)}!`,cap(pat.shown.slice(-3).concat(pat.ans).map(name).join(", "))+"!"];renderPat()}
+function renderPat(){stage.innerHTML=`<div class="grow">${pat.shown.map(it=>`<span class="gpi">${spr(it)}</span>`).join("")}<span class="gpi gslot">${pat.solved?spr(pat.ans):"?"}</span></div><div class="gchoices">${pat.ch.map((it,i)=>`<button class="pt" data-ga="pat" data-i="${i}">${spr(it)}</button>`).join("")}</div>`;
+ setMsg(pat.solved?t("yes"):t("next"));steps(1)}
+
+/* Draw the line */
+const ln={};
+function newLine(){const Pl=pool(),n=Math.min([3,4,5][P.lvl],Pl.length),cs=shuf(CN),odd=P.lvl===2&&P.set!=="photos";
+ ln.L=shuf(Pl).slice(0,n).map((k,i)=>mk(k,cs[i]));ln.R=shuf(ln.L.map((it,i)=>({...it,c:odd?pick(CN.filter(c=>c!==it.c)):it.c,k:i})));
+ ln.sel=-1;ln.done=new Set();ln.lines=[];ln.odd=odd;renderLine();setMsg(odd?t("lineH"):t("line"))}
+function renderLine(){stage.innerHTML=`<div class="glb"><svg class="gln" aria-hidden="true"></svg><div class="gcol">${ln.L.map((it,i)=>`<button class="pt${ln.done.has(i)?" ok":""}${ln.sel===i?" sel":""}" data-ga="L" data-i="${i}">${spr(it)}</button>`).join("")}</div><div class="gcol">${ln.R.map((it,j)=>`<button class="pt${ln.done.has(it.k)?" ok":""}" data-ga="R" data-i="${j}">${spr(it)}</button>`).join("")}</div></div>`;steps(1);drawLines()}
+function drawLines(){const lb=stage.querySelector(".glb");if(!lb)return;const svg=lb.querySelector(".gln"),box=lb.getBoundingClientRect(),cols=lb.querySelectorAll(".gcol");
+ svg.setAttribute("viewBox",`0 0 ${box.width} ${box.height}`);
+ svg.innerHTML=ln.lines.map(([i,j])=>{const a=cols[0].children[i].getBoundingClientRect(),b=cols[1].children[j].getBoundingClientRect();
+  const x1=a.right-box.left,y1=a.top+a.height/2-box.top,x2=b.left-box.left,y2=b.top+b.height/2-box.top;
+  return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--accent)" stroke-width="7" stroke-linecap="round"/><circle cx="${x1}" cy="${y1}" r="7" fill="var(--accent)"/><circle cx="${x2}" cy="${y2}" r="7" fill="var(--accent)"/>`}).join("")}
+const gro=new ResizeObserver(()=>{if(P.mode==="line")drawLines()});gro.observe(stage);
+
+/* talk card */
+function openTalk(it,words){const x=words[P.talk];
+ talk.innerHTML=`<div class="gtk-spr">${spr(it)}</div><p class="gtk-lab">${esc(t("sayW"))}</p><p class="gtk-say">${x.split(" ").map(w=>`<span>${esc(w)}</span>`).join("")}</p><div class="btns gtk-btn"><button class="tbtn" data-ga="hear">${esc(t("hear"))}</button><button class="tbtn pri" data-ga="said">${esc(t("said"))}</button><button class="tbtn" data-ga="next">${esc(t("nxt"))}</button></div>`;
+ talk.dataset.say=x;talk.hidden=false;steps(2);sayG(x)}
+function lineW(m,odd){const n=N(m),Cn=cap(n);
+ if(m.p)return es()?[Cn,`${Cn} otra vez`,`¡Encontré a ${Cn} otra vez!`]:[Cn,`${Cn} again`,`I found ${Cn} again!`];
+ if(es()){const f=F(m);return odd?[Cn,`${f?"Otra":"Otro"} ${n}`,`Encontré ${f?"otra":"otro"} ${n}.`]:[Cn,`${f?"Misma":"Mismo"} ${n}`,`Encontré ${f?"la misma":"el mismo"} ${n}.`]}
+ return odd?[Cn,`Another ${n}`,`I found another ${n}!`]:[Cn,`Same ${n}`,`I found the same ${n}!`]}
+const wig=b=>{if(!calm())flash(b,"gno")};
+function newRound(){talk.hidden=true;cur.hidden=true;PH=photos();
+ if(P.set==="photos"&&(PH.length<3||locked())){stage.innerHTML=`<p class="gneed">${esc(t("needPh"))}</p>`;setMsg("");steps(-1);return}
+ if(P.lvl===2&&locked())P.lvl=1;
+ if(P.mode==="pat")newPat();else if(P.mode==="line")newLine();else newSpot()}
+function render(){if(!["spot","pat","line"].includes(P.mode))P.mode="spot";head();newRound()}
+
+$("v-play").addEventListener("click",ev=>{
+ const m=ev.target.closest("[data-gm]");if(m){P.mode=m.dataset.gm;saveP();render();return}
+ const b=ev.target.closest("[data-ga]");if(!b)return;const a=b.dataset.ga,i=+b.dataset.i;
+ if(["spot","pat","L","R"].includes(a)&&!accept(ev,b))return;
+ if(a==="ready"){
+  if(calm()){cur.innerHTML="";cur.hidden=false;setTimeout(()=>{changeSpot();spot.phase="find";renderSpot();cur.hidden=true},700);return}
+  cur.innerHTML=`${spr({s:"circle",c:"blue",f:"sleep"})}<span>${esc(t("eyes"))}</span>`;cur.hidden=false;sayG(t("eyesV"));
+  setTimeout(()=>{changeSpot();spot.phase="find";renderSpot();cur.hidden=true;sayG(t("whatV"))},1600)}
+ else if(a==="spot"){if(spot.phase!=="find")return;
+  if(i===spot.target){spot.phase="done";b.classList.add("ok");setMsg(pick(t("found")));setTimeout(()=>openTalk(spot.show,spot.words),650)}
+  else{spot.miss++;wig(b);setMsg(t("notThat"));if(spot.miss>=2)stage.querySelectorAll(".pt")[spot.target].classList.add("hint")}}
+ else if(a==="pat"){if(pat.solved)return;
+  if(key(pat.ch[i])===key(pat.ans)){pat.solved=true;renderPat();setTimeout(()=>openTalk(pat.ans,pat.words),650)}else{wig(b);setMsg(t("tryOther"))}}
+ else if(a==="L"){if(ln.done.has(i))return;ln.sel=i;renderLine()}
+ else if(a==="R"){const it=ln.R[i];if(ln.done.has(it.k))return;
+  if(ln.sel<0){wig(b);setMsg(t("left"));return}
+  if(it.k===ln.sel){ln.done.add(ln.sel);ln.lines.push([ln.sel,i]);const m2=ln.L[ln.sel];ln.sel=-1;renderLine();
+   if(ln.done.size===ln.L.length){setMsg(t("all"));setTimeout(()=>openTalk(m2,lineW(m2,ln.odd)),700)}else{setMsg(cap(N(m2))+"!");sayG(N(m2))}}
+  else{wig(b);setMsg(t("notSame"))}}
+ else if(a==="hear")speak(talk.dataset.say);
+ else if(a==="said"){P.stars++;saveP();log.push({d:today(),w:talk.dataset.say});if(log.length>1000)log=log.slice(-1000);store.set("playlog",log);
+  head();b.disabled=true;b.textContent=t("plus");if(!calm()){sayG(pick(t("praise")));confetti()}setTimeout(newRound,1300)}
+ else if(a==="next")newRound()});
+
+/* parent settings for the game (press and hold ⚙︎) */
+let clearArm=false;
+function progData(){const td=today(),days=[];
+ for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);days.push({k:today(d),l:d.toLocaleDateString(es()?"es":"en",{weekday:"short"}),n:0})}
+ log.forEach(e=>{const d=days.find(x=>x.k===e.d);if(d)d.n++});const cnt={};log.forEach(e=>{cnt[e.w]=(cnt[e.w]||0)+1});
+ return{td:log.filter(e=>e.d===td).length,wk:days.reduce((s,d)=>s+d.n,0),days,top:Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,12)}}
+const seg=(g,opts,cur)=>`<div class="btns gseg" data-g="${g}">${opts.map(([v,l,lk])=>`<button class="tbtn" data-v="${v}" aria-pressed="${String(v)===String(cur)}"${lk?' data-lk="1"':""}>${lk?"🔒 ":""}${esc(l)}</button>`).join("")}</div>`;
+function settings(){
+ const n=photos().length,p=progData(),mx=Math.max(1,...p.days.map(d=>d.n)),lk=locked();
+ card.innerHTML=`<h2>Look, find, say</h2>
+ <h3>Pictures</h3>${seg("set",[["things","Things"],["shapes","Shapes"],["photos","My photos",lk]],P.set)}
+ <p class="note">My photos uses the photo tiles you added in Talk (${n} so far, at least 3 needed). Add more in Parent ⚙︎ → Edit tiles &amp; routines → + Add tile → Take photo or Choose photo.</p>
+ <h3>Level</h3>${seg("lvl",[[0,"Easy"],[1,"Medium"],[2,"Hard",lk]],P.lvl)}
+ <h3>Talk level</h3>${seg("talk",[[0,"1 word"],[1,"2 words"],[2,"Sentence"]],P.talk)}
+ <p class="note">What the talk card asks your child to say after each win. Start with 1 word and move up when it gets easy.</p>
+ <h3>Sound and movement</h3>
+ <div class="row"><label><input type="checkbox" id="g-voice" ${P.voice?"checked":""}>Read words out loud</label></div>
+ <div class="row"><label><input type="checkbox" id="g-calm" ${P.calm?"checked":""}>Calm mode</label></div>
+ <p class="note" style="margin-top:-8px">For kids who get overwhelmed: pictures stop shaking and pulsing, and the “Close your eyes” voice, spoken praise and confetti turn off. The talk card still reads its words.</p>
+ <h3>Progress</h3>${lk?`<p class="note" style="margin:0 0 8px">Progress is part of Brightboard Full.</p><div class="btns"><button class="tbtn" id="g-up">🔒 See progress</button></div>`:`
+ <div class="gkpi"><div><b>${p.td}</b><span>Today</span></div><div><b>${p.wk}</b><span>Last 7 days</span></div><div><b>${P.stars}</b><span>All time</span></div></div>
+ <div class="gbars">${p.days.map(d=>`<div class="gbar"><span>${esc(d.l)}</span><i style="width:${d.n/mx*100}%"></i><em>${d.n}</em></div>`).join("")}</div>
+ ${p.top.length?`<div class="gwords">${p.top.map(([w,c])=>`<span>${esc(w)} <small>×${c}</small></span>`).join("")}</div>`:'<p class="note">No words yet. Tap “I said it!” after a round.</p>'}
+ <div class="btns"><button class="tbtn" id="g-copy">Copy summary</button><button class="tbtn" id="g-clear">${clearArm?"Tap again to clear":"Clear progress"}</button></div>
+ <p class="note">Copy the summary to send to a teacher or therapist. Progress stays on this device.</p>`}
+ <div class="btns" style="margin-top:18px"><button class="tbtn pri" id="g-close">Done</button></div>`;
+ sheet.classList.add("on");
+ $("g-voice").onchange=e=>{P.voice=e.target.checked;saveP()};
+ $("g-calm").onchange=e=>{P.calm=e.target.checked;saveP();render()};
+ $("g-close").onclick=()=>{clearArm=false;close();render()};
+ if($("g-up"))$("g-up").onclick=()=>DEMO?toast("Progress is in the full app"):openUpgrade("Progress is part of Brightboard Full");
+ if($("g-copy"))$("g-copy").onclick=async e=>{const q=progData(),b=e.target;
+  const txt=`Look, find, say: progress\nToday: ${q.td}\nLast 7 days: ${q.wk}\nAll time: ${P.stars}\nWords said most: ${q.top.map(([w,c])=>`${w} (${c})`).join(", ")}`;
+  let ok=false;try{await navigator.clipboard.writeText(txt);ok=true}catch(err){}b.textContent=ok?"Copied ✓":"Couldn't copy"};
+ if($("g-clear"))$("g-clear").onclick=()=>{if(!clearArm){clearArm=true;settings();return}clearArm=false;log=[];P.stars=0;store.set("playlog",log);saveP();head();settings()}}
+card.addEventListener("click",e=>{const b=e.target.closest(".gseg [data-v]");if(!b)return;
+ if(b.dataset.lk){DEMO?toast("That's in the full app"):openUpgrade("Hard level and My photos come with Brightboard Full");return}
+ const g=b.closest(".gseg").dataset.g;P[g]=g==="set"?b.dataset.v:+b.dataset.v;saveP();settings();render()});
+return{render,settings};
+})();
+
 /* ---------- routing ---------- */
 let view="talk";
 function go(v){location.hash=v}
-function route(){if(location.hash==="#unlock"){history.replaceState(null,"","#talk");setTimeout(()=>{if(CFG.paywall&&!isFull()){if(CFG.freeVersion===false){const c=$("l-code");if(c)c.focus()}else openUpgrade("Unlock Brightboard Full")}else openSettings()},50)}const h=location.hash.slice(1);const VIEWS=["talk","day","ft","timer","calm"];view=VIEWS.includes(h)?h:store.get("view","talk");if(!VIEWS.includes(view))view="talk";store.set("view",view);if(view!=="calm")Calm.stop();
+function route(){if(location.hash==="#unlock"){history.replaceState(null,"","#talk");setTimeout(()=>{if(CFG.paywall&&!isFull()){if(CFG.freeVersion===false){const c=$("l-code");if(c)c.focus()}else openUpgrade("Unlock Brightboard Full")}else openSettings()},50)}const h=location.hash.slice(1);const VIEWS=["talk","day","ft","timer","calm","play"];view=VIEWS.includes(h)?h:store.get("view","talk");if(!VIEWS.includes(view))view="talk";store.set("view",view);if(view!=="calm")Calm.stop();
  document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+view));
  document.querySelectorAll(".nav a").forEach(a=>{if(a.dataset.v===view)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
  window.scrollTo(0,0)}
@@ -690,7 +998,7 @@ function renderLock(){if(DEMO){$("demobar").hidden=false;$("demoprice").textCont
  if(!locked)return;$("lprice").textContent=CFG.price;
  $("lbuy").innerHTML=CFG.buyUrl?`<a class="buy" href="${esc(CFG.buyUrl)}" target="_blank" rel="noopener">Buy Brightboard · ${esc(CFG.price)}</a>`:'<div class="soon">Purchasing opens very soon.</div>'}
 $("l-go").addEventListener("click",async()=>{const g=$("l-go");g.disabled=true;g.textContent="Checking…";const r=await tryUnlock($("l-code").value);g.disabled=false;g.textContent="Unlock";if(r.ok){renderAll();toast("Brightboard unlocked");confetti()}else $("l-msg").innerHTML=`<p class="note" style="color:#c62828">${esc(r.msg)}</p>`});
-function renderAll(){renderLock();document.body.classList.toggle("editing",editing);Talk.render();Day.render();FT.render();Calm.render();Timer.render()}
+function renderAll(){renderLock();document.body.classList.toggle("editing",editing);Talk.render();Day.render();FT.render();Calm.render();Timer.render();Play.render()}
 addEventListener("hashchange",route);
 route();renderAll();recheck();
 /* offline support when installed from a real web address */

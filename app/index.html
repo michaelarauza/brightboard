@@ -214,6 +214,82 @@ input[type=range]{padding:0}input[type=checkbox]{width:22px;min-height:22px;heig
 .gbar{display:grid;grid-template-columns:3.5em minmax(0,1fr) 2em;align-items:center;gap:8px;font-size:14px}
 .gbar i{display:block;height:14px;border-radius:7px;background:var(--accent);min-width:4px}.gbar em{font-style:normal;text-align:end;font-weight:700}
 .gwords{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.gwords span{background:var(--next);border-radius:10px;padding:3px 10px;font-weight:700}.gwords small{opacity:.7}
+/* learn (parents) */
+.ptip{display:flex;gap:8px;align-items:flex-start;width:100%;text-align:left;margin:0 0 10px;padding:8px 12px;border:0;border-left:5px solid var(--next);border-radius:12px;background:var(--panel);color:var(--ink);font:14px/1.4 "Atkinson Hyperlegible",system-ui,sans-serif}
+.ptip b{font-family:Fredoka,sans-serif;font-weight:600;white-space:nowrap;flex:none;margin-inline-end:4px}.ptip span{flex:1}
+.ptip[hidden]{display:none}
+#v-learn .lstar{display:flex;align-items:center;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px 12px 4px 6px;font:600 15px Fredoka,sans-serif;white-space:nowrap}
+#v-learn .lstar i{font-style:normal;width:28px;height:28px;border-radius:50%;background:var(--next);display:grid;place-items:center}
+#v-learn .lbar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin:0 0 12px}
+#v-learn .lbar i{display:block;height:100%;background:var(--accent)}
+#v-learn .lgoal{background:var(--accent);color:var(--onacc);border-radius:24px;padding:18px;display:grid;gap:12px}
+#v-learn .lgoal h2{margin:0;font:500 14px Fredoka,sans-serif;opacity:.85}
+#v-learn .lgoal .g{margin:0;font:600 clamp(22px,5.6vw,30px)/1.15 Fredoka,sans-serif}
+#v-learn .lgoal p{margin:0}
+#v-learn .lgb{display:flex;flex-wrap:wrap;gap:8px}
+#v-learn .lgb button{border:0;border-radius:14px;min-height:50px;padding:0 18px;font:600 17px Fredoka,sans-serif}
+#v-learn .ldid{background:var(--next);color:var(--ink)}
+#v-learn .lswap{background:rgba(255,255,255,.18);color:inherit}
+#v-learn .lweek{display:flex;gap:6px}
+#v-learn .lweek div{flex:1;display:grid;justify-items:center;gap:3px;font-size:12px}
+#v-learn .lweek i{width:100%;max-width:38px;aspect-ratio:1/1;border-radius:10px;background:rgba(255,255,255,.18);display:grid;place-items:center;font-style:normal;font-weight:700;color:var(--ink)}
+#v-learn .lweek i.on{background:var(--next)}
+#v-learn .lweek .td i{outline:2px solid currentColor;outline-offset:2px}
+#v-learn .lpanel{background:var(--panel);border:2px solid var(--line);border-radius:24px;padding:16px;display:flex;flex-direction:column;gap:12px;min-height:320px}
+#v-learn .lpanel>h2{margin:0;font:600 clamp(22px,5.4vw,27px)/1.1 Fredoka,sans-serif}
+#v-learn .llead{margin:0;color:var(--soft)}
+#v-learn .lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:10px}
+#v-learn .litem{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;align-items:center;text-align:left;border:2px solid var(--line);background:var(--panel);border-radius:18px;padding:10px 12px;min-height:80px}
+#v-learn .litem.done{border-color:var(--accent)}
+#v-learn .litem svg{width:56px;height:56px}
+#v-learn .litem b{display:block;font:600 18px/1.2 Fredoka,sans-serif}
+#v-learn .litem small{color:var(--soft);font-size:14px}
+#v-learn .lck{color:var(--check);font-weight:700}
+#v-learn .lcount{margin:0;color:var(--soft);font:15px Fredoka,sans-serif}
+#v-learn .lscene{background:var(--bg);border-radius:18px;display:grid;place-items:center;padding:8px}
+#v-learn .lscene svg{width:100%;max-width:300px;height:auto}
+#v-learn .lq{margin:0;font:600 clamp(20px,5vw,25px)/1.2 Fredoka,sans-serif}
+#v-learn .lopts{display:grid;gap:8px}
+#v-learn .lopt{text-align:left;border:2px solid var(--line);background:var(--panel);border-radius:14px;padding:12px 14px;min-height:54px;font:17px/1.35 "Atkinson Hyperlegible",system-ui,sans-serif}
+#v-learn .lopt.best{border-color:var(--accent);background:var(--done)}
+#v-learn .lopt.meh{border-color:var(--no);opacity:.75}
+#v-learn .lfb{border-radius:16px;padding:12px 14px;background:var(--next);color:var(--ink)}
+#v-learn .lfb b{font:600 18px Fredoka,sans-serif;display:block;margin-bottom:2px}
+#v-learn .ltool{display:inline-flex;margin-top:10px;border:0;background:var(--ink);color:var(--bg);border-radius:999px;min-height:40px;padding:0 14px;font:600 15px Fredoka,sans-serif;align-items:center}
+#v-learn .lgo{border:0;border-radius:14px;min-height:52px;background:var(--accent);color:var(--onacc);font:600 18px Fredoka,sans-serif;align-self:flex-start;padding:0 24px}
+#v-learn .lmf{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#v-learn .lmf button{border:0;border-radius:16px;min-height:62px;font:600 22px Fredoka,sans-serif;color:#fff}
+#v-learn .lmf .m{background:#c0392b}#v-learn .lmf .f{background:#0f766e}
+#v-learn .lclaim{margin:0;font:600 clamp(21px,5.4vw,27px)/1.2 Fredoka,sans-serif;background:var(--bg);border-radius:18px;padding:20px 16px}
+#v-learn .lend{text-align:center;display:grid;gap:10px;justify-items:center;padding:16px 0}
+#v-learn .lend h3{margin:0;font:600 26px Fredoka,sans-serif}
+#v-learn .lword{display:grid;place-items:center;gap:6px;background:var(--bg);border-radius:20px;padding:20px}
+#v-learn .lwt{background:var(--next);border-radius:20px;padding:12px 30px;font:600 clamp(38px,11vw,60px)/1 Fredoka,sans-serif;box-shadow:0 5px 0 rgba(0,0,0,.15)}
+#v-learn .lways{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+#v-learn .lways li{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:center;background:var(--bg);border-radius:14px;padding:10px 12px}
+#v-learn .lways b{background:var(--accent);color:var(--onacc);border-radius:10px;padding:2px 10px;font:600 14px Fredoka,sans-serif}
+#v-learn .lways span{font-style:italic}
+#v-learn .lsw{display:grid;gap:4px;border:2px solid var(--line);border-radius:16px;padding:12px 14px}
+#v-learn .lsw .no{color:var(--soft)}#v-learn .lsw .no s{text-decoration-thickness:2px}
+#v-learn .lsw .yes{font:600 19px/1.25 Fredoka,sans-serif}
+#v-learn .lsw small{color:var(--soft)}
+#v-learn .lchips{display:flex;gap:6px;flex-wrap:wrap}
+#v-learn .lchips button{border:2px solid var(--line);background:var(--panel);border-radius:999px;min-height:44px;padding:0 14px;font:500 15px Fredoka,sans-serif}
+#v-learn .lchips button[aria-pressed=true]{background:var(--next);border-color:var(--next)}
+#v-learn .ltips{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+#v-learn .ltips li{background:var(--bg);border-radius:14px;padding:12px 14px;border-left:5px solid var(--next)}
+#v-learn .lin{display:grid;gap:4px;font-weight:700}
+#v-learn .lin input{font:400 17px "Atkinson Hyperlegible",sans-serif;min-height:48px;border:2px solid var(--line);border-radius:12px;padding:0 12px;background:var(--panel);color:var(--ink)}
+#v-learn .lock{opacity:.7}
+.lrc .art{background:var(--bg);border-radius:18px;display:grid;place-items:center;padding:12px;margin-bottom:10px}
+.lrc .art svg{width:120px;height:120px}
+.lrc .n{margin:0;color:var(--soft);font-family:Fredoka,sans-serif}
+.lrc h2{margin:2px 0 8px}
+.lrc p{margin:0 0 10px}
+.lrc ul{margin:0 0 8px;padding-inline-start:20px}.lrc li{margin-bottom:6px}
+.lrc .try{background:var(--next);border-radius:16px;padding:12px 14px;margin:12px 0}
+.lrc .try b{font-family:Fredoka,sans-serif;display:block;font-size:15px}
+.lrc h4{margin:14px 0 4px;font:600 18px Fredoka,sans-serif}
 @media(prefers-reduced-motion:reduce){.gno,.pt.hint{animation:none!important}.flash,.pop{animation:none}.tile{transition:none}.conf{display:none}.prog i{transition:none}.orb,.orb.in{transform:none;transition:background 4s}.orb.in{background:var(--now)}.orb{background:var(--done)}}
 @media(max-width:440px){.nav{padding-left:2px;padding-right:2px}.nav a{font-size:12px}.nav a .ni{font-size:24px}}
 @media(max-width:600px){#core.core24{--t:74px;gap:6px}#core.core24 .tile{border-radius:12px;padding:4px}#core.core24 .tile .w{font-size:14px}
@@ -301,6 +377,24 @@ input[type=range]{padding:0}input[type=checkbox]{width:22px;min-height:22px;heig
     <div class="gcur" id="g-cur" hidden></div>
     <div class="gtalk" id="g-talk" hidden></div>
   </div>
+</section>
+
+<!-- LEARN (parents) -->
+<section class="view" id="v-learn" aria-label="Learn">
+  <div class="head"><button class="tbtn" id="l-back">← Back</button><h1 style="flex:1">Learn</h1><span class="lstar"><i aria-hidden="true">★</i><span id="l-lv">Rookie · 0 ★</span></span></div>
+  <div class="lbar" aria-hidden="true"><i id="l-bar" style="width:0"></i></div>
+  <p class="note" id="l-es" hidden style="margin:0 0 10px">Esta sección está en inglés por ahora.</p>
+  <section class="lgoal" aria-labelledby="l-gh">
+    <h2 id="l-gh">Today's practice</h2>
+    <p class="g" id="l-gt"></p>
+    <p id="l-gw"></p>
+    <div class="lgb"><button class="ldid" id="l-did">I did it today</button><button class="lswap" id="l-swap">Pick another goal</button></div>
+    <div class="lweek" id="l-week" aria-label="Last 7 days"></div>
+    <p id="l-streak" style="font-family:Fredoka,sans-serif"></p>
+  </section>
+  <div class="tabs" id="l-tabs" role="tablist" aria-label="Learn sections"></div>
+  <div class="lpanel" id="l-panel" aria-live="polite"></div>
+  <p class="note">General tips for families, not therapy or medical advice. Check with your child's speech therapist or teacher about what fits your child. Everything here stays on this device.</p>
 </section>
 
 <!-- TIMER -->
@@ -485,6 +579,8 @@ function accept(ev,b){if(editing)return true;b=b||ev.currentTarget;const now=Dat
  if(set.gap&&now-lastSel<set.gap)return false;lastSel=now;return true}
 document.querySelectorAll("[data-done-edit]").forEach(b=>b.addEventListener("click",()=>{editing=false;Day.cleanup();renderAll()}));
 function openSettings(){if(DEMO){toast("Parent settings are in the full app");return}card.innerHTML=`<h2>Parent settings</h2>
+ <div class="btns" style="margin-bottom:12px"><button class="tbtn pri" id="s-learn">📚 Learn: lessons, guides &amp; tips for parents</button></div>
+ <div class="row"><label><input type="checkbox" id="s-tips" ${set.tips!==false?"checked":""}>Show a parent tip at the top of each tool</label></div>
  ${fullBlock()}
  ${lockBlock()}
  <h3>Voice</h3>
@@ -519,6 +615,7 @@ function openSettings(){if(DEMO){toast("Parent settings are in the full app");re
  <p class="note">Everything stays on this device. Nothing is sent anywhere.</p>
  <p class="note">Pictures: Twemoji by Twitter, Inc. and contributors, licensed CC-BY 4.0. Picture search words: Emojibase (MIT). Fonts: Fredoka and Atkinson Hyperlegible (SIL Open Font License).</p>`;
  sheet.classList.add("on");
+ $("s-learn").onclick=()=>{close();go("learn")};$("s-tips").onchange=e=>{set.tips=e.target.checked;saveSet();Learn.render()};
  $("s-rate").oninput=e=>{set.rate=+e.target.value;saveSet()};
  $("s-voice").onchange=e=>{set.voice=e.target.value;saveSet()};
  $("s-test").onclick=()=>speak(L("I want more please"));
@@ -538,7 +635,7 @@ function openSettings(){if(DEMO){toast("Parent settings are in the full app");re
  $("s-close").onclick=close;bindLock()}
 
 /* ---------- BACKUP / RESTORE ---------- */
-const BKEYS=["settings","tiles","routines","cur","ttab","tmin","full","early","hidden","ft","play","playlog"];
+const BKEYS=["settings","tiles","routines","cur","ttab","tmin","full","early","hidden","ft","play","playlog","learn"];
 function backupObj(){const data={};for(const k of BKEYS){try{const v=localStorage.getItem("dt_"+k);if(v!=null)data[k]=JSON.parse(v)}catch(e){}}return{app:"brightboard",v:1,saved:new Date().toISOString(),data}}
 const toB64=s=>{const b=new TextEncoder().encode(s);let o="";for(const c of b)o+=String.fromCharCode(c);return btoa(o)};
 const fromB64=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s+/g,"")),c=>c.charCodeAt(0)));
@@ -987,10 +1084,344 @@ card.addEventListener("click",e=>{const b=e.target.closest(".gseg [data-v]");if(
 return{render,settings};
 })();
 
+/* ---------- LEARN (parents) ---------- */
+const Learn=(()=>{
+const T="#13706a",Y="#ffd166",K="#12302c",W="#fff",G="#8fcfa0",SK="#9ccfe8",C="#f4a38c";
+const ART={
+ model:`<rect x="10" y="18" width="80" height="54" rx="14" fill="${Y}"/><path d="M30 72l-6 16 18-16" fill="${Y}"/><rect x="22" y="30" width="22" height="22" rx="6" fill="${W}"/><rect x="50" y="30" width="22" height="22" rx="6" fill="${W}"/><path d="M27 41h12M55 41h12" stroke="${K}" stroke-width="4" stroke-linecap="round"/><circle cx="78" cy="78" r="12" fill="${T}"/><path d="M73 78l4 4 7-8" stroke="${W}" stroke-width="4" fill="none" stroke-linecap="round"/>`,
+ wait:`<circle cx="50" cy="52" r="36" fill="${Y}"/><circle cx="50" cy="52" r="27" fill="${W}"/><path d="M50 52V34M50 52l12 8" stroke="${K}" stroke-width="5" stroke-linecap="round"/><text x="50" y="20" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="16" font-weight="600" fill="${T}">5</text>`,
+ core:`<rect x="8" y="22" width="40" height="26" rx="8" fill="${Y}"/><rect x="52" y="22" width="40" height="26" rx="8" fill="${T}"/><rect x="8" y="54" width="40" height="26" rx="8" fill="${T}"/><rect x="52" y="54" width="40" height="26" rx="8" fill="${Y}"/><g font-family="Fredoka,sans-serif" font-size="12" font-weight="600" text-anchor="middle"><text x="28" y="39" fill="${K}">want</text><text x="72" y="39" fill="${W}">more</text><text x="28" y="71" fill="${W}">help</text><text x="72" y="71" fill="${K}">stop</text></g>`,
+ tries:`<path d="M50 14l10 22 24 2-18 16 6 24-22-13-22 13 6-24-18-16 24-2z" fill="${Y}" stroke="${Y}" stroke-width="4" stroke-linejoin="round"/><circle cx="42" cy="48" r="3.5" fill="${K}"/><circle cx="58" cy="48" r="3.5" fill="${K}"/><path d="M43 57q7 6 14 0" stroke="${K}" stroke-width="3.4" fill="none" stroke-linecap="round"/>`,
+ ft:`<rect x="6" y="24" width="40" height="52" rx="10" fill="${T}"/><rect x="54" y="24" width="40" height="52" rx="10" fill="${Y}"/><g font-family="Fredoka,sans-serif" font-size="12" font-weight="600" text-anchor="middle"><text x="26" y="42" fill="${W}">First</text><text x="74" y="42" fill="${K}">Then</text></g><path d="M16 60h20M26 52v16" stroke="${W}" stroke-width="4" stroke-linecap="round"/><circle cx="74" cy="60" r="9" fill="${W}"/>`,
+ day:`<rect x="18" y="10" width="64" height="80" rx="12" fill="${W}" stroke="${T}" stroke-width="4"/><rect x="28" y="22" width="44" height="22" rx="7" fill="${Y}"/><rect x="28" y="50" width="44" height="14" rx="5" fill="${T}" opacity=".35"/><rect x="28" y="70" width="44" height="10" rx="4" fill="${T}" opacity=".2"/><text x="50" y="37" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="12" font-weight="600" fill="${K}">Now</text>`,
+ timer:`<circle cx="50" cy="54" r="34" fill="${W}" stroke="${T}" stroke-width="4"/><path d="M50 54V20A34 34 0 0 1 82 64z" fill="${Y}"/><rect x="42" y="8" width="16" height="8" rx="3" fill="${T}"/>`,
+ calm:`<circle cx="50" cy="50" r="38" fill="${T}" opacity=".18"/><circle cx="50" cy="50" r="27" fill="${T}" opacity=".35"/><circle cx="50" cy="50" r="16" fill="${Y}"/><path d="M50 8v8M50 84v8M8 50h8M84 50h8" stroke="${T}" stroke-width="4" stroke-linecap="round"/>`
+};
+const svg=k=>`<svg viewBox="0 0 100 100" aria-hidden="true">${ART[k]}</svg>`;
+const L=[
+ {k:'model',t:'Show, don’t quiz',s:'Tap the words while you talk.',
+  p:['Kids learn to use a talk board by watching you use it, the same way babies learn to talk by hearing people talk. Showing words this way is often called modeling.',
+     'While you talk, tap one or two words on the board. “Want… juice!” You don’t need to tap every word.',
+     'Don’t ask your child to copy you or to “say it” first. Just show, again and again.'],
+  y:'At snack time, tap 5 words while you talk: want, more, eat, all done, help.',say:'“I want… crackers. More crackers!”'},
+ {k:'wait',t:'Wait 5 seconds',s:'Silence gives your child time to try.',
+  p:['Many kids need more time to plan what to say, especially with a talk board.',
+     'After you offer a choice or ask a question, stop talking and count to 5 in your head. Look at your child with an expectant, friendly face.',
+     'If nothing comes, show the word yourself and carry on. No pressure.'],
+  y:'Three times today, hold up two snacks, say “Which one?” and wait 5 seconds.',say:'“Apple or banana?” … 1, 2, 3, 4, 5.'},
+ {k:'core',t:'Small words, big power',s:'Want, more, help, stop, all done.',
+  p:['A few short words work all day long, in every room. They’re called core words.',
+     '“More” works at lunch, at the park and in the bath. “Help” works with shoes, toys and jars.',
+     'Pick one word for the week and show it every chance you get.'],
+  y:'Show the word “more” 3 times today, in 3 different places.',say:'“More bubbles!” “More swing?” “More milk.”'},
+ {k:'tries',t:'Every try counts',s:'Answer sounds, pointing and taps.',
+  p:['Communication is more than speech. A sound, a gesture, a look or a tap on the board all mean something.',
+     'When your child taps a word, even by accident, respond as if they meant it. “You said go! Let’s go!”',
+     'This teaches that their words make things happen, which makes them want to use more.'],
+  y:'Whenever your child taps a word today, answer it out loud right away.',say:'“You said stop. Okay, I’ll stop.”'},
+ {k:'ft',t:'First-Then',s:'The hard thing first, then the fun thing.',
+  p:['First-Then shows what has to happen and what comes after. It makes a hard task feel shorter and more predictable.',
+     'Keep the “first” small, and make the “then” something that really happens right away.',
+     'Point to each card as you say it, and keep your words short.'],
+  y:'Use First-Then once today for something your child doesn’t love doing.',say:'“First shoes, then park.”'},
+ {k:'day',t:'Show the day',s:'One step at a time, with Now and Next.',
+  p:['Many kids feel calmer when they can see what is coming. A visual schedule shows them.',
+     'Before each step, point to the Now card and say it. When it’s done, mark it and look at Next together.',
+     'If plans change, show the change on the schedule before it happens.'],
+  y:'Use My Day for your morning routine, pointing to Now before every step.',say:'“Now teeth. Next, shoes.”'},
+ {k:'timer',t:'Warn before changes',s:'A timer makes “time to stop” visible.',
+  p:['Stopping something fun is hard for most kids. Seeing time run out helps.',
+     'Start the timer before you need it, not at the last second. Give a short warning when a little time is left.',
+     'When it ends, say the same simple words each time, then follow through calmly.'],
+  y:'Before screen time or play ends, set a 5-minute timer and show it to your child.',say:'“Two more minutes… All done. Next is dinner.”'},
+ {k:'calm',t:'When feelings get big',s:'Fewer words, calm voice, a quiet place.',
+  p:['In a big moment, a child’s brain has a hard time taking in words. Talk less and slower.',
+     'Offer the Calm corner or one simple choice: “Break or hug?” Stay close and stay calm yourself.',
+     'Practice the breathing circle when everyone is calm, so it feels familiar when it’s needed.'],
+  y:'At a calm moment today, do the breathing circle together 3 times.',say:'“Breathe in… breathe out.”'}
+];
+const GOALS=[
+ ['Show 5 words on the talk board','Showing words is how kids learn to use them.'],
+ ['Wait 5 seconds, 3 times','Quiet time gives your child a chance to try.'],
+ ['Use First-Then once','It makes a hard task feel shorter.'],
+ ['Point to Now before every step','Seeing what is next makes transitions easier.'],
+ ['Answer every tap today','When their words work, kids use more of them.'],
+ ['Give a timer warning before a change','Seeing time run out makes stopping easier.']
+];
+const TIPS={
+ 'Talk':['Tap the words while you say them. Don’t ask your child to copy yet.','Leave the board where your child can always reach it, all day, not just at “talk time”.','Answer every tap, even accidental ones. “You said go! Let’s go!”','Add a few favorite things as their own tiles: a snack, a toy, a person.'],
+ 'My Day':['Point to Now before each step and say it.','Keep routines short at first: three or four steps is plenty.','If something changes, show it on the schedule before it happens.'],
+ 'Timer':['Start the timer early and show it before you need it.','Use the same words every time it ends: “All done. Next is…”','Keep short timers for waiting, too: “Wait 2 minutes.”'],
+ 'First-Then':['Make the “first” small and the “then” real and quick.','Point to each card as you say it.','Use their own photo for the “then” when you can.'],
+ 'Calm':['Practice breathing when your child is already calm.','In a big moment, use few words and a calm voice.','Use “How big is my feeling?” after it passes, not during.'],
+ 'Look & Say':['Play together, sitting side by side.','After “Hear it”, wait 5 seconds before you help.','A sound, a sign or pointing all count for “I said it!”.']
+};
+/* simple scene drawings: parent (tall) and child (small) figures plus a prop */
+const person=(x,h,c)=>`<circle cx="${x}" cy="${120-h}" r="${h*.16}" fill="#e8b48f"/><rect x="${x-h*.17}" y="${120-h*.82}" width="${h*.34}" height="${h*.52}" rx="${h*.1}" fill="${c}"/><rect x="${x-h*.13}" y="${120-h*.34}" width="${h*.1}" height="${h*.34}" rx="${h*.05}" fill="${K}"/><rect x="${x+h*.03}" y="${120-h*.34}" width="${h*.1}" height="${h*.34}" rx="${h*.05}" fill="${K}"/>`;
+const sc=(bg,prop)=>`<svg viewBox="0 0 300 130" aria-hidden="true"><rect width="300" height="130" rx="16" fill="${bg}"/><rect y="118" width="300" height="12" fill="${K}" opacity=".12"/>${prop}${person(200,92,T)}${person(240,56,C)}</svg>`;
+const SCN={
+ park:sc('#dff2e4',`<rect x="30" y="40" width="8" height="78" fill="${K}" opacity=".5"/><rect x="100" y="40" width="8" height="78" fill="${K}" opacity=".5"/><rect x="26" y="34" width="86" height="8" rx="4" fill="${K}" opacity=".6"/><path d="M60 42v40M76 42v40" stroke="${K}" stroke-width="3"/><rect x="54" y="82" width="28" height="6" rx="3" fill="${Y}"/>`),
+ snack:sc('#fff3d6',`<rect x="20" y="86" width="130" height="10" rx="4" fill="#c98f5b"/><circle cx="60" cy="80" r="12" fill="${W}"/><circle cx="56" cy="78" r="4" fill="#d9a441"/><circle cx="64" cy="81" r="4" fill="#d9a441"/><rect x="100" y="56" width="40" height="30" rx="6" fill="${K}"/><rect x="104" y="60" width="14" height="10" rx="2" fill="${Y}"/><rect x="122" y="60" width="14" height="10" rx="2" fill="${SK}"/><rect x="104" y="73" width="14" height="10" rx="2" fill="${SK}"/><rect x="122" y="73" width="14" height="10" rx="2" fill="${Y}"/>`),
+ quiet:sc('#e4eef8',`<rect x="30" y="30" width="80" height="60" rx="30" fill="${W}"/><text x="70" y="70" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="34" font-weight="600" fill="${K}">?</text><path d="M60 88l-10 16 22-14" fill="${W}"/>`),
+ shoes:sc('#f1e8f7',`<path d="M40 100h34q6 0 6 8v4H40z" fill="${C}"/><path d="M84 100h34q6 0 6 8v4H84z" fill="${C}"/><rect x="40" y="40" width="70" height="44" rx="8" fill="${W}" stroke="${T}" stroke-width="3"/><text x="58" y="66" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="12" fill="${K}">First</text><text x="92" y="66" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="12" fill="${K}">Then</text><path d="M75 44v36" stroke="${T}" stroke-width="2"/>`),
+ store:sc('#fde6e1',`<rect x="20" y="30" width="110" height="10" fill="${K}" opacity=".4"/><rect x="20" y="62" width="110" height="10" fill="${K}" opacity=".4"/><rect x="28" y="16" width="14" height="14" rx="3" fill="${Y}"/><rect x="50" y="18" width="12" height="12" rx="3" fill="${SK}"/><rect x="70" y="14" width="16" height="16" rx="3" fill="${G}"/><rect x="30" y="48" width="16" height="14" rx="3" fill="${C}"/><rect x="60" y="50" width="14" height="12" rx="3" fill="${Y}"/><path d="M252 52l8-8M262 60l10-4M246 46l2-10" stroke="${C}" stroke-width="3" stroke-linecap="round"/>`),
+ dinner:sc('#fff3d6',`<rect x="20" y="86" width="130" height="10" rx="4" fill="#c98f5b"/><ellipse cx="60" cy="82" rx="22" ry="6" fill="${W}"/><circle cx="54" cy="79" r="4" fill="${G}"/><circle cx="64" cy="80" r="4" fill="${C}"/><rect x="100" y="56" width="40" height="30" rx="6" fill="${K}"/><rect x="104" y="60" width="32" height="22" rx="3" fill="${Y}"/><text x="120" y="76" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="12" font-weight="600" fill="${K}">go</text>`),
+ rain:sc('#dbe5ee',`<ellipse cx="70" cy="34" rx="40" ry="16" fill="#9aa8b8"/><path d="M50 56l-4 10M66 56l-4 10M82 56l-4 10M58 76l-4 10M74 76l-4 10" stroke="${SK}" stroke-width="4" stroke-linecap="round"/>`)
+};
+const M=[
+ {s:'park',q:'Time to leave the park',c:'Your child loves the swings. You need to go home in 5 minutes.',
+  o:[['Wait until it’s time, then say “We’re leaving now” and pick them up.',0,'Stopping fun with no warning feels sudden. Most kids find it much harder.'],
+     ['Start a 5-minute timer now and show it. When it ends: “First car, then snack.”',1,'Seeing time run out makes “stop” predictable, and First-Then gives them something to look forward to.','Timer + First-Then'],
+     ['Say “one more minute” each time they protest.',0,'Moving the finish line teaches that protesting makes the fun last longer.']]},
+ {s:'snack',q:'“More, more, more!”',c:'At snack time your child taps “more” on the board again and again.',
+  o:[['Say “You already had more” and move the board away.',0,'Taking the board away can teach that their words don’t work.'],
+     ['Give a little more and say it while tapping: “More crackers!” When the snack is done, show “all done”.',1,'Their word worked, so they want to use it again. And you showed a new word at the right moment.','Talk'],
+     ['Ignore the taps because they’re probably just playing.',0,'Repeating a word is often how kids explore what it does. Answering it helps them learn.']]},
+ {s:'quiet',q:'No answer',c:'You ask “What do you want to play?” Your child doesn’t answer.',
+  o:[['Ask again, a bit louder.',0,'More words and more pressure can make it harder to answer.'],
+     ['Count to 5 in your head. Then hold up two choices and tap them: “Blocks or ball?”',1,'Waiting gives thinking time, and two choices make answering much easier.','Talk'],
+     ['Pick something for them so the moment isn’t awkward.',0,'It helps for now, but your child misses the chance to choose.']]},
+ {s:'shoes',q:'Shoes again',c:'Every morning your child refuses to put on shoes before school.',
+  o:[['Explain why shoes matter and how late you’ll be.',0,'Long explanations are hard to follow when a child is upset or busy.'],
+     ['Use First-Then: “First shoes, then music in the car.” Point to each card.',1,'A short, clear plan with something good next makes the hard part feel smaller.','First-Then'],
+     ['Put the shoes on for them, quickly, every day.',0,'It’s faster today, but it doesn’t build the routine. Try it with a picture schedule.']]},
+ {s:'store',q:'Big feelings at the store',c:'Your child wants a toy. You say no, and a meltdown starts.',
+  o:[['Explain again why you’re not buying it.',0,'During a meltdown, words are hard to take in. Explaining usually adds to it.'],
+     ['Use few words and a calm voice. Move somewhere quieter and offer one choice: “Break or hug?”',1,'Fewer words and a calm space help the body settle. Talk about it later, when everyone is calm.','Calm'],
+     ['Warn that there’ll be no tablet tonight.',0,'Threats during a meltdown add stress and rarely help it pass sooner.']]},
+ {s:'dinner',q:'A surprise word',c:'At dinner your child taps “go” on the board. It seems random.',
+  o:[['Say “That’s not right, we’re eating.”',0,'Correcting a try can make kids less willing to try again.'],
+     ['Answer it: “Go? You want to go play? First eat, then go.”',1,'Treating every tap as real shows that their words matter. You also showed a new idea.','Talk + First-Then'],
+     ['Ignore it and keep eating.',0,'If nothing happens when they use a word, there’s less reason to use it.']]},
+ {s:'rain',q:'Plans change',c:'You promised the park, but it starts to rain.',
+  o:[['Tell them at the door when they’re ready to go.',0,'Last-minute surprises are often the hardest moments.'],
+     ['Show the change on the schedule early and offer a new choice: “No park. Puzzle or painting?”',1,'Seeing the change, and getting a say in what’s next, makes it easier to accept.','My Day'],
+     ['Don’t mention it and hope they forget.',0,'Kids usually remember, and an unexplained change can feel worse.']]}
+];
+const MY=[
+ ['Using a talk board will stop my child from learning to speak.',0,'Myth. Studies have found that talk boards don’t hold speech back, and many kids say more words once they have another way to communicate.'],
+ ['My child has to be “ready” before using a talk board.',0,'Myth. There are no skills to master first. Kids can start by watching you use it.'],
+ ['Kids mostly learn a talk board by watching others use it.',1,'Fact. Just like babies learn to talk by hearing talk, kids learn the board by seeing you tap words while you speak.'],
+ ['Tapping the same word over and over means they’re just playing.',0,'Myth. Repeating a word is often how kids explore what it does. Answer it and show what it means.'],
+ ['Visual schedules are only for little kids.',0,'Myth. Adults use calendars, lists and reminders every day. A schedule helps at any age.'],
+ ['A meltdown is the best time to teach a calm-down skill.',0,'Myth. Practice calm skills when everyone is already calm, so they feel familiar when they’re needed.'],
+ ['Waiting a few seconds after a question can help kids answer.',1,'Fact. Many kids need extra time to plan their words. A quiet 5 seconds helps.']
+];
+/* ---------- extra content ---------- */
+Object.assign(SCN,{
+ bed:sc('#dfe3f5',`<circle cx="50" cy="34" r="16" fill="${Y}"/><circle cx="58" cy="30" r="14" fill="#dfe3f5"/><rect x="20" y="78" width="120" height="26" rx="8" fill="${SK}"/><rect x="24" y="66" width="34" height="16" rx="8" fill="${W}"/><rect x="18" y="70" width="8" height="48" rx="3" fill="#8a6a4a"/>`),
+ turns:sc('#e8f0fb',`<rect x="40" y="60" width="60" height="40" rx="6" fill="${K}"/><rect x="45" y="65" width="50" height="30" rx="3" fill="${SK}"/>${'<circle cx="130" cy="74" r="10" fill="#e8b48f"/><rect x="122" y="84" width="16" height="30" rx="6" fill="'+G+'"/>'}`),
+ doctor:sc('#e9f5f3',`<rect x="30" y="30" width="80" height="60" rx="10" fill="${W}" stroke="${T}" stroke-width="3"/><path d="M70 44v32M54 60h32" stroke="${C}" stroke-width="8" stroke-linecap="round"/>`),
+ food:sc('#fff3d6',`<rect x="20" y="86" width="130" height="10" rx="4" fill="#c98f5b"/><circle cx="60" cy="78" r="14" fill="${W}"/><circle cx="110" cy="50" r="22" fill="${W}" stroke="${T}" stroke-width="3"/><path d="M110 50V36M110 50l9 6" stroke="${K}" stroke-width="3" stroke-linecap="round"/>`),
+ tv:sc('#efe8f7',`<rect x="24" y="34" width="100" height="62" rx="8" fill="${K}"/><rect x="30" y="40" width="88" height="50" rx="4" fill="#3a4a58"/><path d="M60 104h28" stroke="${K}" stroke-width="5" stroke-linecap="round"/><path d="M254 44l10-6M258 56l12 0" stroke="${C}" stroke-width="3" stroke-linecap="round"/>`),
+ kitchen:sc('#f3efe6',`<rect x="24" y="30" width="60" height="88" rx="6" fill="${W}" stroke="${K}" stroke-width="2" opacity=".9"/><rect x="74" y="58" width="4" height="16" rx="2" fill="${K}"/><path d="M150 76h40" stroke="#e8b48f" stroke-width="6" stroke-linecap="round"/>`),
+ party:sc('#fdebe4',`<circle cx="40" cy="36" r="14" fill="${C}"/><circle cx="70" cy="30" r="14" fill="${Y}"/><circle cx="100" cy="38" r="14" fill="${SK}"/><path d="M40 50v40M70 44v46M100 52v38" stroke="${K}" stroke-width="1.5"/><path d="M250 40l-8-6M262 36v-10M272 42l8-6" stroke="${C}" stroke-width="3" stroke-linecap="round"/>`)
+});
+M.push(
+ {s:'bed',q:'Up again… and again',c:'After lights out, your child keeps getting out of bed.',
+  o:[['Let them stay up a little longer so they get tired.',0,'Later bedtimes often make sleep harder the next night.'],
+     ['Walk them back calmly with the same few words each time: “Bedtime. Back to bed.” Keep it boring.',1,'A calm, predictable response with little attention makes getting up less interesting. Consistency is what works.','My Day bedtime routine'],
+     ['Have a long talk about why sleep matters each time.',0,'Extra talking is extra attention, which can keep kids getting up.']]},
+ {s:'turns',q:'My turn!',c:'Your child and a sibling both want the tablet.',
+  o:[['Let whoever yells loudest have it.',0,'That teaches that yelling gets the turn.'],
+     ['Set a timer for turns and show it: “Your turn, then Sam’s turn.” Tap “my turn” and “wait”.',1,'A visible timer makes waiting fair and clear, and they practice useful words.','Timer + Talk'],
+     ['Take the tablet away from both.',0,'Sometimes needed, but they miss a chance to practice taking turns.']]},
+ {s:'doctor',q:'Doctor visit tomorrow',c:'Your child gets very upset at new places.',
+  o:[['Don’t mention it until you’re in the car.',0,'Surprises at hard places often make it harder.'],
+     ['Make a short My Day routine with photos: car, waiting room, doctor, sticker, home.',1,'Seeing each step ahead of time makes a new place more predictable.','My Day'],
+     ['Tell them it won’t hurt at all.',0,'If something does feel uncomfortable, it can hurt trust next time. Be simple and honest.']]},
+ {s:'food',q:'Waiting for food',c:'At a restaurant, your child can’t sit still waiting for the meal.',
+  o:[['Keep saying “sit still” and “be good”.',0,'“Be good” is hard to picture. Kids do better with something concrete to do.'],
+     ['Show a timer for the wait and bring two quiet activities to choose from.',1,'Seeing how long the wait is, plus something to do, makes waiting easier.','Timer'],
+     ['Leave as soon as they get restless.',0,'Sometimes that’s right, but planning for the wait often saves the meal.']]},
+ {s:'tv',q:'Hitting when the TV goes off',c:'You turn off the TV and your child hits you.',
+  o:[['Give a long lecture and an immediate punishment.',0,'In the heat of the moment, long talks are hard to take in and can make it bigger.'],
+     ['Keep everyone safe, gently block, and say few words: “No hitting. You’re mad. TV is all done.” Later, practice “mad” and “stop” on the board.',1,'Hitting is often a way of saying “I’m upset and can’t say it.” Safety first, then teach other ways to say it when calm.','Talk + Calm'],
+     ['Turn the TV back on so the hitting stops.',0,'It stops this time, but teaches that hitting brings the TV back.']]},
+ {s:'kitchen',q:'Pulled by the hand',c:'Your child keeps pulling you toward the kitchen.',
+  o:[['Say “Use your words” and wait.',0,'If they had the words, they’d probably use them. Pulling you IS their way of telling you.'],
+     ['Go with them, see what they show you, then name it and tap it: “Juice? Want juice.”',1,'You answered their message and showed them a word for next time.','Talk'],
+     ['Ignore it until they stop.',0,'Their message goes unanswered, and pulling may turn into louder ways of asking.']]},
+ {s:'party',q:'Too loud at the party',c:'At a birthday party, your child covers their ears and starts pacing.',
+  o:[['Tell them to go play with the other kids.',0,'Covering ears and pacing are often early signs of overwhelm. Pushing in can tip it into a meltdown.'],
+     ['Notice the signs early. Take a break somewhere quieter, offer headphones, and show “break” on the board.',1,'Catching overwhelm early, before a meltdown, is one of the most helpful things you can do.','Calm'],
+     ['Wait to see if it passes.',0,'It might, but early signs are your chance to prevent a bigger moment.']]}
+);
+MY.push(
+ ['Kids who can say some words don’t need a talk board.',0,'Myth. Many kids use both. A board helps when they’re tired, upset or need a word they can’t say yet.'],
+ ['Behavior like hitting or running away can be a way of communicating.',1,'Fact. It often means “too much”, “help” or “I want out”. Look at what happened just before.'],
+ ['Kids should use full sentences on a talk board.',0,'Myth. One or two words is a great start. “More juice” works.'],
+ ['A meltdown and a tantrum are always the same thing.',0,'Myth. Many families describe meltdowns as overwhelm the child can’t control, while a tantrum is more about wanting something. Both need calm, but in different ways.'],
+ ['Screens close to bedtime can make it harder to fall asleep.',1,'Fact. Many sleep guides suggest turning screens off about an hour before bed.'],
+ ['A bedtime routine should be different every night to keep it fun.',0,'Myth. The same steps in the same order every night tell the body it’s time to sleep.']
+);
+GOALS.push(['Spot one early sign of overwhelm','Catching it early can prevent a meltdown.'],['Start the bedtime routine on time','Same time, same steps helps sleep.']);
+TIPS['My Day'].push('Make a bedtime routine with pictures: bath, pajamas, teeth, book, bed.');
+
+const GUIDES=[
+ {k:'calm',t:'Big feelings',s:'Tantrums and meltdowns: before, during, after.',parts:[
+  ['Before',['Learn your child’s early signs: covering ears, pacing, a louder voice, more flapping, going very quiet.','When you see them, lower demands and offer a break or the Calm corner right away.','Warn before changes with a timer or First-Then.','Check the basics: hungry, tired, too hot, too loud, sick?']],
+  ['During',['Keep everyone safe first. Move breakable or dangerous things away.','Use very few words and a calm, slow voice.','Make it quieter and dimmer if you can.','Offer one simple choice, like “Break or hug?”, or just stay close. Some kids want space, some want you near.','This isn’t the moment to reason, explain or punish. Their brain can’t take it in right now.']],
+  ['After',['Reconnect warmly. Your child may feel tired or embarrassed.','When calm, name the feeling together: “You were mad. The TV stopped.” Show “mad” on the board.','Think about what happened just before. The Clue log helps you spot patterns.','Practice calm skills at calm times so they’re ready next time.','Look after yourself too. These moments are hard for parents.']],
+  ['Get help if',['Your child often hurts themselves or others, or meltdowns are getting more frequent or intense. Talk to your child’s doctor or therapist.']]]},
+ {k:'cues',t:'Reading the signs',s:'How your child tells you things without words.',parts:[
+  ['Signs to watch for',['Pulling your hand toward something.','Looking back and forth between you and an object.','Bringing you something, like a cup or shoes.','Repeating lines from a show. These can carry real meaning, like a line from a goodbye scene meaning “I want to leave”.','Behavior: hitting, running or dropping to the floor often means “too much”, “help” or “I want out”.','Changes in sleep, eating or mood can be a sign of pain or illness. Check with your child’s doctor.']],
+  ['What to do',['Say what you think they mean, and show the word: “You want outside? Want… outside.”','If you got it wrong, try another guess. They’ll show you.','Add words they need often to the board, like a favorite snack or a person’s name.','Write down hard moments in the Clue log: what happened before, what your child did, and what you think it meant.']],
+  ['Try today',['Notice 3 times your child tells you something without words, and answer each one out loud.']]]},
+ {k:'sleep',t:'Sleep help',s:'Calmer bedtimes and fewer night wakings.',parts:[
+  ['Set it up',['Pick a bedtime and wake time and keep them about the same every day, weekends too.','Make a bedtime routine in My Day with pictures: bath, pajamas, teeth, book, bed. Same steps, same order.','Keep the bedroom dark, cool and quiet. Some kids like white noise or a weighted blanket. Ask your child’s doctor or therapist what’s right for your child.']],
+  ['The hour before bed',['Turn screens off about an hour before bed.','Dim the lights and switch to quiet play.','Use the timer for the last few minutes: “5 more minutes, then bath.”']],
+  ['In the night',['If your child gets up, walk them back calmly with the same few words: “Bedtime. Back to bed.”','Keep it boring: low light, little talking.','A picture or light that shows “OK to get up” can help with early waking.','Daytime outdoor play and morning light can help sleep at night.']],
+  ['Get help if',['Sleep problems go on for weeks, your child snores loudly or stops breathing in sleep, or everyone is exhausted. Talk to your child’s doctor. Sleep problems are common and there is help.']],
+  ['Try today',['Build a 5-step bedtime routine in My Day and use it tonight.']]]}
+];
+Object.assign(ART,{
+ cues:`<circle cx="44" cy="44" r="26" fill="none" stroke="${T}" stroke-width="7"/><path d="M63 63l20 20" stroke="${T}" stroke-width="9" stroke-linecap="round"/><path d="M36 44h16M44 36v16" stroke="${Y}" stroke-width="5" stroke-linecap="round"/>`,
+ sleep:`<path d="M62 18a32 32 0 1 0 22 52A28 28 0 0 1 62 18z" fill="${Y}"/><path d="M24 26h10l-10 12h10" stroke="${T}" stroke-width="3.5" fill="none" stroke-linejoin="round"/><path d="M14 54h7l-7 8h7" stroke="${T}" stroke-width="3" fill="none" stroke-linejoin="round"/>`
+});
+const WORDS=[
+ ['more','Ask for more of anything good.',[['Snack','“More crackers!”'],['Play','“More tickles?”'],['Bath','“More bubbles.”'],['Music','“More song!”']]],
+ ['help','Get help instead of getting upset.',[['Jars','“Help… open.”'],['Shoes','“Help, shoes.”'],['Toys','“Help, stuck!”'],['You','“I need help.” (show it yourself)']]],
+ ['stop','Say “no more” without hitting or running.',[['Tickles','“Stop!”, then stop right away'],['Swing','“Stop swing.”'],['Music','“Stop, too loud.”'],['Games','“Stop, my turn.”']]],
+ ['go','Start, move, leave.',[['Cars','“Ready, set… go!”'],['Outside','“Go outside.”'],['Bubbles','“Go pop!”'],['Leaving','“Go home.”']]],
+ ['all done','Finish things, and say “I’m finished”.',[['Meals','“All done eating.”'],['Bath','“Bath all done.”'],['Play','“Blocks all done.”'],['Routine','“Morning all done!”']]],
+ ['want','Ask for what they choose.',[['Snack','“Want apple?”'],['Play','“Want ball.”'],['Choices','“Want this or this?”'],['You','“I want coffee.”']]],
+ ['look','Share attention: “see this!”',[['Outside','“Look, a dog!”'],['Books','“Look, a fish.”'],['Mirror','“Look, it’s you!”'],['Cooking','“Look, bubbles.”']]],
+ ['my turn','Take turns and wait.',[['Games','“My turn, your turn.”'],['Ball','“My turn!”'],['Swings','“Your turn, then my turn.”'],['Talking','“My turn to talk.”']]]
+];
+const SWAPS=[
+ ['Use your words.','Show the words: tap “help” and say “Help, please?”','If they could say it, they would. Give them the word.'],
+ ['Stop crying.','“You’re sad. I’m here.”','Naming the feeling helps it pass faster.'],
+ ['No running!','“Walking feet.”','Say what TO do. It’s easier to picture.'],
+ ['Do you want to go outside?','“Outside or inside?”','Two choices are easier to answer than yes or no.'],
+ ['Say please.','Say it yourself: “Please, more.”','Kids copy what they see us do.'],
+ ['Hurry up!','“First shoes, then car.”','A clear next step beats a rush.'],
+ ['What’s wrong?','“Mad or sad?” and show the feelings words.','Open questions are hard when upset. Choices help.'],
+ ['Good job!','“You said ‘more’! Here’s more.”','Specific praise shows exactly what worked.'],
+ ['Calm down!','Breathe slowly yourself: “Breathe with me.”','Your calm helps their body calm down.'],
+ ['We’re leaving in a minute.','Start a timer and show it: “5 minutes, then car.”','Seeing time is easier than imagining it.']
+];
+/* app (inside Brightboard) */
+const q=s=>document.querySelector(s);
+const LV=[[0,'Rookie'],[10,'Helper'],[25,'Pro'],[45,'Coach']];
+const today=(d=new Date())=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const wk=()=>{const d=new Date(),j=new Date(d.getFullYear(),0,1);return d.getFullYear()+'-'+Math.floor(((d-j)/864e5+j.getDay())/7)};
+const ST=Object.assign({tab:'start',plan:[],stars:0,seen:{},done:[],gdone:[],goal:0,days:[],mi:0,yi:0,wi:null,tool:'Talk',log:[],tipi:{}},store.get('learn',{}));
+const save=()=>store.set('learn',ST);
+const full=()=>isFull();
+const lockMsg=()=>DEMO?toast('That’s in the full app'):openUpgrade('All lessons, guides and the Clue log come with Brightboard Full');
+const FREE={l:2,m:3};
+const VIEWOF={'Talk':'talk','My Day':'day','Timer':'timer','First-Then':'ft','Calm':'calm','Look & Say':'play'};
+const toolView=s=>VIEWOF[(s||'').split(' + ')[0].replace(/ bedtime routine$/,'')];
+const P=()=>q('#l-panel');
+function level(){let i=0;LV.forEach((l,j)=>{if(ST.stars>=l[0])i=j});q('#l-lv').textContent=`${LV[i][1]} · ${ST.stars} ★`;const a=LV[i][0],b=LV[i+1]?LV[i+1][0]:a+1;q('#l-bar').style.width=Math.min(100,(ST.stars-a)/(b-a)*100)+'%'}
+function award(k,n){if(ST.seen[k])return 0;ST.seen[k]=1;ST.stars+=n;save();level();return n}
+function goal(){
+ const [g,w]=GOALS[ST.goal%GOALS.length];q('#l-gt').textContent=g;q('#l-gw').textContent=w;
+ const td=today(),did=ST.days.includes(td);q('#l-did').textContent=did?'Done today ✓':'I did it today';
+ const days=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);days.push(d)}
+ q('#l-week').innerHTML=days.map(d=>{const k=today(d),on=ST.days.includes(k);return `<div class="${k===td?'td':''}"><i class="${on?'on':''}">${on?'✓':''}</i>${esc(d.toLocaleDateString('en',{weekday:'narrow'}))}</div>`}).join('');
+ let s=0;for(let i=did?0:1;;i++){const d=new Date();d.setDate(d.getDate()-i);if(ST.days.includes(today(d)))s++;else break}
+ q('#l-streak').textContent=s?`${s} day${s>1?'s':''} in a row. Keep going!`:'Tick it off when you’ve done it.';
+}
+const PLAN=[["Meet the board","Open the talk board at one snack or meal. Show 2–3 words like “more,” “eat” and “all done.” No asking, just showing.","talk"],["Wait and notice","Show words again at the same time. After each word, wait 10 seconds. Notice any look, reach or sound.","talk"],["A 3-step schedule","Build a 3-step routine in My Day, like bedtime, and end with something your child loves. Check off the steps together.","day"],["Timer for one change","Use a 5-minute timer before one change, like leaving the park or turning off the TV. Follow through calmly.","timer"],["First, then","Pick one daily struggle and make a First-Then with a small “first” and a fun “then.” Use few words.","ft"],["Calm on a good day","Try a Calm activity together when everyone is relaxed. Then play one round of Look & Say side by side.","calm"],["Look back","Write down one win from this week, however small. Pick one routine to keep going next week.",""]];
+function start(){const d=ST.plan||[];P().innerHTML=`<h2>Your first 7 days</h2><p class="llead">${d.length} of 7 done. One small step a day. Repeat a day as often as you like.</p>${PLAN.map(([t,x,v],i)=>`<div class="lsw" style="${d.includes(i)?'border-color:var(--accent)':''}"><span class="yes">${d.includes(i)?'✓ ':''}Day ${i+1}: ${esc(t)}</span><small style="font-size:15px;color:var(--ink)">${esc(x)}</small><div class="btns" style="margin-top:6px"><button class="tbtn${d.includes(i)?'':' pri'}" data-lp="${i}">${d.includes(i)?'Done ✓':'I tried it (+1 ★)'}</button>${v?`<button class="tbtn" data-lgo="${v}">Open ${esc(Object.keys(VIEWOF).find(k=>VIEWOF[k]===v))}</button>`:''}</div></div>`).join('')}`}
+const TABS=[['start','First 7 days'],['lessons','Lessons'],['guides','Guides'],['moments','Real-life moments'],['myths','Myth or fact'],['word','Word of the week'],['say','Say this, not that'],['log','Clue log'],['tips','Tool tips']];
+function tabs(){q('#l-tabs').innerHTML=TABS.map(([k,l])=>`<button class="tab" role="tab" aria-selected="${ST.tab===k}" data-lt="${k}">${l}</button>`).join('')}
+function openCard(art,n,title,body,btns){card.innerHTML=`<div class="lrc"><div class="art">${svg(art)}</div><p class="n">${esc(n)}</p><h2>${esc(title)}</h2>${body}<div class="btns" style="margin-top:10px">${btns}</div></div>`;sheet.classList.add('on');const f=card.querySelector('.btns button');if(f)f.focus()}
+/* lessons */
+const lLock=i=>!full()&&i>=FREE.l;
+function lessons(){P().innerHTML=`<h2>Two-minute lessons</h2><p class="llead">${ST.done.length} of ${L.length} done. One idea, one thing to try today.</p><div class="lgrid">${L.map((l,i)=>{const d=ST.done.includes(i);return `<button class="litem${d?' done':''}${lLock(i)?' lock':''}" data-ll="${i}">${svg(l.k)}<span><b>${lLock(i)?'🔒 ':''}${i+1}. ${esc(l.t)}</b><small>${d?'<span class="lck">✓ Done · </span>':''}${esc(l.s)}</small></span></button>`}).join('')}</div>`}
+function lesson(i){if(lLock(i))return lockMsg();const l=L[i],d=ST.done.includes(i);
+ openCard(l.k,`Lesson ${i+1} of ${L.length}`,l.t,l.p.map(x=>`<p>${esc(x)}</p>`).join('')+`<div class="try"><b>Try today</b>${esc(l.y)}<br><i>${esc(l.say)}</i></div>`,
+ `<button class="tbtn pri" id="l-ld">${d?'Done ✓':'Mark as done (+2 ★)'}</button>${i<L.length-1?'<button class="tbtn" id="l-ln">Next lesson</button>':''}<button class="tbtn" id="l-cx">Close</button>`);
+ q('#l-ld').onclick=()=>{if(!ST.done.includes(i)){ST.done.push(i);award('l'+i,2);save()}lessons();lesson(i)};
+ if(q('#l-ln'))q('#l-ln').onclick=()=>lesson(i+1);q('#l-cx').onclick=close}
+/* guides */
+function guides(){P().innerHTML=`<h2>Guides</h2><p class="llead">For the hard parts: big feelings, reading the signs, and sleep.</p><div class="lgrid">${GUIDES.map((g,i)=>{const d=ST.gdone.includes(i);return `<button class="litem${d?' done':''}${full()?'':' lock'}" data-lg="${i}">${svg(g.k)}<span><b>${full()?'':'🔒 '}${esc(g.t)}</b><small>${d?'<span class="lck">✓ Read · </span>':''}${esc(g.s)}</small></span></button>`}).join('')}</div>`}
+function guide(i){if(!full())return lockMsg();const g=GUIDES[i],d=ST.gdone.includes(i);
+ openCard(g.k,'Guide',g.t,g.parts.map(([h,items])=>`<h4>${esc(h)}</h4>`+(h==='Try today'?`<div class="try">${items.map(esc).join('<br>')}</div>`:`<ul>${items.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`)).join(''),
+ `<button class="tbtn pri" id="l-gd">${d?'Read ✓':'I read this (+2 ★)'}</button>${i<2?'<button class="tbtn" id="l-tl">Open Clue log</button>':''}<button class="tbtn" id="l-cx">Close</button>`);
+ q('#l-gd').onclick=()=>{if(!ST.gdone.includes(i)){ST.gdone.push(i);award('g'+i,2);save()}guides();guide(i)};
+ if(q('#l-tl'))q('#l-tl').onclick=()=>{close();ST.tab='log';save();render()};q('#l-cx').onclick=close}
+/* moments */
+let picked=-1,order=null;
+function moment(){const i=ST.mi%M.length,m=M[i];picked=-1;
+ if(!full()&&i>=FREE.m){P().innerHTML=`<p class="lcount">Moment ${i+1} of ${M.length}</p><p class="llead">🔒 ${M.length-FREE.m} more real-life moments come with Brightboard Full.</p><button class="lgo" data-la="lock">See Brightboard Full</button><button class="tbtn" data-la="restartM">Start again</button>`;return}
+ if(!order||order.k!==i){order=[0,1,2].sort(()=>Math.random()-.5);order.k=i}
+ P().innerHTML=`<p class="lcount">Moment ${i+1} of ${M.length}</p><div class="lscene">${SCN[m.s]}</div><p class="lq">${esc(m.q)}</p><p class="llead">${esc(m.c)}</p><p style="margin:0;font-weight:700">What would you do?</p><div class="lopts">${order.map(j=>`<button class="lopt" data-lo="${j}">${esc(m.o[j][0])}</button>`).join('')}</div><div id="l-fb"></div>`}
+function answer(j){const i=ST.mi%M.length,m=M[i];if(picked>=0)return;picked=j;const best=m.o.findIndex(o=>o[1]);
+ P().querySelectorAll('.lopt').forEach(b=>{const k=+b.dataset.lo;b.disabled=true;if(k===best)b.classList.add('best');else if(k===j)b.classList.add('meh')});
+ const got=j===best?award('m'+i,3):0,o=m.o[j],bo=m.o[best],tv=toolView(bo[3]);
+ q('#l-fb').innerHTML=`<div class="lfb"><b>${j===best?(got?'Great choice! +3 ★':'Great choice!'):'Good try. Here’s what usually works better.'}</b>${j===best?'':esc(o[2])+'<br><br><strong>Try:</strong> '+esc(bo[0])+'<br>'}${esc(bo[2])}${bo[3]?`<br><button class="ltool" data-lgo="${tv||''}">${tv?'Open ':'In Brightboard: '}${esc(bo[3])}</button>`:''}</div><button class="lgo" data-la="nextM" style="margin-top:10px">${i<M.length-1?'Next moment':'Finish'}</button>`;
+ q('#l-fb').scrollIntoView({behavior:'smooth',block:'nearest'})}
+/* myths */
+function myth(){const i=ST.yi%MY.length,c=MY[i];picked=-1;P().innerHTML=`<p class="lcount">Card ${i+1} of ${MY.length}</p><p class="lclaim">“${esc(c[0])}”</p><div class="lmf"><button class="m" data-ly="0">Myth</button><button class="f" data-ly="1">Fact</button></div><div id="l-fb"></div>`}
+function myAns(v){const i=ST.yi%MY.length,c=MY[i];if(picked>=0)return;picked=v;const ok=v===c[1],got=ok?award('y'+i,1):0;
+ P().querySelectorAll('.lmf button').forEach(b=>{b.disabled=true;if(+b.dataset.ly!==c[1])b.style.opacity=.35});
+ q('#l-fb').innerHTML=`<div class="lfb"><b>${ok?(got?'You got it! +1 ★':'You got it!'):'Not quite.'}</b>${esc(c[2])}</div><button class="lgo" data-la="nextY" style="margin-top:10px">${i<MY.length-1?'Next card':'Finish'}</button>`}
+function end(kind){P().innerHTML=`<div class="lend"><div style="font-size:64px" aria-hidden="true">⭐</div><h3>Round done!</h3><p class="llead">You have ${ST.stars} stars. Try one idea with your child today.</p><button class="lgo" style="align-self:center" data-la="${kind}">Play again</button></div>`}
+/* word */
+function word(){const i=ST.wi==null?(parseInt(wk().split('-')[1])%WORDS.length):ST.wi,w=WORDS[i],k='w'+wk()+'-'+i;
+ P().innerHTML=`<h2>Word of the week</h2><p class="llead">Show one word everywhere this week. Tap it on the board every time you say it.</p><div class="lword"><span class="lwt">${esc(w[0])}</span><small>${esc(w[1])}</small></div><ul class="lways">${w[2].map(([p,s])=>`<li><b>${esc(p)}</b><span>${esc(s)}</span></li>`).join('')}</ul><div class="btns"><button class="tbtn pri" data-la="wdone">${ST.seen[k]?'Practiced this week ✓':'We practiced it (+1 ★)'}</button><button class="tbtn" data-la="wnext">Another word</button><button class="tbtn" data-lgo="talk">Open Talk</button></div>`;P().dataset.wk=k;P().dataset.wi=i}
+/* say this */
+function say(){P().innerHTML=`<h2>Say this, not that</h2><p class="llead">Small changes in how we talk make a big difference.</p>${SWAPS.map(([n,y,w])=>`<div class="lsw"><span class="no">Instead of <s>${esc(n)}</s></span><span class="yes">${esc(y)}</span><small>${esc(w)}</small></div>`).join('')}`}
+/* clue log */
+const BEFORE=['Change of plans','Told “no”','Waiting','Too loud or busy','Hungry','Tired','Transition','Something taken away'];
+let pickB=[];
+function top(){const c={};ST.log.forEach(e=>e.b.forEach(b=>c[b]=(c[b]||0)+1));const t=Object.entries(c).sort((a,b)=>b[1]-a[1])[0];return t&&t[1]>1?` · most often after “${esc(t[0])}”`:''}
+function log(){if(!full()){P().innerHTML=`<h2>Clue log</h2><p class="llead">After a hard moment, jot down what happened just before, what your child did and what it might mean. Patterns show up over a week or two, and you can copy them for a teacher or therapist.</p><p class="llead">🔒 The Clue log comes with Brightboard Full.</p><button class="lgo" data-la="lock">See Brightboard Full</button>`;return}
+ P().innerHTML=`<h2>Clue log</h2><p class="llead">After a hard moment, jot down what happened. Over a week or two, patterns show up, and they’re great to share with a teacher or therapist.</p>
+ <p style="margin:0;font-weight:700">What happened just before?</p><div class="lchips">${BEFORE.map(b=>`<button data-lb="${esc(b)}" aria-pressed="${pickB.includes(b)}">${esc(b)}</button>`).join('')}</div>
+ <label class="lin">What did your child do?<input id="l-did2" maxlength="120" placeholder="Hit, cried, ran off, covered ears…"></label>
+ <label class="lin">What do you think it meant?<input id="l-meant" maxlength="120" placeholder="Too loud, wanted the tablet, needed a break…"></label>
+ <div class="btns"><button class="tbtn pri" data-la="logsave">Save note</button>${ST.log.length?'<button class="tbtn" data-la="logcopy">Copy for teacher</button>':''}</div><p class="llead" id="l-msg" aria-live="polite"></p>
+ ${ST.log.length?`<h2 style="font-size:19px;margin:0">${ST.log.length} note${ST.log.length>1?'s':''}${top()}</h2><ul class="ltips">${ST.log.map((e,i)=>`<li><strong>${esc(e.d)}</strong> · ${esc(e.b.join(', ')||'—')}<br>${esc(e.did)}${e.meant?`<br><em>Maybe: ${esc(e.meant)}</em>`:''}<br><button class="tbtn" style="min-height:36px;margin-top:6px" data-ldel="${i}">Delete</button></li>`).join('')}</ul>`:''}`}
+/* tool tips */
+function tips(){P().innerHTML=`<h2>Tool tips</h2><p class="llead">These also show at the top of each tool. Turn them off in Parent settings.</p><div class="lchips">${Object.keys(TIPS).map(k=>`<button data-ltt="${esc(k)}" aria-pressed="${k===ST.tool}">${esc(k)}</button>`).join('')}</div><ul class="ltips">${TIPS[ST.tool].map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="btns"><button class="tbtn" data-lgo="${VIEWOF[ST.tool]}">Open ${esc(ST.tool)}</button></div>`}
+const VIEW={start,lessons,guides,moments:moment,myths:myth,word,say,log,tips};
+function render(){q('#l-es').hidden=set.lang!=='es';tabs();(VIEW[ST.tab]||lessons)();level();goal();tipsOnTools()}
+/* tip line on each tool */
+const TOOLTIP={talk:'Talk',day:'My Day',timer:'Timer',ft:'First-Then',calm:'Calm',play:'Look & Say'};
+function tipsOnTools(){Object.entries(TOOLTIP).forEach(([v,name])=>{const sec=$('v-'+v);if(!sec)return;let el=sec.querySelector('.ptip');
+ if(!el){el=document.createElement('button');el.className='ptip';el.dataset.ptip=v;const h=sec.querySelector(':scope > .head, :scope > .top');if(h)h.after(el);else sec.prepend(el)}
+ const list=TIPS[name],i=(ST.tipi[v]||0)%list.length;el.hidden=set.tips===false;el.innerHTML=`<b>💡 Tip</b><span>${esc(list[i])}</span>`;el.setAttribute('aria-label','Parent tip: '+list[i]+'. Tap for the next tip.')})}
+document.addEventListener('click',e=>{const t=e.target.closest('.ptip');if(!t)return;const v=t.dataset.ptip;ST.tipi[v]=(ST.tipi[v]||0)+1;save();tipsOnTools()});
+
+$('v-learn').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;const a=b.dataset.la;
+ if(b.id==='l-back'){go(store.get('lastView','talk'));return}
+ if(b.dataset.lt){ST.tab=b.dataset.lt;save();render();b.scrollIntoView({inline:'center',block:'nearest'})}
+ else if(b.id==='l-did'){const td=today();ST.days=ST.days.includes(td)?ST.days.filter(x=>x!==td):ST.days.concat(td).slice(-400);save();goal()}
+ else if(b.id==='l-swap'){ST.goal=(ST.goal+1)%GOALS.length;save();goal()}
+ else if(b.dataset.lp){const i=+b.dataset.lp;ST.plan=ST.plan||[];if(!ST.plan.includes(i)){ST.plan.push(i);award('p'+i,1);if(ST.plan.length===7){toast('You finished your first week!');confetti()}}else ST.plan=ST.plan.filter(x=>x!==i);save();start()}
+ else if(b.dataset.ll)lesson(+b.dataset.ll);
+ else if(b.dataset.lg)guide(+b.dataset.lg);
+ else if(b.dataset.lo)answer(+b.dataset.lo);
+ else if(b.dataset.ly)myAns(+b.dataset.ly);
+ else if(b.dataset.ltt){ST.tool=b.dataset.ltt;save();tips()}
+ else if(b.dataset.lb){const v=b.dataset.lb;pickB=pickB.includes(v)?pickB.filter(x=>x!==v):pickB.concat(v);b.setAttribute('aria-pressed',pickB.includes(v))}
+ else if(b.dataset.ldel){ST.log.splice(+b.dataset.ldel,1);save();log()}
+ else if(b.dataset.lgo!==undefined){if(b.dataset.lgo)go(b.dataset.lgo)}
+ else if(a==='lock')lockMsg();
+ else if(a==='nextM'){if(ST.mi%M.length===M.length-1){ST.mi=0;save();end('againM')}else{ST.mi++;save();moment();P().scrollIntoView({block:'start'})}}
+ else if(a==='nextY'){if(ST.yi%MY.length===MY.length-1){ST.yi=0;save();end('againY')}else{ST.yi++;save();myth()}}
+ else if(a==='againM'||a==='restartM'){ST.mi=0;save();moment()}
+ else if(a==='againY')myth();
+ else if(a==='wdone'){award(P().dataset.wk,1);word()}
+ else if(a==='wnext'){ST.wi=((+P().dataset.wi)+1)%WORDS.length;save();word()}
+ else if(a==='logsave'){const did=q('#l-did2').value.trim(),meant=q('#l-meant').value.trim();if(!did&&!pickB.length){q('#l-msg').textContent='Add what happened first.';return}
+  const d=new Date();ST.log.unshift({d:d.toLocaleDateString('en',{month:'short',day:'numeric'})+' '+d.toLocaleTimeString('en',{hour:'numeric',minute:'2-digit'}),b:pickB.slice(),did,meant});ST.log=ST.log.slice(0,200);pickB=[];award('log'+today(),1);save();log();q('#l-msg').textContent='Saved.'}
+ else if(a==='logcopy'){const txt='Clue log\n'+ST.log.map(e=>`${e.d} | Before: ${e.b.join(', ')||'-'} | Did: ${e.did||'-'} | Maybe: ${e.meant||'-'}`).join('\n');
+  (async()=>{let ok=false;try{await navigator.clipboard.writeText(txt);ok=true}catch(err){}q('#l-msg').textContent=ok?'Copied. Paste it into an email or message.':'Couldn’t copy on this device.'})()}
+});
+return{render};
+})();
+
 /* ---------- routing ---------- */
 let view="talk";
 function go(v){location.hash=v}
-function route(){if(location.hash==="#unlock"){history.replaceState(null,"","#talk");setTimeout(()=>{if(CFG.paywall&&!isFull()){if(CFG.freeVersion===false){const c=$("l-code");if(c)c.focus()}else openUpgrade("Unlock Brightboard Full")}else openSettings()},50)}const h=location.hash.slice(1);const VIEWS=["talk","day","ft","timer","calm","play"];view=VIEWS.includes(h)?h:store.get("view","talk");if(!VIEWS.includes(view))view="talk";store.set("view",view);if(view!=="calm")Calm.stop();
+function route(){if(location.hash==="#unlock"){history.replaceState(null,"","#talk");setTimeout(()=>{if(CFG.paywall&&!isFull()){if(CFG.freeVersion===false){const c=$("l-code");if(c)c.focus()}else openUpgrade("Unlock Brightboard Full")}else openSettings()},50)}const h=location.hash.slice(1);const VIEWS=["talk","day","ft","timer","calm","play","learn"];view=VIEWS.includes(h)?h:store.get("view","talk");if(!VIEWS.includes(view))view="talk";if(view!=="learn"){store.set("view",view);store.set("lastView",view)}if(view!=="calm")Calm.stop();
  document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+view));
  document.querySelectorAll(".nav a").forEach(a=>{if(a.dataset.v===view)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
  window.scrollTo(0,0)}
@@ -998,7 +1429,7 @@ function renderLock(){if(DEMO){$("demobar").hidden=false;$("demoprice").textCont
  if(!locked)return;$("lprice").textContent=CFG.price;
  $("lbuy").innerHTML=CFG.buyUrl?`<a class="buy" href="${esc(CFG.buyUrl)}" target="_blank" rel="noopener">Buy Brightboard · ${esc(CFG.price)}</a>`:'<div class="soon">Purchasing opens very soon.</div>'}
 $("l-go").addEventListener("click",async()=>{const g=$("l-go");g.disabled=true;g.textContent="Checking…";const r=await tryUnlock($("l-code").value);g.disabled=false;g.textContent="Unlock";if(r.ok){renderAll();toast("Brightboard unlocked");confetti()}else $("l-msg").innerHTML=`<p class="note" style="color:#c62828">${esc(r.msg)}</p>`});
-function renderAll(){renderLock();document.body.classList.toggle("editing",editing);Talk.render();Day.render();FT.render();Calm.render();Timer.render();Play.render()}
+function renderAll(){renderLock();document.body.classList.toggle("editing",editing);Talk.render();Day.render();FT.render();Calm.render();Timer.render();Play.render();Learn.render()}
 addEventListener("hashchange",route);
 route();renderAll();recheck();
 /* offline support when installed from a real web address */

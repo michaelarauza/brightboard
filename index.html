@@ -56,6 +56,7 @@ header.top img{width:36px;height:36px;border-radius:9px}
 .vtabs button[aria-selected=true]{background:var(--teal);border-color:var(--teal);color:var(--onteal)}
 .dphone{border-radius:34px;padding:10px;background:#1d2129;box-shadow:0 24px 50px -18px rgba(0,0,0,.45);max-width:340px;margin:0 auto;width:100%}
 .dphone video{display:block;width:100%;aspect-ratio:430/932;border-radius:26px;background:#f6f3ec;object-fit:cover}
+.meet{display:flex;align-items:flex-end;gap:12px;margin:22px 0 0}.meet img{flex:none;height:110px;width:auto}.meet p{margin:0 0 10px;padding:12px 16px;border-radius:18px 18px 18px 4px;background:#fff;border:2px solid rgba(0,0,0,.08);font-size:16px;line-height:1.4;max-width:24em}
 .lead2{font-size:clamp(17px,1.8vw,20px);color:var(--soft);margin:0 0 14px}
 .dlist{padding-left:20px;margin:0 0 22px}.dlist li{margin:6px 0}
 .tools{display:grid;gap:18px}
@@ -104,10 +105,14 @@ footer .in{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
       <div class="cta"><a class="btn" href="https://apps.apple.com/us/app/id6841773366">Get it on the App Store · $29.99</a><a class="btn ghost" href="https://apps.microsoft.com/detail/9N1VRSL4RB2B">Get it from Microsoft</a><a class="btn ghost" href="app/">Try it free</a></div>
       <p class="small">Try it free in your browser, no sign-up. Now on the App Store for iPhone and iPad and the Microsoft Store for Windows: a one-time $29.99 purchase, no subscription. Works in English and Spanish (Español). The Android (Google Play) version is in review and coming soon.</p>
     </div>
+    <div>
     <div class="fridge" aria-label="Screens from the app">
       <div class="phone" style="position:relative"><span class="mag" style="left:44%;background:var(--y)"></span><img src="img/shot-talk.jpg" alt="Talk board: picture tiles that speak, with a sentence strip at the top"></div>
       <div class="phone" style="position:relative"><span class="mag" style="left:44%;background:var(--p)"></span><img src="img/shot-day.jpg" alt="My Day: a large Now card, the next step, and a checklist"></div>
       <div class="phone" style="position:relative"><span class="mag" style="left:44%;background:var(--b)"></span><img src="img/shot-timer.jpg" alt="Timer: a red wedge that shrinks as time runs out"></div>
+    </div>
+
+    <div class="meet"><img src="img/tealo.png" width="77" height="110" alt="Tealo, a friendly teal bird with a scarf and a bag of picture cards"><p><b>Hi, I'm Tealo!</b> I'm your helper in Brightboard. I'll show up with tips for you along the way.</p></div>
     </div>
   </section>
 </div>
@@ -167,6 +172,7 @@ footer .in{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
 <section class="band" id="learn" style="padding-top:0">
   <div class="in">
     <h2>Learn: help for you, two minutes a day</h2>
+    <div class="meet" style="margin:0 0 18px"><img src="img/tealo.png" width="77" height="110" alt="" loading="lazy"><p>Tealo pops up with a short tip in each tool. Tap it for the next one.</p></div>
     <p class="lead2">Brightboard also helps <b>you</b>. Learn opens from the parent settings, so kids won't wander in, and teaches the small habits that help kids talk, follow routines and stay calm.</p>
     <div class="tools">
       <div class="tool"><div class="ic" style="background:var(--y)"><img src="app/icons/1f4da.svg" alt=""></div><div><h3>Your first 7 days</h3><p>One small step a day to get started, like showing three words at snack time or using a timer before leaving the park.</p></div></div>
